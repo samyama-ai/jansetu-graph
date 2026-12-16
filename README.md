@@ -91,7 +91,7 @@ See [`eval/EVALUATION.md`](eval/EVALUATION.md) and [`eval/evaluation_report.json
 ```bash
 docker build -t jansetu-graph .
 docker run --rm -p 7860:7860 -e PARAM_API_KEY="<your-event-api-key>" jansetu-graph
-# Open http://127.0.0.1:7860 (also works without PARAM_API_KEY for all pre-cached corpus, 36-query benchmark & UI chips!)
+# Open http://127.0.0.1:7860 (also works without PARAM_API_KEY for all 254 pre-cached Param 2 vectors, 78-query benchmark & all UI chips!)
 ```
 
 ### Option B — Local Python + Samyama Container (`eval/run_evaluation.py` + `:8090`)
@@ -101,13 +101,16 @@ export PARAM_API_KEY="<your-event-api-key>"
 export BHARATGEN_API_URL="https://api-3cf4b59f.bharatgen.com/v1/embeddings"
 export BHARATGEN_EMBED_MODEL="param2-embedding"
 
-# 2. One-command launch: starts Samyama Graph v1.18.0 (:18085), runs 36-query 13-language benchmark, & serves UI on :8090
+# 2. One-command launch: starts Samyama Graph v1.18.0 (:18085), runs 78-query 24-language benchmark, & serves UI on :8090
 ./scripts/cutover_6pm_live.sh --serve
+
+# 3. Optional: Run automated Headless-Chrome UI, Accessibility, Tooltip & JSON-RPC MCP E2E test suite
+python3 tests/test_ui_e2e.py
 ```
 
 ### Option C — Test Standards-Compliant Zero-LLM MCP Server (`POST /mcp`)
 ```bash
-# List all 5 compiled Samyama Graph MCP endpoints & Cypher templates (JSON-RPC 2.0)
+# List all 6 compiled Samyama Graph MCP endpoints & Cypher templates (JSON-RPC 2.0)
 curl -sS -X POST https://jansetu-graph.azurewebsites.net/mcp \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | jq .

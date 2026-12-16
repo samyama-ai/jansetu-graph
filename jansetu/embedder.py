@@ -224,7 +224,7 @@ class Param2EmbedClient:
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "JanSetuGraph/1.0 (BharatGen-Embeddathon; +https://samyama.ai)",
+            "User-Agent": "JanSetuGraph/2.3 (BharatGen-Embeddathon; +https://samyama.ai)",
             "Authorization": f"Bearer {self.api_key}",
         }
 
@@ -300,7 +300,7 @@ class Param2EmbedClient:
         if missing_indices and self.mode == "unconfigured":
             raise RuntimeError(
                 "Param 2 Embedding API key not configured for uncached query! Export PARAM_API_KEY='<key>' "
-                "(pre-cached corpus, 36-query benchmark, and all 10 UI demo chips work offline from verified param2-embedding vectors)."
+                "(pre-cached 278-node corpus, 78-query 24-language benchmark, and all 34 UI demo chips work offline from verified param2-embedding vectors)."
             )
 
         cache_hits = len(texts) - len(missing_indices)

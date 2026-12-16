@@ -29,7 +29,7 @@ from jansetu.ui_template import UI_HTML
 
 app = FastAPI(
     title="JanSetu-Graph (जनसेतु) — Param 2 Embedding × Samyama Graph Zero-LLM MCP",
-    version="2.2.0",
+    version="2.3.0",
 )
 engine = SamyamaCivicGraphEngine()
 
@@ -111,8 +111,8 @@ def api_search(req: SearchRequest, request: Request):
                 content={
                     "error": "event_api_window_closed",
                     "message": (
-                        "BharatGen's 24-hour event API key window (Dec 16 6pm – Dec 17 6pm IST) has closed for uncached strings. "
-                        "Click any of the pre-cached 22-language test chips above (or Tab 2 Grievance Crisis Radar) to run live against cached 2,048-d param2-embedding vectors in Samyama Graph!"
+                        "BharatGen's event API key window has closed for uncached strings. "
+                        "Click any of the pre-cached 24-language test chips above (or switch to Tab 2 Zero-LLM Action Router or Tab 3 Grievance Crisis Radar) to run live against cached 2,048-d param2-embedding vectors in Samyama Graph!"
                     ),
                 },
             )
@@ -203,7 +203,7 @@ def api_healthz() -> dict[str, Any]:
     eff_mode = "param2" if engine.embedder.mode == "param2" else ("param2_cached" if engine.embedder.mode == "unconfigured" else engine.embedder.mode)
     return {
         "ok": st.get("status") == "healthy",
-        "version": "2.2.0",
+        "version": "2.3.0",
         "embedder_mode": eff_mode,
         "samyama_version": st.get("version"),
         "nodes": st.get("storage", {}).get("nodes", 0),

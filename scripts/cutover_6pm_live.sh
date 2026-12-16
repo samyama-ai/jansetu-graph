@@ -76,7 +76,7 @@ for _ in $(seq 1 25); do
 done
 curl -fsS "${JANSETU_SAMYAMA_URL}/api/status" && echo ""
 
-echo "=== [3/4] Building India civic corpus & running 36-query 13-language evaluation benchmark ==="
+echo "=== [3/4] Building India civic & legal-KG corpus & running 78-query 24-language evaluation benchmark ==="
 "$PYTHON_BIN" data/build_india_civic_dataset.py
 "$PYTHON_BIN" eval/run_evaluation.py
 
