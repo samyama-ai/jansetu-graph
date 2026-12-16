@@ -3,17 +3,20 @@
     "engine_version": "1.18.0",
     "embedder_mode": "param2",
     "vector_dim": 2048,
-    "nodes": 176,
-    "edges": 319,
+    "nodes": 278,
+    "edges": 468,
     "clauses_loaded": 21,
     "superseded_chains": 6,
     "grievances_loaded": 36,
     "cross_lingual_similarity_edges": 90,
-    "mcp_tools_loaded": 5,
-    "mcp_exemplars_loaded": 25,
+    "mcp_tools_loaded": 6,
+    "mcp_exemplars_loaded": 30,
     "mcp_scope_slots_loaded": 8,
+    "legal_statutes_loaded": 38,
+    "ipc_bns_transitions_loaded": 21,
+    "supreme_court_cases_loaded": 32,
     "integrity_violations": 0,
-    "elapsed_ms": 1064.16
+    "elapsed_ms": 1463.73
   },
   "retrieval_metrics": {
     "total_in_domain_queries": 37,
@@ -68,14 +71,14 @@
     "pairwise_f1": 1.0
   },
   "mcp_dispatch_metrics": {
-    "total_mcp_queries": 24,
-    "in_domain_mcp_queries": 20,
+    "total_mcp_queries": 28,
+    "in_domain_mcp_queries": 24,
     "adversarial_ood_mcp_queries": 4,
     "tool_selection_accuracy": 1.0,
     "joint_tool_and_slot_accuracy": 1.0,
     "in_domain_joint_slot_accuracy": 1.0,
     "ood_verb_trap_abstention_rate": 1.0,
-    "mean_bipartite_hnsw_ms": 1.208
+    "mean_bipartite_hnsw_ms": 1.466
   },
   "model_compliance_audit": {
     "mode": "param2",
@@ -84,10 +87,10 @@
     "llm_calls": 0,
     "reranker_calls": 0,
     "secondary_embedding_calls": 0,
-    "network_texts_embedded": 207,
-    "total_prompt_tokens": 11832,
-    "total_credits_spent": 1.1832,
-    "cache_hits": 956
+    "network_texts_embedded": 254,
+    "total_prompt_tokens": 16940,
+    "total_credits_spent": 1.694,
+    "cache_hits": 1398
   },
   "per_query": [
     {
@@ -98,7 +101,7 @@
       "flat_top1": "CL-PMJAY-2018-OLD",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
       "passed_r1": true,
-      "hnsw_ms": 0.248
+      "hnsw_ms": 0.323
     },
     {
       "qid": "Q02",
@@ -108,7 +111,7 @@
       "flat_top1": "CL-PMJAY-2024-70PLUS",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
       "passed_r1": true,
-      "hnsw_ms": 0.404
+      "hnsw_ms": 0.206
     },
     {
       "qid": "Q03",
@@ -118,7 +121,7 @@
       "flat_top1": "CL-MAHAGIRL-2019-OLD",
       "graph_top1": "CL-MAHAGIRL-2024-100PCT",
       "passed_r1": true,
-      "hnsw_ms": 0.236
+      "hnsw_ms": 0.232
     },
     {
       "qid": "Q04",
@@ -128,7 +131,7 @@
       "flat_top1": "CL-MAHAGIRL-2024-100PCT",
       "graph_top1": "CL-MAHAGIRL-2024-100PCT",
       "passed_r1": true,
-      "hnsw_ms": 0.23
+      "hnsw_ms": 0.222
     },
     {
       "qid": "Q05",
@@ -138,7 +141,7 @@
       "flat_top1": "CL-PMKISAN-2024-EKYC",
       "graph_top1": "CL-PMKISAN-2024-EKYC",
       "passed_r1": true,
-      "hnsw_ms": 0.225
+      "hnsw_ms": 0.278
     },
     {
       "qid": "Q06",
@@ -148,7 +151,7 @@
       "flat_top1": "CL-PMKISAN-2019-OLD",
       "graph_top1": "CL-PMKISAN-2024-EKYC",
       "passed_r1": true,
-      "hnsw_ms": 0.238
+      "hnsw_ms": 0.224
     },
     {
       "qid": "Q07",
@@ -158,7 +161,7 @@
       "flat_top1": "CL-PMFBY-2024-72HR",
       "graph_top1": "CL-PMFBY-2024-72HR",
       "passed_r1": true,
-      "hnsw_ms": 0.223
+      "hnsw_ms": 0.206
     },
     {
       "qid": "Q08",
@@ -168,7 +171,7 @@
       "flat_top1": "CL-PMFBY-2024-72HR",
       "graph_top1": "CL-PMFBY-2024-72HR",
       "passed_r1": true,
-      "hnsw_ms": 0.244
+      "hnsw_ms": 0.208
     },
     {
       "qid": "Q09",
@@ -178,7 +181,7 @@
       "flat_top1": "CL-SVANIDHI-2024-TRANCHE3",
       "graph_top1": "CL-SVANIDHI-2024-TRANCHE3",
       "passed_r1": true,
-      "hnsw_ms": 0.32
+      "hnsw_ms": 0.213
     },
     {
       "qid": "Q10",
@@ -188,7 +191,7 @@
       "flat_top1": "CL-SVANIDHI-2020-OLD",
       "graph_top1": "CL-SVANIDHI-2024-TRANCHE3",
       "passed_r1": true,
-      "hnsw_ms": 0.244
+      "hnsw_ms": 0.2
     },
     {
       "qid": "Q11",
@@ -198,7 +201,7 @@
       "flat_top1": "CL-CYBER-2024-1930",
       "graph_top1": "CL-CYBER-2024-1930",
       "passed_r1": true,
-      "hnsw_ms": 0.213
+      "hnsw_ms": 0.221
     },
     {
       "qid": "Q12",
@@ -208,7 +211,7 @@
       "flat_top1": "CL-CYBER-2024-1930",
       "graph_top1": "CL-CYBER-2024-1930",
       "passed_r1": true,
-      "hnsw_ms": 0.228
+      "hnsw_ms": 0.225
     },
     {
       "qid": "Q13",
@@ -218,7 +221,7 @@
       "flat_top1": "CL-JANAUSHADHI-2024",
       "graph_top1": "CL-JANAUSHADHI-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.258
+      "hnsw_ms": 0.227
     },
     {
       "qid": "Q14",
@@ -228,7 +231,7 @@
       "flat_top1": "CL-PMKUSUM-SOLAR-2024",
       "graph_top1": "CL-PMKUSUM-SOLAR-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.225
+      "hnsw_ms": 0.226
     },
     {
       "qid": "Q15",
@@ -238,7 +241,7 @@
       "flat_top1": "CL-SUKANYA-2024",
       "graph_top1": "CL-SUKANYA-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.24
+      "hnsw_ms": 0.195
     },
     {
       "qid": "Q16",
@@ -248,7 +251,7 @@
       "flat_top1": "CL-SUKANYA-2024",
       "graph_top1": "CL-SUKANYA-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.242
+      "hnsw_ms": 0.238
     },
     {
       "qid": "Q17",
@@ -258,7 +261,7 @@
       "flat_top1": "CL-VISHWAKARMA-2024",
       "graph_top1": "CL-VISHWAKARMA-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.285
+      "hnsw_ms": 0.238
     },
     {
       "qid": "Q18",
@@ -268,7 +271,7 @@
       "flat_top1": "CL-VISHWAKARMA-2024",
       "graph_top1": "CL-VISHWAKARMA-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.221
+      "hnsw_ms": 0.204
     },
     {
       "qid": "Q19",
@@ -278,7 +281,7 @@
       "flat_top1": "CL-PMAYG-2024",
       "graph_top1": "CL-PMAYG-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.231
+      "hnsw_ms": 0.217
     },
     {
       "qid": "Q20",
@@ -288,7 +291,7 @@
       "flat_top1": "CL-PMAYG-2024",
       "graph_top1": "CL-PMAYG-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.403
+      "hnsw_ms": 0.215
     },
     {
       "qid": "Q21",
@@ -298,7 +301,7 @@
       "flat_top1": "CL-ESHRAM-2024",
       "graph_top1": "CL-ESHRAM-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.236
+      "hnsw_ms": 0.219
     },
     {
       "qid": "Q22",
@@ -308,7 +311,7 @@
       "flat_top1": "CL-ESHRAM-2024",
       "graph_top1": "CL-ESHRAM-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.211
+      "hnsw_ms": 0.246
     },
     {
       "qid": "Q23",
@@ -318,7 +321,7 @@
       "flat_top1": "CL-ONORC-PDS-2024",
       "graph_top1": "CL-ONORC-PDS-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.359
+      "hnsw_ms": 0.201
     },
     {
       "qid": "Q24",
@@ -328,7 +331,7 @@
       "flat_top1": "CL-CYBER-2024-1930",
       "graph_top1": "CL-CYBER-2024-1930",
       "passed_r1": true,
-      "hnsw_ms": 0.661
+      "hnsw_ms": 0.182
     },
     {
       "qid": "Q25",
@@ -338,7 +341,7 @@
       "flat_top1": "CL-TN-PUDHUMAIPEN-2024",
       "graph_top1": "CL-TN-PUDHUMAIPEN-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.241
+      "hnsw_ms": 0.207
     },
     {
       "qid": "Q26",
@@ -348,7 +351,7 @@
       "flat_top1": "CL-MAHA-LADKIBAHIN-2024",
       "graph_top1": "CL-MAHA-LADKIBAHIN-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.319
+      "hnsw_ms": 0.198
     },
     {
       "qid": "Q27",
@@ -358,7 +361,7 @@
       "flat_top1": "CL-PMJAY-2024-70PLUS",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
       "passed_r1": true,
-      "hnsw_ms": 0.292
+      "hnsw_ms": 0.217
     },
     {
       "qid": "Q28",
@@ -368,7 +371,7 @@
       "flat_top1": "CL-SUKANYA-2024",
       "graph_top1": "CL-SUKANYA-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.252
+      "hnsw_ms": 0.235
     },
     {
       "qid": "Q29",
@@ -378,7 +381,7 @@
       "flat_top1": "CL-PMJAY-2024-70PLUS",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
       "passed_r1": true,
-      "hnsw_ms": 0.436
+      "hnsw_ms": 0.235
     },
     {
       "qid": "Q30",
@@ -388,7 +391,7 @@
       "flat_top1": "CL-PMKUSUM-SOLAR-2024",
       "graph_top1": "CL-PMKUSUM-SOLAR-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.399
+      "hnsw_ms": 0.214
     },
     {
       "qid": "Q31",
@@ -398,7 +401,7 @@
       "flat_top1": "CL-PMKISAN-2019-OLD",
       "graph_top1": "CL-PMKISAN-2024-EKYC",
       "passed_r1": true,
-      "hnsw_ms": 0.495
+      "hnsw_ms": 0.226
     },
     {
       "qid": "Q32",
@@ -408,7 +411,7 @@
       "flat_top1": "CL-PMFBY-2024-72HR",
       "graph_top1": "CL-PMFBY-2024-72HR",
       "passed_r1": true,
-      "hnsw_ms": 0.444
+      "hnsw_ms": 0.22
     },
     {
       "qid": "Q33",
@@ -418,7 +421,7 @@
       "flat_top1": "CL-JANAUSHADHI-2024",
       "graph_top1": "CL-JANAUSHADHI-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.42
+      "hnsw_ms": 0.25
     },
     {
       "qid": "Q34",
@@ -428,7 +431,7 @@
       "flat_top1": "CL-PMAYG-2024",
       "graph_top1": "CL-PMAYG-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.373
+      "hnsw_ms": 0.329
     },
     {
       "qid": "Q35",
@@ -438,7 +441,7 @@
       "flat_top1": "CL-ESHRAM-2024",
       "graph_top1": "CL-ESHRAM-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.379
+      "hnsw_ms": 0.218
     },
     {
       "qid": "Q36",
@@ -448,7 +451,7 @@
       "flat_top1": "CL-PMAYG-2024",
       "graph_top1": "CL-PMAYG-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.573
+      "hnsw_ms": 0.216
     },
     {
       "qid": "Q37",
@@ -458,7 +461,7 @@
       "flat_top1": "CL-JANAUSHADHI-2024",
       "graph_top1": "CL-JANAUSHADHI-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.56
+      "hnsw_ms": 0.204
     }
   ],
   "ood_details": [
@@ -563,7 +566,7 @@
       "predicted_tool": "samyama.civic.resolve_active_clause",
       "bound_slot": "SCH-PMJAY",
       "passed_joint": true,
-      "hnsw_ms": 1.465
+      "hnsw_ms": 1.64
     },
     {
       "mid": "MCP02",
@@ -573,7 +576,7 @@
       "predicted_tool": "samyama.civic.resolve_active_clause",
       "bound_slot": "SCH-TN-PUDHUMAI",
       "passed_joint": true,
-      "hnsw_ms": 1.271
+      "hnsw_ms": 1.506
     },
     {
       "mid": "MCP03",
@@ -583,7 +586,7 @@
       "predicted_tool": "samyama.civic.resolve_active_clause",
       "bound_slot": "SCH-MAHA-LADKIBAHIN",
       "passed_joint": true,
-      "hnsw_ms": 1.556
+      "hnsw_ms": 1.363
     },
     {
       "mid": "MCP04",
@@ -593,7 +596,7 @@
       "predicted_tool": "samyama.civic.resolve_active_clause",
       "bound_slot": "SCH-VISHWAKARMA",
       "passed_joint": true,
-      "hnsw_ms": 1.138
+      "hnsw_ms": 1.582
     },
     {
       "mid": "MCP05",
@@ -603,7 +606,7 @@
       "predicted_tool": "samyama.civic.get_document_checklist",
       "bound_slot": "SCH-PMKISAN",
       "passed_joint": true,
-      "hnsw_ms": 1.227
+      "hnsw_ms": 1.506
     },
     {
       "mid": "MCP06",
@@ -613,7 +616,7 @@
       "predicted_tool": "samyama.civic.get_document_checklist",
       "bound_slot": "SCH-MAHA-LADKIBAHIN",
       "passed_joint": true,
-      "hnsw_ms": 1.13
+      "hnsw_ms": 1.478
     },
     {
       "mid": "MCP07",
@@ -623,7 +626,7 @@
       "predicted_tool": "samyama.civic.get_document_checklist",
       "bound_slot": "SCH-SSY",
       "passed_joint": true,
-      "hnsw_ms": 1.028
+      "hnsw_ms": 1.544
     },
     {
       "mid": "MCP08",
@@ -633,7 +636,7 @@
       "predicted_tool": "samyama.civic.get_document_checklist",
       "bound_slot": "SCH-PMAY",
       "passed_joint": true,
-      "hnsw_ms": 1.061
+      "hnsw_ms": 1.311
     },
     {
       "mid": "MCP09",
@@ -643,7 +646,7 @@
       "predicted_tool": "samyama.civic.audit_supersession_lineage",
       "bound_slot": "SCH-PMJAY",
       "passed_joint": true,
-      "hnsw_ms": 1.13
+      "hnsw_ms": 1.316
     },
     {
       "mid": "MCP10",
@@ -653,7 +656,7 @@
       "predicted_tool": "samyama.civic.audit_supersession_lineage",
       "bound_slot": "SCH-MAHADBT-GIRLS",
       "passed_joint": true,
-      "hnsw_ms": 1.189
+      "hnsw_ms": 1.478
     },
     {
       "mid": "MCP11",
@@ -663,7 +666,7 @@
       "predicted_tool": "samyama.civic.audit_supersession_lineage",
       "bound_slot": "SCH-SVANIDHI",
       "passed_joint": true,
-      "hnsw_ms": 1.312
+      "hnsw_ms": 1.294
     },
     {
       "mid": "MCP12",
@@ -673,7 +676,7 @@
       "predicted_tool": "samyama.civic.audit_supersession_lineage",
       "bound_slot": "SCH-CYBER-1930",
       "passed_joint": true,
-      "hnsw_ms": 1.129
+      "hnsw_ms": 1.294
     },
     {
       "mid": "MCP13",
@@ -683,7 +686,7 @@
       "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
       "bound_slot": "AGRICULTURE",
       "passed_joint": true,
-      "hnsw_ms": 1.147
+      "hnsw_ms": 1.434
     },
     {
       "mid": "MCP14",
@@ -693,7 +696,7 @@
       "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
       "bound_slot": "STATE_MAHARASHTRA",
       "passed_joint": true,
-      "hnsw_ms": 1.278
+      "hnsw_ms": 1.549
     },
     {
       "mid": "MCP15",
@@ -703,7 +706,7 @@
       "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
       "bound_slot": "STATE_TAMIL_NADU",
       "passed_joint": true,
-      "hnsw_ms": 1.153
+      "hnsw_ms": 1.401
     },
     {
       "mid": "MCP16",
@@ -713,7 +716,7 @@
       "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
       "bound_slot": "HEALTHCARE",
       "passed_joint": true,
-      "hnsw_ms": 1.524
+      "hnsw_ms": 1.506
     },
     {
       "mid": "MCP17",
@@ -723,7 +726,7 @@
       "predicted_tool": "samyama.civic.triage_citizen_grievance",
       "bound_slot": "GRIEVANCE_CLUSTER",
       "passed_joint": true,
-      "hnsw_ms": 1.564
+      "hnsw_ms": 1.351
     },
     {
       "mid": "MCP18",
@@ -733,7 +736,7 @@
       "predicted_tool": "samyama.civic.triage_citizen_grievance",
       "bound_slot": "GRIEVANCE_CLUSTER",
       "passed_joint": true,
-      "hnsw_ms": 1.182
+      "hnsw_ms": 1.563
     },
     {
       "mid": "MCP19",
@@ -743,7 +746,7 @@
       "predicted_tool": "samyama.civic.triage_citizen_grievance",
       "bound_slot": "GRIEVANCE_CLUSTER",
       "passed_joint": true,
-      "hnsw_ms": 1.163
+      "hnsw_ms": 1.485
     },
     {
       "mid": "MCP20",
@@ -753,7 +756,7 @@
       "predicted_tool": "samyama.civic.triage_citizen_grievance",
       "bound_slot": "GRIEVANCE_CLUSTER",
       "passed_joint": true,
-      "hnsw_ms": 1.332
+      "hnsw_ms": 1.735
     },
     {
       "mid": "MCP21",
@@ -763,7 +766,7 @@
       "predicted_tool": "ABSTAIN",
       "bound_slot": "ABSTAINED",
       "passed_joint": true,
-      "hnsw_ms": 0.992
+      "hnsw_ms": 1.693
     },
     {
       "mid": "MCP22",
@@ -773,7 +776,7 @@
       "predicted_tool": "ABSTAIN",
       "bound_slot": "ABSTAINED",
       "passed_joint": true,
-      "hnsw_ms": 1.007
+      "hnsw_ms": 1.543
     },
     {
       "mid": "MCP23",
@@ -783,7 +786,7 @@
       "predicted_tool": "ABSTAIN",
       "bound_slot": "ABSTAINED",
       "passed_joint": true,
-      "hnsw_ms": 0.967
+      "hnsw_ms": 1.425
     },
     {
       "mid": "MCP24",
@@ -793,7 +796,47 @@
       "predicted_tool": "ABSTAIN",
       "bound_slot": "ABSTAINED",
       "passed_joint": true,
-      "hnsw_ms": 1.057
+      "hnsw_ms": 1.562
+    },
+    {
+      "mid": "MCP25",
+      "lang": "hi",
+      "expected_tool": "samyama.legal.ipc_bns_precedent_chain",
+      "expected_slot": "IN:BNS:106(2)",
+      "predicted_tool": "samyama.legal.ipc_bns_precedent_chain",
+      "bound_slot": "IN:BNS:106(2)",
+      "passed_joint": true,
+      "hnsw_ms": 1.419
+    },
+    {
+      "mid": "MCP26",
+      "lang": "mr",
+      "expected_tool": "samyama.legal.ipc_bns_precedent_chain",
+      "expected_slot": "IN:BNS:304",
+      "predicted_tool": "samyama.legal.ipc_bns_precedent_chain",
+      "bound_slot": "IN:BNS:304",
+      "passed_joint": true,
+      "hnsw_ms": 1.363
+    },
+    {
+      "mid": "MCP27",
+      "lang": "gu",
+      "expected_tool": "samyama.legal.ipc_bns_precedent_chain",
+      "expected_slot": "IN:BNS:103(2)",
+      "predicted_tool": "samyama.legal.ipc_bns_precedent_chain",
+      "bound_slot": "IN:BNS:103(2)",
+      "passed_joint": true,
+      "hnsw_ms": 1.389
+    },
+    {
+      "mid": "MCP28",
+      "lang": "hi",
+      "expected_tool": "samyama.legal.ipc_bns_precedent_chain",
+      "expected_slot": "IN:BNSS:173",
+      "predicted_tool": "samyama.legal.ipc_bns_precedent_chain",
+      "bound_slot": "IN:BNSS:173",
+      "passed_joint": true,
+      "hnsw_ms": 1.317
     }
   ]
 }

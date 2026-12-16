@@ -22,7 +22,7 @@ flowchart LR
     HNSW --> MCP["Zero-LLM Bipartite MCP Router<br/>(:McpToolExemplar × :Scheme / :McpScopeSlot / :Grievance)"]
     MCP --> GATE{"2-Signal Open-Set Gate<br/>(Anisotropic Cone + Tail Z-Score)"}
     GATE -- "Unbound Slot / Noise Cone" --> STOP["Clean Abstention<br/>(NO_MATCHING_MCP_TOOL / NO_GOOD_ANSWER)"]
-    GATE -- "Grounded Tool × Slot" --> RPC["Deterministic Samyama MCP Execution (POST /mcp)<br/>1. resolve_active_clause (:SUPERSEDED_BY*1..3)<br/>2. get_document_checklist (:REQUIRES_DOCUMENT)<br/>3. audit_supersession_lineage (Old vs Active Diff)<br/>4. list_domain_or_state_schemes (:McpScopeSlot)<br/>5. triage_citizen_grievance (algo.pageRank Medoids)"]
+    GATE -- "Grounded Tool × Slot" --> RPC["Deterministic Samyama MCP Execution (POST /mcp · 6 Typed Tools)<br/>1. resolve_active_clause (:SUPERSEDED_BY*1..3)<br/>2. get_document_checklist (:REQUIRES_DOCUMENT)<br/>3. audit_supersession_lineage (Old vs Active Diff)<br/>4. list_domain_or_state_schemes (:McpScopeSlot)<br/>5. triage_citizen_grievance (algo.pageRank Medoids)<br/>6. ipc_bns_precedent_chain (IPC→BNS 1:N Split + CC-BY-4.0 SC Cases)"]
 ```
 
 ---
@@ -40,7 +40,8 @@ When generative LLMs are absent (or unsafe due to hallucination risk), **flat ve
 
 1. **Zero-LLM Cross-Lingual `Param 2 → Samyama MCP` Server & Bipartite Tool-Entity Router (`POST /mcp` & `POST /api/mcp-dispatch`):**
    - Standard MCP agent stacks require `300–1,800 ms` of autoregressive LLM token decoding to select a tool and extract JSON arguments (and off-the-shelf semantic routers only match tool descriptions, still needing an LLM to fill argument slots).
-   - Because `Samyama Graph` indexes **both** `:McpToolExemplar` intent prototypes **and** typed domain entities (`:CivicClause`/`:Scheme`, `:McpScopeSlot`, `:Grievance`) inside native Rust HNSW sub-indexes, **one `2,048`-d `Param 2` query vector** jointly selects among **5 typed read-only MCP endpoints** (`resolve_active_clause`, `get_document_checklist`, `audit_supersession_lineage`, `list_domain_or_state_schemes`, `triage_citizen_grievance`), binds the exact parameter slot (`scheme_id`, `scope_key`, or `complaint_text`), synthesizes a standards-compliant JSON-RPC 2.0 `tools/call` invocation, and executes Cypher in **`~1.2 ms` (`0` LLM tokens)** — while blocking adversarial verb-frame traps (*"biryani ingredients checklist"*, *"superseded PostgreSQL migrations"*) via bipartite slot grounding!
+   - Because `Samyama Graph` indexes **both** `:McpToolExemplar` intent prototypes **and** typed domain entities (`:CivicClause`/`:Scheme`, `:McpScopeSlot`, `:Grievance`, and `:StatuteSection`) inside 5 native Rust HNSW sub-indexes, **one `2,048`-d `Param 2` query vector** jointly selects among **6 typed read-only MCP endpoints** (`resolve_active_clause`, `get_document_checklist`, `audit_supersession_lineage`, `list_domain_or_state_schemes`, `triage_citizen_grievance`, `ipc_bns_precedent_chain`), binds the exact parameter slot (`scheme_id`, `scope_key`, `active_section_id`, or `complaint_text`), synthesizes a standards-compliant JSON-RPC 2.0 `tools/call` invocation, and executes Cypher in **`~1.4 ms` (`0` LLM tokens)** — while blocking adversarial verb-frame traps (*"biryani ingredients checklist"*, *"superseded PostgreSQL migrations"*) via bipartite slot grounding!
+   - **Federated External Legal-KG (`IPC 1860 → BNS 2024` Non-Bijective Split Disambiguation + `CC-BY-4.0` Supreme Court Precedents):** Beyond welfare circulars, `JanSetu-Graph` federates `38` statutory sections (`21` non-bijective `:SUCCEEDED_BY` `{exact, split, merged}` transitions from `IPC/CrPC` to `BNS/BNSS`) with **`32` real `CC-BY-4.0` Supreme Court of India judgments (`:SupremeCourtCase` & `:SupremeCourtJudge`)**. When a citizen or officer describes a crime in Hindi, Marathi, Gujarati, or Tamil (e.g., hit-and-run `IPC 304A → BNS 106(2)` vs. `106(1)`, chain snatching `IPC 379 → BNS 304` vs. `303`, mob lynching `IPC 302 → BNS 103(2)` vs. `103(1)`, or `CrPC 154 → BNSS 173` Zero-FIR), `Samyama Graph` vector-disambiguates the `1:N` split `BNS` sub-section *and* chains reverse `[:SUCCEEDED_BY]` edges into historical `IPC`-citing Supreme Court precedents (`LSI → PCR` sequential graph chaining).
 2. **Cross-Lingual HNSW Retrieval + Deterministic `:SUPERSEDED_BY` Amendment Graph Walk:**
    - `Param 2 Embedding` maps queries in any of 22 Indian languages into `Samyama Graph`'s native Rust HNSW vector index (`~0.3 ms`), and an automatic Cypher traversal (`OPTIONAL MATCH (c)-[:SUPERSEDED_BY*1..3]->(active:CivicClause {status:'ACTIVE'})`) intercepts outdated circulars, promotes the active superseding resolution, highlights the exact verbatim passage span, and lists connected `:RequiredDoc` vertices.
 3. **Calibrated 2-Signal `"No Good Answer"` Abstention Gate:**
@@ -58,7 +59,7 @@ Per the official BharatGen Embeddathon rules (*"The README must list every call 
 |---|---|---|---|
 | `jansetu/embedder.py` -> `ingest_corpus()` (Clauses) | **`Param 2 Embedding`** (`param2-embedding`, `2,048`-d) | `https://api-3cf4b59f.bharatgen.com/v1/embeddings` | Batch-embeds 21 official civic scheme & state order clauses (including native Tamil & Marathi orders; SQLite-cached). |
 | `jansetu/embedder.py` -> `ingest_corpus()` (Grievances) | **`Param 2 Embedding`** (`param2-embedding`, `2,048`-d) | `https://api-3cf4b59f.bharatgen.com/v1/embeddings` | Batch-embeds 36 incoming multilingual citizen grievances once (SQLite-cached). |
-| `jansetu/mcp_router.py` -> `ingest_mcp_catalog()` (MCP Tools & Scopes) | **`Param 2 Embedding`** (`param2-embedding`, `2,048`-d) | `https://api-3cf4b59f.bharatgen.com/v1/embeddings` | Batch-embeds 25 `:McpToolExemplar` intent prototypes and 8 `:McpScopeSlot` typed catalog slots once at startup (SQLite-cached). |
+| `jansetu/mcp_router.py` -> `ingest_mcp_catalog()` (MCP Tools, Scopes & Statutes) | **`Param 2 Embedding`** (`param2-embedding`, `2,048`-d) | `https://api-3cf4b59f.bharatgen.com/v1/embeddings` | Batch-embeds 30 `:McpToolExemplar` intent prototypes, 8 `:McpScopeSlot` typed catalog slots, and 38 `:StatuteSection` (`IPC/CrPC ↔ BNS/BNSS`) nodes once at startup (SQLite-cached). |
 | `jansetu/mcp_router.py` -> `dispatch_indic_query_to_mcp()` | **`Param 2 Embedding`** (`param2-embedding`, `2,048`-d) | `https://api-3cf4b59f.bharatgen.com/v1/embeddings` | Embeds 1 incoming natural-language query string per Zero-LLM MCP dispatch (`POST /api/mcp-dispatch`). |
 | `jansetu/embedder.py` -> `search_civic_knowledge()` | **`Param 2 Embedding`** (`param2-embedding`, `2,048`-d) | `https://api-3cf4b59f.bharatgen.com/v1/embeddings` | Embeds 1 incoming citizen query string per search request (`POST /api/search`). |
 | `jansetu/embedder.py` -> `triage_live_grievance()` | **`Param 2 Embedding`** (`param2-embedding`, `2,048`-d) | `https://api-3cf4b59f.bharatgen.com/v1/embeddings` | Embeds 1 incoming live citizen complaint for cross-lingual duplicate detection & authority routing. |
@@ -69,7 +70,7 @@ Per the official BharatGen Embeddathon rules (*"The README must list every call 
 
 ## 4. Quantitative Evaluation Summary (`eval/EVALUATION.md`)
 
-Evaluated live on **`param2-embedding` (`2,048`-d)** across **all `22` Scheduled Indian Languages of the 8th Schedule + English + Hinglish (`24` varieties, `74` total benchmark queries — including direct `Hindi → Tamil` and `Kannada → Marathi` retrieval and `5`-endpoint Zero-LLM MCP dispatch)**:
+Evaluated live on **`param2-embedding` (`2,048`-d)** across **all `22` Scheduled Indian Languages of the 8th Schedule + English + Hinglish (`24` varieties, `78` total benchmark queries — including direct `Hindi → Tamil` and `Kannada → Marathi` retrieval, `6`-endpoint Zero-LLM MCP dispatch, and non-bijective `IPC → BNS` + `CC-BY-4.0` Supreme Court precedent chaining)**:
 
 | Benchmark Pillar | Metric | Flat Vector / Tool-Only Baseline | `param2-embedding` + `Samyama Graph` |
 |---|---|---:|---:|
@@ -77,7 +78,7 @@ Evaluated live on **`param2-embedding` (`2,048`-d)** across **all `22` Scheduled
 | **Superseding Circular Traps (`12` Qs)** | **Active-Rule Accuracy** | `66.7%` | **`100.0%`** |
 | **`"No Good Answer"` Abstention (`13` OOD + `37` ID)** | **Abstention F1 (Prec / Rec)** | `0.0%` (forces top-1) | **`100.0%` (`100.0%` / `100.0%`)** |
 | **Multilingual Grievance Radar (`36` tickets)** | **Cluster Purity / Pairwise F1** | — | **`100.0%` / `100.0%`** (`6` clusters) |
-| **Zero-LLM Samyama MCP Dispatch (`24` Qs, `5` MCP tools)** | **Joint Tool + Typed Slot Accuracy** | `0.0%` (needs LLM slot JSON) | **`100.0%`** (`1.21 ms` HNSW) |
+| **Zero-LLM Samyama MCP Dispatch (`28` Qs, `6` MCP tools)** | **Joint Tool + Typed Slot Accuracy** | `0.0%` (needs LLM slot JSON) | **`100.0%`** (`~1.5 ms` HNSW) |
 | **MCP Adversarial Verb-Frame Traps (`4` OOD Qs)** | **`no_matching_tool` Abstention** | `0.0%` (tool-only false match) | **`100.0%`** |
 
 See [`eval/EVALUATION.md`](eval/EVALUATION.md) and [`eval/evaluation_report.json`](eval/evaluation_report.json) for per-query cross-lingual breakdowns and `2,048`-d anisotropic cone diagnostics.
@@ -120,4 +121,6 @@ curl -sS -X POST https://jansetu-graph.azurewebsites.net/api/mcp-dispatch \
 ## 6. Credits & Licences
 - **AI Model:** BharatGen `Param 2 Embedding` (`bharatgen.com`).
 - **Open-Source Graph & Vector Engine:** [`Samyama Graph`](https://github.com/samyama-ai/samyama-graph) (`Apache-2.0`).
-- **Public Civic Reference Schemes:** Public-domain Government of India & Maharashtra scheme guidelines (`PM-JAY`, `PM-KISAN`, `PMFBY`, `PM-KUSUM`, `MahaDBT`, `Sukanya Samriddhi`, `PM SVANidhi`, `PM Vishwakarma`, `I4C 1930`, `PMAY`, `e-Shram`, `ONORC`).
+- **Public Civic & Legal Reference Datasets:**
+  - Public-domain Government of India, Tamil Nadu & Maharashtra scheme guidelines (`PM-JAY`, `PM-KISAN`, `PMFBY`, `PM-KUSUM`, `MahaDBT`, `Majhi Ladki Bahin`, `Pudhumai Penn`, `Sukanya Samriddhi`, `PM SVANidhi`, `PM Vishwakarma`, `I4C 1930`, `PMAY`, `e-Shram`, `ONORC`).
+  - Parliament of India / IndiaCode & BPR&D public-domain `IPC 1860` / `CrPC 1973` $\leftrightarrow$ `BNS 2023` / `BNSS 2023` non-bijective statutory crosswalk (`IN-Statutory-Public-Domain`), federated with `32` real Indian Supreme Court judgments (`CC-BY-4.0`, 2016 Supreme Court Judgments KG). Sequential `Statute → Prior Case` graph chaining inspired by Paul, Ghosh & Goyal (IIT Kharagpur, ACM IKDD CODS 2026).

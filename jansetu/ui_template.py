@@ -345,8 +345,8 @@ UI_HTML = r"""<!DOCTYPE html>
       <div class="kpi-lbl">Pure-Rust in-memory HNSW + CSR property graph &amp; <code>algo.pageRank()</code> medoids (zero neural weights)</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-val" style="color:var(--indigo);">0 LLM · 5 MCP Tools</div>
-      <div class="kpi-lbl">100% Zero-LLM Bipartite <code>Param 2 → Samyama MCP</code> tool + typed entity slot dispatch &amp; open-set gate</div>
+      <div class="kpi-val" style="color:var(--indigo);">0 LLM · 6 MCP Tools</div>
+      <div class="kpi-lbl">Zero-LLM Bipartite <code>Param 2 → Samyama MCP</code> + federated <code>IPC→BNS</code> &amp; <code>CC-BY-4.0</code> Supreme Court KG</div>
     </div>
   </div>
 
@@ -461,6 +461,14 @@ UI_HTML = r"""<!DOCTYPE html>
         <span class="chip indic2indic" onclick="setMcp('महाराष्ट्र राज्य शासनाच्या महिला व विद्यार्थिनींसाठी सर्व शासकीय योजनांची संपूर्ण यादी दाखवा.')">Marathi · List Maharashtra Schemes</span>
         <span class="chip indic2indic" onclick="setMcp('தமிழ்நாடு அரசு திட்டங்கள் மற்றும் அரசாணைகளின் முழு பட்டியலைக் காட்டுக.')">Tamil · List Tamil Nadu GOs</span>
         <span class="chip indic2indic" onclick="setMcp('ఆరోగ్య మరియు చౌక మందుల రంగానికి సంబంధించిన అన్ని ప్రభుత్వ పథకాల జాబితా చెప్పండి.')">Telugu · List Healthcare Schemes</span>
+      </div>
+
+      <div class="chip-group-row">
+        <span class="chip-group-label">🏛️ IPC→BNS + SC Cases:</span>
+        <span class="chip trap" onclick="setMcp('तेज़ रफ़्तार ट्रक ड्राइवर ने बाइक सवार को कुचल दिया और बिना पुलिस को बताए मौके से फरार हो गया (Hit-and-run) — पुरानी IPC 304A की जगह नई BNS धारा और सुप्रीम कोर्ट के फैसले बताइए।')">Hindi · Hit-and-Run (IPC 304A→BNS 106(2))</span>
+        <span class="chip trap" onclick="setMcp('रस्त्यावरून चालताना सोनसाखळी मंगळसूत्र हिसकावून पळवून नेली (Chain snatching) — जुन्या IPC 379 ऐवजी नवीन भारतीय न्याय संहिता BNS कलम आणि सर्वोच्च न्यायालयाचे निवाडे दाखवा.')">Marathi · Snatching (IPC 379→BNS 304)</span>
+        <span class="chip trap" onclick="setMcp('પાંચ કે વધુ લોકોના ટોળાએ ભેગા મળીને હત્યા કરી (મોબ લિંચિંગ / Mob lynching) — જૂની IPC 302 ને બદલે નવી BNS કલમ અને સુપ્રીમ કોર્ટના ચુકાદાઓ જણાવો.')">Gujarati · Mob Lynching (IPC 302→BNS 103(2))</span>
+        <span class="chip trap" onclick="setMcp('दूसरे जिले के पुलिस थाने में ज़ीरो एफआईआर (Zero-FIR / e-FIR) दर्ज करने से मना कर रहे हैं — पुराने CrPC 154 की जगह नया BNSS नियम और सुप्रीम कोर्ट फैसला क्या है?')">Hindi · Zero-FIR (CrPC 154→BNSS 173)</span>
       </div>
 
       <div class="chip-group-row">
@@ -1118,8 +1126,8 @@ function renderMcpRankingCard(d) {
   }).join('');
   return `
     <div class="card">
-      <strong style="font-size:14px;">📊 5-Endpoint Bipartite Scoring Matrix</strong>
-      <div class="meta" style="margin:4px 0 8px;">Joint score combines <code>:McpToolExemplar</code> intent cosine with schema-constrained entity/scope HNSW grounding.</div>
+      <strong style="font-size:14px;">📊 6-Endpoint Bipartite Scoring Matrix</strong>
+      <div class="meta" style="margin:4px 0 8px;">Joint score combines <code>:McpToolExemplar</code> intent cosine with schema-constrained entity/scope/statute HNSW grounding.</div>
       <table class="audit-tbl">
         <thead><tr><th>MCP Endpoint</th><th>Intent</th><th>Slot</th><th>Joint</th><th>Gate</th></tr></thead>
         <tbody>${rows}</tbody>
@@ -1200,6 +1208,44 @@ function renderMcpStructuredResult(d) {
         <span class="badge b-amber">📡 ${escHtml(out.verdict)}</span>
         ${out.matched_cluster_medoid ? `<h3 style="margin:10px 0 6px;">Extractive Medoid (${escHtml(out.matched_cluster_medoid_lang)}): ${escHtml(out.matched_cluster_medoid)}</h3>` : ''}
         ${pol ? `<div style="margin-top:8px; font-size:13.5px; color:var(--green);">🏛️ <b>Routed SLA Authority:</b> ${escHtml(pol.authority)} — ${escHtml(pol.scheme_name)} (<code>${escHtml(pol.clause_id)}</code>)</div>` : ''}
+      </div>`;
+  }
+
+  if (t === 'samyama.legal.ipc_bns_precedent_chain') {
+    const bns = out.active_bns_statute || {};
+    const ipc = out.repealed_ipc_parent;
+    const sibs = (out.sibling_split_sections_ruled_out || []).map(s =>
+      `<span class="badge b-amber">Ruled out split sibling: ${escHtml(s.section_id)} (${escHtml(s.title.slice(0, 34))})</span>`
+    ).join(' ');
+    const casesHtml = (out.supreme_court_precedents || []).map(c => `
+      <div style="padding:10px 12px; border:1px solid var(--border); border-radius:9px; margin-top:8px; background:var(--surface-solid);">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <b>⚖️ ${escHtml(c.title)} (${c.year})</b>
+          <span class="badge b-cyan">${escHtml(c.license)} · Supreme Court</span>
+        </div>
+        <div class="meta" style="margin-top:4px;"><b>Bench Judges:</b> ${escHtml((c.bench_judges || []).join(', '))}</div>
+        <div class="meta" style="margin-top:3px;"><b>Holdings / Topics:</b> ${escHtml((c.legal_topics || []).join(' · '))}</div>
+      </div>`).join('');
+    return `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span class="badge b-indigo">🏛️ Non-Bijective IPC→BNS Statutory Crosswalk + Prior Case Chain</span>
+          <span class="badge b-green">${escHtml(bns.section_id)} ACTIVE</span>
+        </div>
+        <h3 style="margin:10px 0 6px;">${escHtml(bns.title)}</h3>
+        <div class="diff-grid" style="margin-bottom:10px;">
+          <div class="diff-box diff-bad">
+            <strong style="color:var(--red);">🕰️ Repealed Legacy Statute (${ipc ? escHtml(ipc.section_id) : 'N/A'})</strong>
+            <div style="margin-top:5px;">${ipc ? `<b>${escHtml(ipc.title)}</b><br/>Mode: <code>${escHtml(ipc.mapping_type)}</code> — ${escHtml(ipc.change_note)}` : 'Net-new BNS codification.'}</div>
+          </div>
+          <div class="diff-box diff-good">
+            <strong style="color:var(--green);">✅ Active 2024 Statute (${escHtml(bns.section_id)})</strong>
+            <div style="margin-top:5px;"><b>Max Punishment:</b> ${escHtml(bns.max_punishment)}<br/>${escHtml(bns.summary)}</div>
+          </div>
+        </div>
+        ${sibs ? `<div style="margin-bottom:10px; display:flex; flex-wrap:wrap; gap:6px;">${sibs}</div>` : ''}
+        <div class="meta" style="font-weight:700;">Chained Historical Supreme Court of India Precedents (<code>legal-judgments-graph-kg</code>, ${out.supreme_court_precedents_count} cases via reverse <code>[:SUCCEEDED_BY]</code>):</div>
+        ${casesHtml}
       </div>`;
   }
 
@@ -1296,7 +1342,10 @@ async function loadAuditHeader() {
 }
 
 loadAuditHeader();
-if (window.location.hash === '#mcp') {
+if (window.location.hash === '#mcp-legal') {
+  switchTab('mcp');
+  setMcp('तेज़ रफ़्तार ट्रक ड्राइवर ने बाइक सवार को कुचल दिया और बिना पुलिस को बताए मौके से फरार हो गया (Hit-and-run) — पुरानी IPC 304A की जगह नई BNS धारा और सुप्रीम कोर्ट के फैसले बताइए।');
+} else if (window.location.hash === '#mcp') {
   switchTab('mcp');
 } else if (window.location.hash === '#grievances') {
   switchTab('grievances');

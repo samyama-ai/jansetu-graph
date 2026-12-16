@@ -21,6 +21,12 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from jansetu.graph_engine import SamyamaCivicGraphEngine
 
+from jansetu.legal_kg_seed import (
+    LEGAL_STATUTES,
+    LEGAL_TRANSITIONS,
+    SUPREME_COURT_PRECEDENTS,
+)
+
 
 MCP_PROTOCOL_VERSION = "2024-11-05"
 
@@ -201,6 +207,43 @@ MCP_TOOLS_CATALOG: list[dict[str, Any]] = [
             "মেরे खाते से धोखाधड़ी से पैसे उड़ गए हैं, तुरंत मदद और कार्रवाई करें। మా ఊరిలో ట్రాన్స్‌ఫార్మర్ కాలిపోయింది, వెంటనే ఫిర్యాదు పరిష్కరించండి.",
         ],
     },
+    {
+        "name": "samyama.legal.ipc_bns_precedent_chain",
+        "title": "Non-Bijective IPC→BNS 2024 Split Statute Resolution & Supreme Court Precedent Chain",
+        "slot_type": "StatuteSection",
+        "description": (
+            "Resolves criminal-law and police FIR queries across repealed IPC 1860 / CrPC 1973 and active Bharatiya Nyaya Sanhita "
+            "(BNS 2023/2024) / BNSS sections — disambiguating non-bijective 1:N split offences (e.g. IPC 302 -> BNS 103(2) mob lynching, "
+            "IPC 304A -> BNS 106(2) hit-and-run, IPC 379 -> BNS 304 snatching, CrPC 154 -> BNSS 173 Zero-FIR) and chaining reverse "
+            "[:SUCCEEDED_BY] edges into CC-BY-4.0 Supreme Court of India precedents (:SupremeCourtCase & :SupremeCourtJudge)."
+        ),
+        "cypher_template": (
+            "MATCH (bns:StatuteSection {section_id: $active_section_id}) "
+            "OPTIONAL MATCH (ipc:StatuteSection)-[tr:SUCCEEDED_BY]->(bns) "
+            "OPTIONAL MATCH (ipc)-[:SUCCEEDED_BY]->(sib:StatuteSection) WHERE sib.section_id <> bns.section_id "
+            "OPTIONAL MATCH (sc:SupremeCourtCase)-[:CITES_SECTION]->(ipc) "
+            "OPTIONAL MATCH (j:SupremeCourtJudge)-[:DECIDED]->(sc) "
+            "RETURN bns, ipc, tr.mapping_type, tr.change_note, collect(DISTINCT sib.section_id), "
+            "collect(DISTINCT {case_id: sc.case_id, title: sc.title, year: sc.year, judges: sc.judges, topics: sc.topics})"
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "active_section_id": {
+                    "type": "string",
+                    "description": "Disambiguated active BNS/BNSS :StatuteSection ID (e.g., IN:BNS:106(2), IN:BNS:304, IN:BNS:103(2), IN:BNSS:173) or legacy IPC ID.",
+                }
+            },
+            "required": ["active_section_id"],
+        },
+        "exemplars": [
+            "Which Bharatiya Nyaya Sanhita (BNS 2024) or BNSS criminal law section replaces the old IPC or CrPC section for this crime (hit and run, chain snatching, mob lynching, murder, cheating 420, Zero-FIR, forensic visit), and what Supreme Court judgment precedents apply?",
+            "इस अपराध (हिट एंड रन, चेन स्नैचिंग, मॉब लिंचिंग, चोरी, धोखाधड़ी ४२०, दहेज प्रताड़ना या ज़ीरो एफआईआर) में पुरानी IPC/CrPC धारा की जगह नई भारतीय न्याय संहिता (BNS / BNSS) की कौन सी धारा और सुप्रीम कोर्ट के फैसले लागू होंगे?",
+            "या गुन्ह्यासाठी जुन्या आयपीसी (IPC) कलमाऐवजी नवीन भारतीय न्याय संहिता (BNS / BNSS) मधील कोणते कलम आणि सर्वोच्च न्यायालयाचे निवाडे (Supreme Court judgments) लागू होतात?",
+            "આ ગુના માટે જૂની IPC કલમને બદલે નવી ભારતીય ન્યાય સંહિતા (BNS) ની કઈ કલમ અને સુપ્રીમ કોર્ટના ચુકાદાઓ લાગુ પડે છે?",
+            "இந்த குற்றத்திற்கு பழைய IPC சட்டப்பிரிவுக்கு பதிலாக புதிய பாரதிய நியாய சன்ஹிதா (BNS) பிரிவு மற்றும் உச்ச நீதிமன்ற தீர்ப்புகள் என்ன?",
+        ],
+    },
 ]
 
 
@@ -314,11 +357,20 @@ def ingest_mcp_catalog(engine: "SamyamaCivicGraphEngine") -> dict[str, int]:
         [s["text"] for s in MCP_SCOPE_SLOTS],
         purpose="ingest_mcp_scope_slots",
     )
+    statute_embed_texts = [
+        f"{st['act_name']} Section {st['section_number']} ({st['section_id']}) | {st['title']}\n{st['summary']}\n{st['keywords_multilingual']}"
+        for st in LEGAL_STATUTES
+    ]
+    statute_vecs = engine.embedder.embed_texts(
+        statute_embed_texts,
+        purpose="ingest_legal_statutes",
+    )
     dim = len(ex_vecs[0])
 
     for idx_q in [
         f"CREATE VECTOR INDEX mcp_exemplar_hnsw FOR (e:McpToolExemplar) ON (e.embedding) OPTIONS {{dimensions: {dim}}}",
         f"CREATE VECTOR INDEX mcp_scope_hnsw FOR (s:McpScopeSlot) ON (s.embedding) OPTIONS {{dimensions: {dim}}}",
+        f"CREATE VECTOR INDEX statute_section_hnsw FOR (st:StatuteSection) ON (st.embedding) OPTIONS {{dimensions: {dim}}}",
     ]:
         try:
             engine.cypher(idx_q)
@@ -384,10 +436,78 @@ def ingest_mcp_catalog(engine: "SamyamaCivicGraphEngine") -> dict[str, int]:
         {"rows": scope_rows},
     )
 
+    # Load Federated External Legal-KG (:StatuteSection IPC<->BNS + CC-BY-4.0 :SupremeCourtCase & :SupremeCourtJudge)
+    statute_rows = [{**st, "embedding": v} for st, v in zip(LEGAL_STATUTES, statute_vecs)]
+    engine.cypher(
+        """UNWIND $rows AS r
+           CREATE (:StatuteSection {
+               section_id: r.section_id,
+               act_code: r.act_code,
+               act_name: r.act_name,
+               section_number: r.section_number,
+               status: r.status,
+               title: r.title,
+               max_punishment: r.max_punishment,
+               summary: r.summary,
+               embedding: r.embedding
+           })""",
+        {"rows": statute_rows},
+    )
+    engine.cypher(
+        """UNWIND $trs AS tr
+           MATCH (src:StatuteSection {section_id: tr.src_id})
+           MATCH (tgt:StatuteSection {section_id: tr.tgt_id})
+           CREATE (src)-[:SUCCEEDED_BY {
+               mapping_type: tr.mapping_type,
+               change_note: tr.change_note
+           }]->(tgt)""",
+        {"trs": LEGAL_TRANSITIONS},
+    )
+    engine.cypher(
+        """UNWIND $cases AS c
+           CREATE (sc:SupremeCourtCase {
+               case_id: c.case_id,
+               title: c.title,
+               year: c.year,
+               judges: c.judges,
+               topics: c.topics,
+               source: c.source,
+               license: c.license
+           })""",
+        {"cases": SUPREME_COURT_PRECEDENTS},
+    )
+    cite_links = [
+        {"case_id": c["case_id"], "sec_id": sec_id}
+        for c in SUPREME_COURT_PRECEDENTS
+        for sec_id in c["cites_sections"]
+    ]
+    engine.cypher(
+        """UNWIND $links AS lk
+           MATCH (sc:SupremeCourtCase {case_id: lk.case_id})
+           MATCH (st:StatuteSection {section_id: lk.sec_id})
+           CREATE (sc)-[:CITES_SECTION]->(st)""",
+        {"links": cite_links},
+    )
+    judge_links = [
+        {"case_id": c["case_id"], "judge_name": jname}
+        for c in SUPREME_COURT_PRECEDENTS
+        for jname in c["judges"]
+    ]
+    engine.cypher(
+        """UNWIND $links AS lk
+           MATCH (sc:SupremeCourtCase {case_id: lk.case_id})
+           MERGE (j:SupremeCourtJudge {name: lk.judge_name})
+           CREATE (j)-[:DECIDED]->(sc)""",
+        {"links": judge_links},
+    )
+
     return {
         "mcp_tools_loaded": len(tool_nodes),
         "mcp_exemplars_loaded": len(exemplar_rows),
         "mcp_scope_slots_loaded": len(scope_rows),
+        "legal_statutes_loaded": len(statute_rows),
+        "ipc_bns_transitions_loaded": len(LEGAL_TRANSITIONS),
+        "supreme_court_cases_loaded": len(SUPREME_COURT_PRECEDENTS),
     }
 
 
@@ -587,6 +707,105 @@ def execute_mcp_tool(
         elapsed = round((time.perf_counter() - t0) * 1000.0, 3)
         return triage, float(triage.get("samyama_hnsw_ms", elapsed))
 
+    if tool_name == "samyama.legal.ipc_bns_precedent_chain":
+        sec_id = str(arguments.get("active_section_id", "")).strip()
+        if not sec_id:
+            raise ValueError("Missing required argument: active_section_id")
+        # If caller passed a legacy IPC/CrPC ID directly via JSON-RPC tools/call, promote to first active BNS child
+        check_res = engine.cypher(
+            """MATCH (s:StatuteSection {section_id: $sid})
+               OPTIONAL MATCH (s)-[:SUCCEEDED_BY]->(succ:StatuteSection)
+               RETURN s.status, collect(succ.section_id)""",
+            {"sid": sec_id},
+        )
+        cy_ms = float(check_res.get("stats", {}).get("elapsed_ms", 0.0))
+        if not check_res["records"]:
+            return {"found": False, "active_section_id": sec_id}, cy_ms
+        if check_res["records"][0][0] != "ACTIVE_2024" and check_res["records"][0][1]:
+            sec_id = sorted(check_res["records"][0][1])[0]
+
+        res = engine.cypher(
+            """MATCH (bns:StatuteSection {section_id: $sid})
+               OPTIONAL MATCH (ipc:StatuteSection)-[tr:SUCCEEDED_BY]->(bns)
+               OPTIONAL MATCH (ipc)-[sib_tr:SUCCEEDED_BY]->(sib:StatuteSection)
+               WHERE sib.section_id <> bns.section_id
+               RETURN bns.section_id, bns.act_name, bns.section_number, bns.title, bns.max_punishment, bns.summary,
+                      ipc.section_id, ipc.act_name, ipc.section_number, ipc.title, ipc.max_punishment,
+                      tr.mapping_type, tr.change_note,
+                      collect(DISTINCT sib.section_id)""",
+            {"sid": sec_id},
+        )
+        cy_ms += float(res.get("stats", {}).get("elapsed_ms", 0.0))
+        if not res["records"]:
+            return {"found": False, "active_section_id": sec_id}, cy_ms
+        r = res["records"][0]
+        ipc_id = r[6]
+        sibling_ids = sorted([x for x in (r[13] or []) if x])
+
+        siblings_detail = []
+        if sibling_ids:
+            sib_q = engine.cypher(
+                """UNWIND $sids AS sid
+                   MATCH (s:StatuteSection {section_id: sid})
+                   RETURN s.section_id, s.title, s.max_punishment""",
+                {"sids": sibling_ids},
+            )
+            cy_ms += float(sib_q.get("stats", {}).get("elapsed_ms", 0.0))
+            siblings_detail = [
+                {"section_id": sr[0], "title": sr[1], "max_punishment": sr[2]}
+                for sr in sib_q["records"]
+            ]
+
+        precedents = []
+        if ipc_id:
+            sc_q = engine.cypher(
+                """MATCH (sc:SupremeCourtCase)-[:CITES_SECTION]->(:StatuteSection {section_id: $ipc_id})
+                   RETURN sc.case_id, sc.title, sc.year, sc.judges, sc.topics, sc.license
+                   ORDER BY sc.case_id LIMIT 5""",
+                {"ipc_id": ipc_id},
+            )
+            cy_ms += float(sc_q.get("stats", {}).get("elapsed_ms", 0.0))
+            precedents = [
+                {
+                    "case_id": cr[0],
+                    "title": cr[1],
+                    "year": cr[2],
+                    "bench_judges": cr[3],
+                    "legal_topics": cr[4],
+                    "license": cr[5],
+                }
+                for cr in sc_q["records"]
+            ]
+
+        return {
+            "found": True,
+            "active_bns_statute": {
+                "section_id": r[0],
+                "act_name": r[1],
+                "section_number": r[2],
+                "title": r[3],
+                "max_punishment": r[4],
+                "summary": r[5],
+            },
+            "repealed_ipc_parent": (
+                {
+                    "section_id": ipc_id,
+                    "act_name": r[7],
+                    "section_number": r[8],
+                    "title": r[9],
+                    "legacy_max_punishment": r[10],
+                    "mapping_type": r[11],
+                    "change_note": r[12],
+                }
+                if ipc_id
+                else None
+            ),
+            "is_non_bijective_split": len(siblings_detail) > 0,
+            "sibling_split_sections_ruled_out": siblings_detail,
+            "supreme_court_precedents_count": len(precedents),
+            "supreme_court_precedents": precedents,
+        }, cy_ms
+
     raise ValueError(f"Unknown Samyama MCP tool: {tool_name!r}")
 
 
@@ -619,12 +838,18 @@ def dispatch_indic_query_to_mcp(
         "RETURN node.gid, node.lang, node.true_cluster, score",
         {"v": qvec},
     )
+    st_res = engine.cypher(
+        "CALL db.index.vector.queryNodes('StatuteSection', 'embedding', $v, 10) YIELD node, score "
+        "RETURN node.section_id, node.status, node.title, score",
+        {"v": qvec},
+    )
 
     hnsw_ms = (
         float(ex_res.get("stats", {}).get("elapsed_ms", 0.0))
         + float(cl_res.get("stats", {}).get("elapsed_ms", 0.0))
         + float(sc_res.get("stats", {}).get("elapsed_ms", 0.0))
         + float(gr_res.get("stats", {}).get("elapsed_ms", 0.0))
+        + float(st_res.get("stats", {}).get("elapsed_ms", 0.0))
     )
 
     # 1. Per-tool intent cosine from McpToolExemplar HNSW hits
@@ -688,15 +913,50 @@ def dispatch_indic_query_to_mcp(
     gr_tail = gr_scores[6:] if len(gr_scores) > 6 else [0.5]
     gr_mu = sum(gr_tail) / len(gr_tail)
     gr_sd = math.sqrt(sum((x - gr_mu) ** 2 for x in gr_tail) / len(gr_tail))
-    z_griev = (s1_griev - gr_mu) / (gr_sd + 0.02)
-    top_gid = gr_hits[0][0] if gr_hits else None
+    z_griev = (top_g_cos_val := s1_griev - gr_mu) / (gr_sd + 0.02)
+    top_gid = gr_hits[0] [0] if gr_hits else None
 
-    # 3. Domain-grounded Open-Set Gate across all 3 typed entity spaces (blocks OOD verb-frame traps!)
+    # Resolve Legal-KG :StatuteSection & Non-Bijective 1:N Split Disambiguation via Query Vector qvec
+    st_hits = st_res.get("records", [])
+    st_scores = [float(r[3]) for r in st_hits]
+    s1_statute = st_scores[0] if st_scores else 0.0
+    st_tail = st_scores[3:] if len(st_scores) > 3 else [0.5]
+    st_mu = sum(st_tail) / len(st_tail)
+    st_sd = math.sqrt(sum((x - st_mu) ** 2 for x in st_tail) / len(st_tail))
+    z_statute = (s1_statute - st_mu) / (st_sd + 0.025)
+    resolved_bns_id = None
+    resolved_bns_title = None
+    if st_hits:
+        raw_sid, raw_status, raw_stitle, _ = st_hits[0]
+        if raw_status == "ACTIVE_2024":
+            # Also check if a sibling split child under the same IPC parent actually scored even higher or verify parent family
+            resolved_bns_id = raw_sid
+            resolved_bns_title = raw_stitle
+        else:
+            # Non-bijective 1:N split disambiguation: score every BNS/BNSS successor directly against qvec!
+            succ_q = engine.cypher(
+                """MATCH (:StatuteSection {section_id: $sid})-[:SUCCEEDED_BY]->(bns:StatuteSection)
+                   RETURN bns.section_id, bns.title, bns.embedding""",
+                {"sid": raw_sid},
+            )
+            hnsw_ms += float(succ_q.get("stats", {}).get("elapsed_ms", 0.0))
+            best_child_sc = -1.0
+            for c_sid, c_title, c_emb in succ_q["records"]:
+                dot = sum(a * b for a, b in zip(qvec, c_emb))
+                if dot > best_child_sc:
+                    best_child_sc = dot
+                    resolved_bns_id = c_sid
+                    resolved_bns_title = c_title
+            if best_child_sc > s1_statute:
+                s1_statute = best_child_sc
+
+    # 3. Domain-grounded Open-Set Gate across all 4 typed entity spaces (blocks OOD verb-frame traps!)
     max_clause_tool_ic = max(
         intent_cos["samyama.civic.resolve_active_clause"],
         intent_cos["samyama.civic.get_document_checklist"],
         intent_cos["samyama.civic.audit_supersession_lineage"],
     )
+    legal_ic = intent_cos["samyama.legal.ipc_bns_precedent_chain"]
     is_smoke = (engine.embedder.mode == "dryrun_smoke")
     if not is_smoke:
         clause_valid = (s1_clause >= 0.77) and (
@@ -707,10 +967,12 @@ def dispatch_indic_query_to_mcp(
         )
         scope_valid = (s1_scope >= 0.79 and z_scope >= 1.25)
         griev_valid = (s1_griev >= 0.84 and z_griev >= 2.1)
+        statute_valid = bool(resolved_bns_id) and (s1_statute >= 0.78) and (z_statute >= 1.20 or legal_ic >= 0.82)
     else:
         clause_valid = s1_clause >= 0.24
         scope_valid = s1_scope >= 0.24
         griev_valid = s1_griev >= 0.24
+        statute_valid = bool(resolved_bns_id) and (s1_statute >= 0.24)
 
     # 4. Bipartite Tool x Slot Compatibility Ranking
     ranking: list[dict[str, Any]] = []
@@ -736,10 +998,17 @@ def dispatch_indic_query_to_mcp(
             joint = 0.58 * ic + 0.42 * slot_cos - specificity_penalty
             slot_args = {"scope_key": top_scope_key}
             slot_preview = f"McpScopeSlot({top_scope_key}: {top_scope_label})"
+        elif tname == "samyama.legal.ipc_bns_precedent_chain":
+            slot_cos = s1_statute
+            slot_ok = statute_valid
+            legal_lead = 0.020 if (s1_statute > s1_clause + 0.015 and s1_statute > s1_griev) else 0.0
+            joint = 0.52 * ic + 0.48 * slot_cos + legal_lead
+            slot_args = {"active_section_id": resolved_bns_id or "UNBOUND"}
+            slot_preview = f"StatuteSection({resolved_bns_id}: {resolved_bns_title})"
         else:  # samyama.civic.triage_citizen_grievance
             slot_cos = s1_griev
             slot_ok = griev_valid
-            griev_lead = 0.025 if (s1_griev >= 0.855 and s1_griev > s1_clause + 0.015) else 0.0
+            griev_lead = 0.025 if (s1_griev >= 0.855 and s1_griev > s1_clause + 0.015 and s1_griev > s1_statute + 0.015) else 0.0
             joint = 0.50 * ic + 0.50 * slot_cos + griev_lead
             slot_args = {"complaint_text": query_text}
             slot_preview = f"GrievanceCluster(nearest={top_gid}, Z={z_griev:.2f})"
@@ -761,7 +1030,7 @@ def dispatch_indic_query_to_mcp(
     ranking.sort(key=lambda r: (r["slot_grounded"], r["joint_bipartite_score"]), reverse=True)
     best = ranking[0]
 
-    if not (clause_valid or scope_valid or griev_valid) or not best["slot_grounded"]:
+    if not (clause_valid or scope_valid or griev_valid or statute_valid) or not best["slot_grounded"]:
         # Clean Conformal / Open-Set Abstention: zero MCP tool invoked!
         naive_forced = max(ranking, key=lambda r: r["intent_cosine"])
         return {
@@ -844,7 +1113,7 @@ def handle_mcp_jsonrpc(engine: "SamyamaCivicGraphEngine", body: dict[str, Any]) 
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {
                     "name": "samyama-jansetu-zero-llm-mcp",
-                    "version": "2.1.0",
+                    "version": "2.2.0",
                 },
             },
         }

@@ -614,6 +614,10 @@ def build_eval_benchmark() -> dict:
         {"mid": "MCP22", "lang": "en", "expected_tool": None, "expected_slot": "ABSTAIN", "query": "List all tables, indexes, and superseded schema migrations in PostgreSQL 16 database."},
         {"mid": "MCP23", "lang": "en", "expected_tool": None, "expected_slot": "ABSTAIN", "query": "Zomato pizza delivery boy forgot oregano packet and cold drink, file urgent complaint!"},
         {"mid": "MCP24", "lang": "en", "expected_tool": None, "expected_slot": "ABSTAIN", "query": "Who won yesterday IPL T20 cricket match and scorecard?"},
+        {"mid": "MCP25", "lang": "hi", "expected_tool": "samyama.legal.ipc_bns_precedent_chain", "expected_slot": "IN:BNS:106(2)", "query": "तेज़ रफ़्तार ट्रक ड्राइवर ने बाइक सवार को कुचल दिया और बिना पुलिस को बताए मौके से फरार हो गया (Hit-and-run) — पुरानी IPC 304A की जगह नई BNS धारा और सुप्रीम कोर्ट के फैसले बताइए।"},
+        {"mid": "MCP26", "lang": "mr", "expected_tool": "samyama.legal.ipc_bns_precedent_chain", "expected_slot": "IN:BNS:304", "query": "रस्त्यावरून चालताना सोनसाखळी मंगळसूत्र हिसकावून पळवून नेली (Chain snatching) — जुन्या IPC 379 ऐवजी नवीन भारतीय न्याय संहिता BNS कलम आणि सर्वोच्च न्यायालयाचे निवाडे दाखवा."},
+        {"mid": "MCP27", "lang": "gu", "expected_tool": "samyama.legal.ipc_bns_precedent_chain", "expected_slot": "IN:BNS:103(2)", "query": "પાંચ કે વધુ લોકોના ટોળાએ ભેગા મળીને હત્યા કરી (મોબ લિંચિંગ / Mob lynching) — જૂની IPC 302 ને બદલે નવી BNS કલમ અને સુપ્રીમ કોર્ટના ચુકાદાઓ જણાવો."},
+        {"mid": "MCP28", "lang": "hi", "expected_tool": "samyama.legal.ipc_bns_precedent_chain", "expected_slot": "IN:BNSS:173", "query": "दूसरे जिले के पुलिस थाने में ज़ीरो एफआईआर (Zero-FIR / e-FIR) दर्ज करने से मना कर रहे हैं — पुराने CrPC 154 की जगह नया BNSS नियम और सुप्रीम कोर्ट फैसला क्या है?"},
     ]
 
     return {
