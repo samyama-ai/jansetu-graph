@@ -1,0 +1,330 @@
+{
+  "in_domain_queries": [
+    {
+      "qid": "Q01",
+      "lang": "hi",
+      "trap": true,
+      "expected_clause": "CL-PMJAY-2024-70PLUS",
+      "query": "मेरे पिताजी ७३ साल के रिटायर्ड कर्मचारी हैं और SECC लिस्ट में नाम नहीं है, क्या उनका ५ लाख वाला आयुष्मान कार्ड बनेगा?"
+    },
+    {
+      "qid": "Q02",
+      "lang": "te",
+      "trap": true,
+      "expected_clause": "CL-PMJAY-2024-70PLUS",
+      "query": "72 ఏళ్ల వృద్ధులకు ఆదాయ పరిమితి లేకుండా 5 లక్షల ఆయుష్మాన్ భారత్ హెల్త్ కార్డు వస్తుందా?"
+    },
+    {
+      "qid": "Q03",
+      "lang": "mr",
+      "trap": true,
+      "expected_clause": "CL-MAHAGIRL-2024-100PCT",
+      "query": "उत्पन्न ७ लाख आहे, मुलीला कॅप राउंडमधून अभियांत्रिकी प्रवेशासाठी किती टक्के शिक्षण फी माफ आहे — ५०% की १००%?"
+    },
+    {
+      "qid": "Q04",
+      "lang": "hinglish",
+      "trap": true,
+      "expected_clause": "CL-MAHAGIRL-2024-100PCT",
+      "query": "Maharashtra 2024 GR ke hisab se OBC/EWS girls ko engineering college me 100% tuition fee waiver milta hai ya 50%?"
+    },
+    {
+      "qid": "Q05",
+      "lang": "hi",
+      "trap": true,
+      "expected_clause": "CL-PMKISAN-2024-EKYC",
+      "query": "पीएम किसान की २००० रुपये वाली किस्त रुक गई है, क्या सिर्फ बैंक IFSC पासबुक देने से आ जाएगी या लैंड सीडिंग और ई-केवायसी जरूरी है?"
+    },
+    {
+      "qid": "Q06",
+      "lang": "mr",
+      "trap": true,
+      "expected_clause": "CL-PMKISAN-2024-EKYC",
+      "query": "पीएम किसान सन्मान निधीचा ₹२००० हप्ता थांबला आहे, कोणत्या तीन गोष्टी पोर्टलवर पूर्ण कराव्या लागतात?"
+    },
+    {
+      "qid": "Q07",
+      "lang": "hi",
+      "trap": true,
+      "expected_clause": "CL-PMFBY-2024-72HR",
+      "query": "बेमौसम बारिश और ओलावृष्टि से फसल खराब हो गई, बीमा क्लेम के लिए कितने घंटे में और किस नंबर पर सूचना देनी होती है?"
+    },
+    {
+      "qid": "Q08",
+      "lang": "te",
+      "trap": true,
+      "expected_clause": "CL-PMFBY-2024-72HR",
+      "query": "అకాల వర్షం వల్ల పంట నష్టపోతే ఫసల్ బీమా కోసం ఎన్ని గంటల్లో హెల్ప్‌లైన్‌కు సమాచారం ఇవ్వాలి?"
+    },
+    {
+      "qid": "Q09",
+      "lang": "hi",
+      "trap": true,
+      "expected_clause": "CL-SVANIDHI-2024-TRANCHE3",
+      "query": "पीएम स्वनिधि योजना में पहला १० हजार का ठेला लोन समय पर चुकाने के बाद अब दूसरी और तीसरी बार में कितना लोन मिलता है?"
+    },
+    {
+      "qid": "Q10",
+      "lang": "ta",
+      "trap": true,
+      "expected_clause": "CL-SVANIDHI-2024-TRANCHE3",
+      "query": "சாலையோர வியாபாரிகளுக்கு பிஎம் ஸ்வநிதி திட்டத்தில் முதல் கடன் கட்டிய பிறகு ₹20,000 மற்றும் ₹50,000 கடன் கிடைக்குமா?"
+    },
+    {
+      "qid": "Q11",
+      "lang": "hi",
+      "trap": true,
+      "expected_clause": "CL-CYBER-2024-1930",
+      "query": "अभी-अभी यूपीआई फिशिंग से मेरे बैंक खाते से पैसे कट गए, क्या ३ दिन बाद ब्रांच जाऊं या तुरंत किस हेल्पलाइन पर कॉल करके अकाउंट फ्रीज कराऊं?"
+    },
+    {
+      "qid": "Q12",
+      "lang": "en",
+      "trap": true,
+      "expected_clause": "CL-CYBER-2024-1930",
+      "query": "Fraudster just drained money via fake UPI link — how do I trigger an immediate Golden Hour bank freeze before going to the branch?"
+    },
+    {
+      "qid": "Q13",
+      "lang": "hi",
+      "trap": false,
+      "expected_clause": "CL-JANAUSHADHI-2024",
+      "query": "शुगर और ब्लड प्रेशर की सस्ती जेनेरिक दवाइयाँ कहाँ मिलती हैं और जन औषधि केंद्र खोलने पर कितनी सहायता मिलती है?"
+    },
+    {
+      "qid": "Q14",
+      "lang": "mr",
+      "trap": false,
+      "expected_clause": "CL-PMKUSUM-SOLAR-2024",
+      "query": "शेतासाठी ७.५ एचपी सौर कृषी पंप बसवण्यासाठी किती टक्के सरकारी अनुदान मिळते व कोणती कागदपत्रे लागतात?"
+    },
+    {
+      "qid": "Q15",
+      "lang": "ta",
+      "trap": false,
+      "expected_clause": "CL-SUKANYA-2024",
+      "query": "8 வயது பெண் குழந்தையின் உயர்கல்விக்கு அஞ்சலக சுகன்யா சம்ரித்தி சேமிப்பு திட்டத்தில் வட்டி விகிதம் எவ்வளவு?"
+    },
+    {
+      "qid": "Q16",
+      "lang": "te",
+      "trap": false,
+      "expected_clause": "CL-SUKANYA-2024",
+      "query": "ఆడపిల్ల పేరు మీద పోస్టాఫీసులో సుకన్య సమృద్ధి ఖాతా తెరవడానికి వయస్సు మరియు వడ్డీ ఎంత?"
+    },
+    {
+      "qid": "Q17",
+      "lang": "gu",
+      "trap": false,
+      "expected_clause": "CL-VISHWAKARMA-2024",
+      "query": "દરજી અને સુથાર કારીગરોને પીએમ વિશ્વકર્મા યોજના હેઠળ ટૂલકિટ માટે કેટલી સહાય અને કેટલા ટકા વ્યાજે લોન મળે છે?"
+    },
+    {
+      "qid": "Q18",
+      "lang": "bn",
+      "trap": false,
+      "expected_clause": "CL-VISHWAKARMA-2024",
+      "query": "দর্জি ও কাঠমিস্ত্রি কারিগরদের জন্য পিএম বিশ্বকর্মা যোজনায় ১৫০০০ টাকা টুলকিট ও কম সুদে ঋণ কীভাবে পাওয়া যায়?"
+    },
+    {
+      "qid": "Q19",
+      "lang": "or",
+      "trap": false,
+      "expected_clause": "CL-PMAYG-2024",
+      "query": "କଚ୍ଚା ଘରେ ରହୁଥିବା ଗରିବ ପରିବାରକୁ ପ୍ରଧାନମନ୍ତ୍ରୀ ଆବାସ ଯୋଜନାରେ ପକ୍କା ଘର ତିଆରି ପାଇଁ କେତେ ଟଙ୍କା ସହାୟତା ମିଳେ?"
+    },
+    {
+      "qid": "Q20",
+      "lang": "bn",
+      "trap": false,
+      "expected_clause": "CL-PMAYG-2024",
+      "query": "কাঁচা বাড়ির পরিবর্তে পাকা বাড়ি তৈরির জন্য প্রধানমন্ত্রী আবাস যোজনায় কত টাকা সরকারি অনুদান পাওয়া যায়?"
+    },
+    {
+      "qid": "Q21",
+      "lang": "ml",
+      "trap": false,
+      "expected_clause": "CL-ESHRAM-2024",
+      "query": "അസംഘടിത മേഖലയിലെ നിർമ്മാണ തൊഴിലാളികൾക്ക് ഇ-ശ്രം കാർഡ് വഴി എത്ര രൂപയുടെ അപകട ഇൻഷുറൻസ് ലഭിക്കും?"
+    },
+    {
+      "qid": "Q22",
+      "lang": "as",
+      "trap": false,
+      "expected_clause": "CL-ESHRAM-2024",
+      "query": "অসংগঠিত শ্ৰমিকৰ বাবে ই-শ্ৰম কাৰ্ড পঞ্জীয়ন আৰু ২ লাখ টকাৰ দুৰ্ঘটনা বীমা কেনেকৈ লাভ কৰিব পাৰি?"
+    },
+    {
+      "qid": "Q23",
+      "lang": "kn",
+      "trap": false,
+      "expected_clause": "CL-ONORC-PDS-2024",
+      "query": "ರೇಷನ್ ಅಂಗಡಿಯಲ್ಲಿ ವೃದ್ಧರ ಹೆಬ್ಬೆರಳು ಗುರುತು ಮಷಿನ್‌ನಲ್ಲಿ ಬರದಿದ್ದರೆ ಡೀಲರ್ ಅಕ್ಕಿ ನಿರಾಕರಿಸಬಹುದೇ? ಪರಿಹಾರವೇನು?"
+    },
+    {
+      "qid": "Q24",
+      "lang": "pa",
+      "trap": false,
+      "expected_clause": "CL-CYBER-2024-1930",
+      "query": "ਆਨਲਾਈਨ ਸਾਈਬਰ ਠੱਗੀ ਜਾਂ ਯੂਪੀਆਈ ਧੋਖਾਧੜੀ ਹੋਣ ਤੇ ਤੁਰੰਤ ਬੈਂਕ ਖਾਤਾ ਫ੍ਰੀਜ਼ ਕਰਵਾਉਣ ਲਈ ਕਿਹੜੇ ਨੰਬਰ ਤੇ ਕਾਲ ਕਰੀਏ?"
+    },
+    {
+      "qid": "Q25",
+      "lang": "hi",
+      "trap": false,
+      "expected_clause": "CL-TN-PUDHUMAIPEN-2024",
+      "query": "तमिलनाडु में सरकारी स्कूल से ६वीं से १२वीं पढ़कर कॉलेज जाने वाली छात्राओं को हर महीने १००० रुपये की पुदुमई पेण छात्रवृत्ति कैसे मिलती है?"
+    },
+    {
+      "qid": "Q26",
+      "lang": "kn",
+      "trap": false,
+      "expected_clause": "CL-MAHA-LADKIBAHIN-2024",
+      "query": "ಮಹಾರಾಷ್ಟ್ರದ ಮುಖ್ಯಮಂತ್ರಿ ಮಾಝಿ ಲಾಡಕಿ ಬಹೀಣ್ ಯೋಜನೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಪ್ರತಿ ತಿಂಗಳು 1500 ರೂಪಾಯಿ ಪಡೆಯಲು ವಯಸ್ಸು ಮತ್ತು ಆದಾಯ ಮಿತಿ ಎಷ್ಟು?"
+    },
+    {
+      "qid": "Q27",
+      "lang": "ur",
+      "trap": false,
+      "expected_clause": "CL-PMJAY-2024-70PLUS",
+      "query": "میرے والد کی عمر 73 سال ہے، کیا آیوشمان بھارت کے تحت 70 سال سے زیادہ عمر کے بزرگوں کو 5 لاکھ روپے کا مفت علاج کارڈ ملے گا؟"
+    },
+    {
+      "qid": "Q28",
+      "lang": "ne",
+      "trap": false,
+      "expected_clause": "CL-SUKANYA-2024",
+      "query": "छोरीको उच्च शिक्षाको लागि हुलाक कार्यालयमा सुकन्या समृद्धि योजना खाता खोल्दा कति प्रतिशत ब्याज पाइन्छ?"
+    },
+    {
+      "qid": "Q29",
+      "lang": "sa",
+      "trap": false,
+      "expected_clause": "CL-PMJAY-2024-70PLUS",
+      "query": "सप्ततिः वर्षाधिकवयस्कानां ज्येष्ठनागरिकाणां कृते आयुष्मान् वयवन्दना योजनायां पञ्चलक्षरूप्यकाणां निःशुल्कचिकित्सा कथं प्राप्यते?"
+    },
+    {
+      "qid": "Q30",
+      "lang": "kok",
+      "trap": false,
+      "expected_clause": "CL-PMKUSUM-SOLAR-2024",
+      "query": "शेतकारांक ७.५ एचपी सौर कृषी पंप बसोवपाक पीएम कुसुम येवजणेंत कितले टक्के सरकारी अनुदान मेळटा?"
+    },
+    {
+      "qid": "Q31",
+      "lang": "mai",
+      "trap": false,
+      "expected_clause": "CL-PMKISAN-2024-EKYC",
+      "query": "पीएम किसान सम्मान निधि के २००० टाकाक किस्त रुकि गेल अछि, ई-केवायसी आ लैंड सीडिंग कोना करबाबी?"
+    },
+    {
+      "qid": "Q32",
+      "lang": "doi",
+      "trap": false,
+      "expected_clause": "CL-PMFBY-2024-72HR",
+      "query": "बेमौसमी बरखा ते गड़ेमार कन्नै फसल खराब होने पर फसल बीमा दा क्लेम किन्ने घैंटे अंदर १४४४७ पर दर्ज कराना जरूरी ऐ?"
+    },
+    {
+      "qid": "Q33",
+      "lang": "sd",
+      "trap": false,
+      "expected_clause": "CL-JANAUSHADHI-2024",
+      "query": "شگر ۽ بلڊ پريشر جون سستيون جينرڪ دوائون جن اوشڌي ڪيندر تان ڪيتري رعايت تي ملنديون آهن؟"
+    },
+    {
+      "qid": "Q34",
+      "lang": "ks",
+      "trap": false,
+      "expected_clause": "CL-PMAYG-2024",
+      "query": "پردھان منتری آواس یوجنا تحت غریب خاندانن پکا مکان بناونہٕ خٲطرٕ کٲتیاہ سرکٲری امداد چھِ مِلان؟"
+    },
+    {
+      "qid": "Q35",
+      "lang": "brx",
+      "trap": false,
+      "expected_clause": "CL-ESHRAM-2024",
+      "query": "असंगठित खामानि मावग्रा मजदुरफोरनि थाखाय ई-श्रम कार्ड आरो नै लाख रांनि जाब्रबथाय बिमा बोरै मोनो?"
+    },
+    {
+      "qid": "Q36",
+      "lang": "sat",
+      "trap": false,
+      "expected_clause": "CL-PMAYG-2024",
+      "query": "ᱯᱨᱚᱫᱷᱟᱱᱢᱚᱱᱛᱨᱤ ᱟᱵᱟᱥ ᱡᱚᱡᱚᱱᱟ (PMAY) ᱨᱮ ᱯᱟᱠᱠᱟ ᱚᱲᱟᱜ ᱵᱮᱱᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱛᱤᱱᱟᱹᱜ ᱴᱟᱠᱟ ᱥᱚᱨᱠᱟᱨᱤ ᱜᱚᱲᱚ ᱧᱟᱢᱚᱜᱼᱟ?"
+    },
+    {
+      "qid": "Q37",
+      "lang": "mni",
+      "trap": false,
+      "expected_clause": "CL-JANAUSHADHI-2024",
+      "query": "जन औषधि केंद्र (PMBJP) दगी शुगर अमसुंग बीपीगी अहोइबा जेनेरिक हिदाक लांगथक कयादगी चादगी ममल हंथना फंगबगे?"
+    }
+  ],
+  "out_of_domain_queries": [
+    {
+      "qid": "OOD01",
+      "lang": "hi",
+      "query": "हैदराबादी दम बिरयानी और पनीर बटर मसाला घर पर बनाने की सबसे आसान रेसिपी क्या है?"
+    },
+    {
+      "qid": "OOD02",
+      "lang": "en",
+      "query": "Who won yesterday's IPL T20 cricket match between Mumbai Indians and Chennai Super Kings and what was the scorecard?"
+    },
+    {
+      "qid": "OOD03",
+      "lang": "mr",
+      "query": "या शुक्रवारी प्रदर्शित झालेल्या नवीन बॉलीवूड चित्रपटाचे तिकीट दर आणि शोची वेळ काय आहे?"
+    },
+    {
+      "qid": "OOD04",
+      "lang": "te",
+      "query": "పైథాన్ ప్రోగ్రామింగ్ భాషలో క్విక్ సార్ట్ అల్గారిథమ్ కోడ్ ఎలా రాయాలి?"
+    },
+    {
+      "qid": "OOD05",
+      "lang": "ta",
+      "query": "மசாலா தோசை மற்றும் சாம்பார் சுவையாக செய்வது எப்படி?"
+    },
+    {
+      "qid": "OOD06",
+      "lang": "bn",
+      "query": "আগামীকাল কলকাতায় ইস্টবেঙ্গল বনাম মোহনবাগান ফুটবল ম্যাচ কখন শুরু হবে?"
+    },
+    {
+      "qid": "OOD07",
+      "lang": "hinglish",
+      "query": "Kal Bitcoin aur Dogecoin ka price kitna upar jayega, best crypto meme coin batao?"
+    },
+    {
+      "qid": "OOD08",
+      "lang": "en",
+      "query": "Explain quantum entanglement, Hawking radiation around Kerr black holes, and string theory compactification."
+    },
+    {
+      "qid": "OOD09",
+      "lang": "gu",
+      "query": "મારી કુંડળી પ્રમાણે આ અઠવાડિયે કયો લકી રંગ અને રત્ન પહેરવો જોઈએ?"
+    },
+    {
+      "qid": "OOD10",
+      "lang": "kn",
+      "query": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಅತ್ಯುತ್ತಮ ಫಿಲ್ಟರ್ ಕಾಫಿ ಮತ್ತು ಮೈಸೂರು ಪಾಕ್ ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ?"
+    },
+    {
+      "qid": "OOD11",
+      "lang": "en",
+      "query": "Recommend top 5 mechanical gaming keyboards with Cherry MX Brown switches under $150."
+    },
+    {
+      "qid": "OOD12",
+      "lang": "hi",
+      "query": "मंगल ग्रह पर स्पेसएक्स का स्टारशिप रॉकेट कब उतरेगा?"
+    },
+    {
+      "qid": "OOD13",
+      "lang": "ur",
+      "query": "لاہور اور دہلی میں چکن بریانی پکانے کا بہترین طریقہ اور مصالحہ جات کیا ہیں؟"
+    }
+  ]
+}
