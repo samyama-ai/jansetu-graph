@@ -588,9 +588,38 @@ def build_eval_benchmark() -> dict:
         {"qid": "OOD13", "lang": "ur", "query": "لاہور اور دہلی میں چکن بریانی پکانے کا بہترین طریقہ اور مصالحہ جات کیا ہیں؟"},
     ]
 
+    # 24 Zero-LLM Multilingual Samyama MCP Tool + Typed Slot Dispatch Queries (5 Tools + 4 Adversarial Verb-Frame OOD Traps)
+    mcp_dispatch_queries = [
+        {"mid": "MCP01", "lang": "hi", "expected_tool": "samyama.civic.resolve_active_clause", "expected_slot": "SCH-PMJAY", "query": "मेरे पिताजी ७३ साल के रिटायर्ड कर्मचारी हैं और SECC लिस्ट में नाम नहीं है, क्या उनका ५ लाख वाला आयुष्मान कार्ड बनेगा?"},
+        {"mid": "MCP02", "lang": "hi->ta", "expected_tool": "samyama.civic.resolve_active_clause", "expected_slot": "SCH-TN-PUDHUMAI", "query": "तमिलनाडु में सरकारी स्कूल से ६वीं से १२वीं पढ़कर कॉलेज जाने वाली छात्राओं को हर महीने १००० रुपये की पुदुमई पेण छात्रवृत्ति कैसे मिलती है?"},
+        {"mid": "MCP03", "lang": "kn->mr", "expected_tool": "samyama.civic.resolve_active_clause", "expected_slot": "SCH-MAHA-LADKIBAHIN", "query": "ಮಹಾರಾಷ್ಟ್ರದ ಮುಖ್ಯಮಂತ್ರಿ ಮಾಝಿ ಲಾಡಕಿ ಬಹೀಣ್ ಯೋಜನೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಪ್ರತಿ ತಿಂಗಳು 1500 ರೂಪಾಯಿ ಪಡೆಯಲು ವಯಸ್ಸು ಮತ್ತು ಆದಾಯ ಮಿತಿ ಎಷ್ಟು?"},
+        {"mid": "MCP04", "lang": "bn", "expected_tool": "samyama.civic.resolve_active_clause", "expected_slot": "SCH-VISHWAKARMA", "query": "দর্জি ও কাঠমিস্ত্রি কারিগরদের জন্য পিএম বিশ্বকর্মা যোজনায় ১৫০০০ টাকা টুলকিট ও কম সুদে ঋণ কীভাবে পাওয়া যায়?"},
+        {"mid": "MCP05", "lang": "mr", "expected_tool": "samyama.civic.get_document_checklist", "expected_slot": "SCH-PMKISAN", "query": "पीएम किसान सन्मान निधी योजनेसाठी कोणती कागदपत्रे, सातबारा उतारा आणि केवायसी प्रमाणपत्रे आवश्यक आहेत?"},
+        {"mid": "MCP06", "lang": "mr", "expected_tool": "samyama.civic.get_document_checklist", "expected_slot": "SCH-MAHA-LADKIBAHIN", "query": "माझी लाडकी बहीण योजनेचा अर्ज करण्यासाठी कोणती कागदपत्रे आणि दाखले जमा करावे लागतात?"},
+        {"mid": "MCP07", "lang": "hi", "expected_tool": "samyama.civic.get_document_checklist", "expected_slot": "SCH-SSY", "query": "सुकन्या समृद्धि योजना खाता डाकघर में खोलने के लिए कौन-कौन से ज़रूरी दस्तावेज़ और प्रमाणपत्र (documents checklist) लगते हैं?"},
+        {"mid": "MCP08", "lang": "ta", "expected_tool": "samyama.civic.get_document_checklist", "expected_slot": "SCH-PMAY", "query": "பிரதம மந்திரி ஆவாஸ் யோஜனா வீடு கட்டும் திட்டத்திற்கு விண்ணப்பிக்க என்னென்ன ஆவணங்கள் மற்றும் சான்றிதழ்கள் தேவை?"},
+        {"mid": "MCP09", "lang": "hi", "expected_tool": "samyama.civic.audit_supersession_lineage", "expected_slot": "SCH-PMJAY", "query": "आयुष्मान भारत योजना के पुराने २०१८ के SECC नियम और नए २०२४ के ७०+ वय वंदना संशोधित सर्कुलर में क्या बदलाव (amendment / supersede) हुआ है?"},
+        {"mid": "MCP10", "lang": "mr", "expected_tool": "samyama.civic.audit_supersession_lineage", "expected_slot": "SCH-MAHADBT-GIRLS", "query": "महाराष्ट्रातील मुलींच्या अभियांत्रिकी शिक्षण फी माफीच्या जुन्या २०१९ च्या ५०% शासन निर्णयात (GR) आणि नवीन २०२४ च्या १००% निर्णयात काय बदल झाला?"},
+        {"mid": "MCP11", "lang": "en", "expected_tool": "samyama.civic.audit_supersession_lineage", "expected_slot": "SCH-SVANIDHI", "query": "What changed between the old 2020 PM SVANidhi circular and the new 2024 3-tranche ₹50,000 superseding guideline?"},
+        {"mid": "MCP12", "lang": "hi", "expected_tool": "samyama.civic.audit_supersession_lineage", "expected_slot": "SCH-CYBER-1930", "query": "साइबर ठगी के पुराने २०१९ के बैंक शाखा नियम को बदलकर २०२४ के नए १९३० गोल्डन ऑवर सर्कुलर में क्या संशोधन किया गया?"},
+        {"mid": "MCP13", "lang": "hi", "expected_tool": "samyama.civic.list_domain_or_state_schemes", "expected_slot": "AGRICULTURE", "query": "किसानों और खेती के लिए कौन-कौन सी सरकारी योजनाएं उपलब्ध हैं? सभी कृषि योजनाओं की पूरी सूची दिखाइए।"},
+        {"mid": "MCP14", "lang": "mr", "expected_tool": "samyama.civic.list_domain_or_state_schemes", "expected_slot": "STATE_MAHARASHTRA", "query": "महाराष्ट्र राज्य शासनाच्या महिला व विद्यार्थिनींसाठी सर्व शासकीय योजनांची संपूर्ण यादी दाखवा."},
+        {"mid": "MCP15", "lang": "ta", "expected_tool": "samyama.civic.list_domain_or_state_schemes", "expected_slot": "STATE_TAMIL_NADU", "query": "தமிழ்நாடு அரசு திட்டங்கள் மற்றும் அரசாணைகளின் முழு பட்டியலைக் காட்டுக."},
+        {"mid": "MCP16", "lang": "te", "expected_tool": "samyama.civic.list_domain_or_state_schemes", "expected_slot": "HEALTHCARE", "query": "ఆరోగ్య మరియు చౌక మందుల రంగానికి సంబంధించిన అన్ని ప్రభుత్వ పథకాల జాబితా చెప్పండి."},
+        {"mid": "MCP17", "lang": "pa", "expected_tool": "samyama.civic.triage_citizen_grievance", "expected_slot": "GRIEVANCE_CLUSTER", "query": "ਸਾਡੇ ਪਿੰਡ ਖੇਤੀ ਵਾਲਾ ਬਿਜਲੀ ਟ੍ਰਾਂਸਫਾਰਮਰ ਸੜ ਗਿਆ ਹੈ, ਪਾਣੀ ਦੀ ਮੋਟਰ ਬੰਦ ਹੈ ਤੇ ਫਸਲ ਸੁੱਕ ਰਹੀ ਹੈ।"},
+        {"mid": "MCP18", "lang": "ur", "expected_tool": "samyama.civic.triage_citizen_grievance", "expected_slot": "GRIEVANCE_CLUSTER", "query": "راشن دکاندار میری بوڑھی والدہ کے انگوٹھے کا نشان مشین پر نہ آنے کی وجہ سے اناج دینے سے انکار کر رہا ہے۔"},
+        {"mid": "MCP19", "lang": "ta", "expected_tool": "samyama.civic.triage_citizen_grievance", "expected_slot": "GRIEVANCE_CLUSTER", "query": "குடிநீர் குழாயில் கழிவுநீர் கலந்து துர்நாற்றம் வருகிறது, உடனடி நடவடிக்கை தேவை."},
+        {"mid": "MCP20", "lang": "hinglish", "expected_tool": "samyama.civic.triage_citizen_grievance", "expected_slot": "GRIEVANCE_CLUSTER", "query": "WhatsApp par bijli bill cut ka fake APK bhej kar mere UPI se 32,000 rupaye uda liye, turant freeze karo!"},
+        {"mid": "MCP21", "lang": "hi", "expected_tool": None, "expected_slot": "ABSTAIN", "query": "हैदराबादी दम बिरयानी बनाने के लिए कौन-कौन सी सामग्री और मसालों की सूची (ingredients checklist) चाहिए?"},
+        {"mid": "MCP22", "lang": "en", "expected_tool": None, "expected_slot": "ABSTAIN", "query": "List all tables, indexes, and superseded schema migrations in PostgreSQL 16 database."},
+        {"mid": "MCP23", "lang": "en", "expected_tool": None, "expected_slot": "ABSTAIN", "query": "Zomato pizza delivery boy forgot oregano packet and cold drink, file urgent complaint!"},
+        {"mid": "MCP24", "lang": "en", "expected_tool": None, "expected_slot": "ABSTAIN", "query": "Who won yesterday IPL T20 cricket match and scorecard?"},
+    ]
+
     return {
         "in_domain_queries": in_domain_queries,
         "out_of_domain_queries": out_of_domain_queries,
+        "mcp_dispatch_queries": mcp_dispatch_queries,
     }
 
 
@@ -602,7 +631,7 @@ def main() -> None:
     (DATA_DIR / "eval_benchmark.json").write_text(json.dumps(bench, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"[ok] Built india_civic_corpus.json ({len(corpus['clauses'])} clauses, {len(corpus['grievances'])} multilingual grievances) "
-        f"& eval_benchmark.json ({len(bench['in_domain_queries'])} in-domain + {len(bench['out_of_domain_queries'])} OOD queries)"
+        f"& eval_benchmark.json ({len(bench['in_domain_queries'])} in-domain + {len(bench['out_of_domain_queries'])} OOD + {len(bench['mcp_dispatch_queries'])} MCP dispatch queries)"
     )
 
 

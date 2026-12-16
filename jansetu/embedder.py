@@ -142,13 +142,13 @@ class Param2EmbedClient:
                 )"""
             )
             if self.mode != "dryrun_smoke" and SEED_GZ.exists():
+                with gzip.open(SEED_GZ, "rt", encoding="utf-8") as gf:
+                    seed_rows = json.load(gf)
                 cnt = conn.execute(
                     "SELECT COUNT(*) FROM embedding_cache WHERE model = ?",
                     (f"param2::{self.model_name}",),
                 ).fetchone()[0]
-                if cnt == 0:
-                    with gzip.open(SEED_GZ, "rt", encoding="utf-8") as gf:
-                        seed_rows = json.load(gf)
+                if cnt < len(seed_rows):
                     conn.executemany(
                         "INSERT OR IGNORE INTO embedding_cache (model, text_sha256, dim, vec_json, created_at) VALUES (?, ?, ?, ?, ?)",
                         [

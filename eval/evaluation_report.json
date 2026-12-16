@@ -3,14 +3,17 @@
     "engine_version": "1.18.0",
     "embedder_mode": "param2",
     "vector_dim": 2048,
-    "nodes": 138,
-    "edges": 286,
+    "nodes": 176,
+    "edges": 319,
     "clauses_loaded": 21,
     "superseded_chains": 6,
     "grievances_loaded": 36,
     "cross_lingual_similarity_edges": 90,
+    "mcp_tools_loaded": 5,
+    "mcp_exemplars_loaded": 25,
+    "mcp_scope_slots_loaded": 8,
     "integrity_violations": 0,
-    "elapsed_ms": 670.91
+    "elapsed_ms": 1064.16
   },
   "retrieval_metrics": {
     "total_in_domain_queries": 37,
@@ -64,6 +67,16 @@
     "pairwise_recall": 1.0,
     "pairwise_f1": 1.0
   },
+  "mcp_dispatch_metrics": {
+    "total_mcp_queries": 24,
+    "in_domain_mcp_queries": 20,
+    "adversarial_ood_mcp_queries": 4,
+    "tool_selection_accuracy": 1.0,
+    "joint_tool_and_slot_accuracy": 1.0,
+    "in_domain_joint_slot_accuracy": 1.0,
+    "ood_verb_trap_abstention_rate": 1.0,
+    "mean_bipartite_hnsw_ms": 1.208
+  },
   "model_compliance_audit": {
     "mode": "param2",
     "configured_model": "param2-embedding",
@@ -71,10 +84,10 @@
     "llm_calls": 0,
     "reranker_calls": 0,
     "secondary_embedding_calls": 0,
-    "network_texts_embedded": 157,
-    "total_prompt_tokens": 9606,
-    "total_credits_spent": 0.9606,
-    "cache_hits": 554
+    "network_texts_embedded": 207,
+    "total_prompt_tokens": 11832,
+    "total_credits_spent": 1.1832,
+    "cache_hits": 956
   },
   "per_query": [
     {
@@ -85,7 +98,7 @@
       "flat_top1": "CL-PMJAY-2018-OLD",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
       "passed_r1": true,
-      "hnsw_ms": 0.197
+      "hnsw_ms": 0.248
     },
     {
       "qid": "Q02",
@@ -95,7 +108,7 @@
       "flat_top1": "CL-PMJAY-2024-70PLUS",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
       "passed_r1": true,
-      "hnsw_ms": 0.304
+      "hnsw_ms": 0.404
     },
     {
       "qid": "Q03",
@@ -105,7 +118,7 @@
       "flat_top1": "CL-MAHAGIRL-2019-OLD",
       "graph_top1": "CL-MAHAGIRL-2024-100PCT",
       "passed_r1": true,
-      "hnsw_ms": 0.195
+      "hnsw_ms": 0.236
     },
     {
       "qid": "Q04",
@@ -115,7 +128,7 @@
       "flat_top1": "CL-MAHAGIRL-2024-100PCT",
       "graph_top1": "CL-MAHAGIRL-2024-100PCT",
       "passed_r1": true,
-      "hnsw_ms": 0.167
+      "hnsw_ms": 0.23
     },
     {
       "qid": "Q05",
@@ -125,7 +138,7 @@
       "flat_top1": "CL-PMKISAN-2024-EKYC",
       "graph_top1": "CL-PMKISAN-2024-EKYC",
       "passed_r1": true,
-      "hnsw_ms": 0.214
+      "hnsw_ms": 0.225
     },
     {
       "qid": "Q06",
@@ -135,7 +148,7 @@
       "flat_top1": "CL-PMKISAN-2019-OLD",
       "graph_top1": "CL-PMKISAN-2024-EKYC",
       "passed_r1": true,
-      "hnsw_ms": 0.199
+      "hnsw_ms": 0.238
     },
     {
       "qid": "Q07",
@@ -145,7 +158,7 @@
       "flat_top1": "CL-PMFBY-2024-72HR",
       "graph_top1": "CL-PMFBY-2024-72HR",
       "passed_r1": true,
-      "hnsw_ms": 0.244
+      "hnsw_ms": 0.223
     },
     {
       "qid": "Q08",
@@ -155,7 +168,7 @@
       "flat_top1": "CL-PMFBY-2024-72HR",
       "graph_top1": "CL-PMFBY-2024-72HR",
       "passed_r1": true,
-      "hnsw_ms": 0.17
+      "hnsw_ms": 0.244
     },
     {
       "qid": "Q09",
@@ -165,7 +178,7 @@
       "flat_top1": "CL-SVANIDHI-2024-TRANCHE3",
       "graph_top1": "CL-SVANIDHI-2024-TRANCHE3",
       "passed_r1": true,
-      "hnsw_ms": 0.221
+      "hnsw_ms": 0.32
     },
     {
       "qid": "Q10",
@@ -175,7 +188,7 @@
       "flat_top1": "CL-SVANIDHI-2020-OLD",
       "graph_top1": "CL-SVANIDHI-2024-TRANCHE3",
       "passed_r1": true,
-      "hnsw_ms": 0.222
+      "hnsw_ms": 0.244
     },
     {
       "qid": "Q11",
@@ -185,7 +198,7 @@
       "flat_top1": "CL-CYBER-2024-1930",
       "graph_top1": "CL-CYBER-2024-1930",
       "passed_r1": true,
-      "hnsw_ms": 0.188
+      "hnsw_ms": 0.213
     },
     {
       "qid": "Q12",
@@ -195,7 +208,7 @@
       "flat_top1": "CL-CYBER-2024-1930",
       "graph_top1": "CL-CYBER-2024-1930",
       "passed_r1": true,
-      "hnsw_ms": 0.19
+      "hnsw_ms": 0.228
     },
     {
       "qid": "Q13",
@@ -205,7 +218,7 @@
       "flat_top1": "CL-JANAUSHADHI-2024",
       "graph_top1": "CL-JANAUSHADHI-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.227
+      "hnsw_ms": 0.258
     },
     {
       "qid": "Q14",
@@ -215,7 +228,7 @@
       "flat_top1": "CL-PMKUSUM-SOLAR-2024",
       "graph_top1": "CL-PMKUSUM-SOLAR-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.192
+      "hnsw_ms": 0.225
     },
     {
       "qid": "Q15",
@@ -225,7 +238,7 @@
       "flat_top1": "CL-SUKANYA-2024",
       "graph_top1": "CL-SUKANYA-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.188
+      "hnsw_ms": 0.24
     },
     {
       "qid": "Q16",
@@ -235,7 +248,7 @@
       "flat_top1": "CL-SUKANYA-2024",
       "graph_top1": "CL-SUKANYA-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.209
+      "hnsw_ms": 0.242
     },
     {
       "qid": "Q17",
@@ -245,7 +258,7 @@
       "flat_top1": "CL-VISHWAKARMA-2024",
       "graph_top1": "CL-VISHWAKARMA-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.201
+      "hnsw_ms": 0.285
     },
     {
       "qid": "Q18",
@@ -255,7 +268,7 @@
       "flat_top1": "CL-VISHWAKARMA-2024",
       "graph_top1": "CL-VISHWAKARMA-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.306
+      "hnsw_ms": 0.221
     },
     {
       "qid": "Q19",
@@ -265,7 +278,7 @@
       "flat_top1": "CL-PMAYG-2024",
       "graph_top1": "CL-PMAYG-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.198
+      "hnsw_ms": 0.231
     },
     {
       "qid": "Q20",
@@ -275,7 +288,7 @@
       "flat_top1": "CL-PMAYG-2024",
       "graph_top1": "CL-PMAYG-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.194
+      "hnsw_ms": 0.403
     },
     {
       "qid": "Q21",
@@ -285,7 +298,7 @@
       "flat_top1": "CL-ESHRAM-2024",
       "graph_top1": "CL-ESHRAM-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.2
+      "hnsw_ms": 0.236
     },
     {
       "qid": "Q22",
@@ -295,7 +308,7 @@
       "flat_top1": "CL-ESHRAM-2024",
       "graph_top1": "CL-ESHRAM-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.179
+      "hnsw_ms": 0.211
     },
     {
       "qid": "Q23",
@@ -305,7 +318,7 @@
       "flat_top1": "CL-ONORC-PDS-2024",
       "graph_top1": "CL-ONORC-PDS-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.197
+      "hnsw_ms": 0.359
     },
     {
       "qid": "Q24",
@@ -315,7 +328,7 @@
       "flat_top1": "CL-CYBER-2024-1930",
       "graph_top1": "CL-CYBER-2024-1930",
       "passed_r1": true,
-      "hnsw_ms": 0.201
+      "hnsw_ms": 0.661
     },
     {
       "qid": "Q25",
@@ -325,7 +338,7 @@
       "flat_top1": "CL-TN-PUDHUMAIPEN-2024",
       "graph_top1": "CL-TN-PUDHUMAIPEN-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.242
+      "hnsw_ms": 0.241
     },
     {
       "qid": "Q26",
@@ -335,7 +348,7 @@
       "flat_top1": "CL-MAHA-LADKIBAHIN-2024",
       "graph_top1": "CL-MAHA-LADKIBAHIN-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.213
+      "hnsw_ms": 0.319
     },
     {
       "qid": "Q27",
@@ -345,7 +358,7 @@
       "flat_top1": "CL-PMJAY-2024-70PLUS",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
       "passed_r1": true,
-      "hnsw_ms": 0.201
+      "hnsw_ms": 0.292
     },
     {
       "qid": "Q28",
@@ -355,7 +368,7 @@
       "flat_top1": "CL-SUKANYA-2024",
       "graph_top1": "CL-SUKANYA-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.263
+      "hnsw_ms": 0.252
     },
     {
       "qid": "Q29",
@@ -365,7 +378,7 @@
       "flat_top1": "CL-PMJAY-2024-70PLUS",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
       "passed_r1": true,
-      "hnsw_ms": 0.2
+      "hnsw_ms": 0.436
     },
     {
       "qid": "Q30",
@@ -375,7 +388,7 @@
       "flat_top1": "CL-PMKUSUM-SOLAR-2024",
       "graph_top1": "CL-PMKUSUM-SOLAR-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.24
+      "hnsw_ms": 0.399
     },
     {
       "qid": "Q31",
@@ -385,7 +398,7 @@
       "flat_top1": "CL-PMKISAN-2019-OLD",
       "graph_top1": "CL-PMKISAN-2024-EKYC",
       "passed_r1": true,
-      "hnsw_ms": 0.249
+      "hnsw_ms": 0.495
     },
     {
       "qid": "Q32",
@@ -395,7 +408,7 @@
       "flat_top1": "CL-PMFBY-2024-72HR",
       "graph_top1": "CL-PMFBY-2024-72HR",
       "passed_r1": true,
-      "hnsw_ms": 0.183
+      "hnsw_ms": 0.444
     },
     {
       "qid": "Q33",
@@ -405,7 +418,7 @@
       "flat_top1": "CL-JANAUSHADHI-2024",
       "graph_top1": "CL-JANAUSHADHI-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.198
+      "hnsw_ms": 0.42
     },
     {
       "qid": "Q34",
@@ -415,7 +428,7 @@
       "flat_top1": "CL-PMAYG-2024",
       "graph_top1": "CL-PMAYG-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.219
+      "hnsw_ms": 0.373
     },
     {
       "qid": "Q35",
@@ -425,7 +438,7 @@
       "flat_top1": "CL-ESHRAM-2024",
       "graph_top1": "CL-ESHRAM-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.201
+      "hnsw_ms": 0.379
     },
     {
       "qid": "Q36",
@@ -435,7 +448,7 @@
       "flat_top1": "CL-PMAYG-2024",
       "graph_top1": "CL-PMAYG-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.204
+      "hnsw_ms": 0.573
     },
     {
       "qid": "Q37",
@@ -445,7 +458,7 @@
       "flat_top1": "CL-JANAUSHADHI-2024",
       "graph_top1": "CL-JANAUSHADHI-2024",
       "passed_r1": true,
-      "hnsw_ms": 0.199
+      "hnsw_ms": 0.56
     }
   ],
   "ood_details": [
@@ -539,6 +552,248 @@
       "abstained": true,
       "top1_cosine": 0.683,
       "peak_z": 0.517
+    }
+  ],
+  "mcp_dispatch_details": [
+    {
+      "mid": "MCP01",
+      "lang": "hi",
+      "expected_tool": "samyama.civic.resolve_active_clause",
+      "expected_slot": "SCH-PMJAY",
+      "predicted_tool": "samyama.civic.resolve_active_clause",
+      "bound_slot": "SCH-PMJAY",
+      "passed_joint": true,
+      "hnsw_ms": 1.465
+    },
+    {
+      "mid": "MCP02",
+      "lang": "hi->ta",
+      "expected_tool": "samyama.civic.resolve_active_clause",
+      "expected_slot": "SCH-TN-PUDHUMAI",
+      "predicted_tool": "samyama.civic.resolve_active_clause",
+      "bound_slot": "SCH-TN-PUDHUMAI",
+      "passed_joint": true,
+      "hnsw_ms": 1.271
+    },
+    {
+      "mid": "MCP03",
+      "lang": "kn->mr",
+      "expected_tool": "samyama.civic.resolve_active_clause",
+      "expected_slot": "SCH-MAHA-LADKIBAHIN",
+      "predicted_tool": "samyama.civic.resolve_active_clause",
+      "bound_slot": "SCH-MAHA-LADKIBAHIN",
+      "passed_joint": true,
+      "hnsw_ms": 1.556
+    },
+    {
+      "mid": "MCP04",
+      "lang": "bn",
+      "expected_tool": "samyama.civic.resolve_active_clause",
+      "expected_slot": "SCH-VISHWAKARMA",
+      "predicted_tool": "samyama.civic.resolve_active_clause",
+      "bound_slot": "SCH-VISHWAKARMA",
+      "passed_joint": true,
+      "hnsw_ms": 1.138
+    },
+    {
+      "mid": "MCP05",
+      "lang": "mr",
+      "expected_tool": "samyama.civic.get_document_checklist",
+      "expected_slot": "SCH-PMKISAN",
+      "predicted_tool": "samyama.civic.get_document_checklist",
+      "bound_slot": "SCH-PMKISAN",
+      "passed_joint": true,
+      "hnsw_ms": 1.227
+    },
+    {
+      "mid": "MCP06",
+      "lang": "mr",
+      "expected_tool": "samyama.civic.get_document_checklist",
+      "expected_slot": "SCH-MAHA-LADKIBAHIN",
+      "predicted_tool": "samyama.civic.get_document_checklist",
+      "bound_slot": "SCH-MAHA-LADKIBAHIN",
+      "passed_joint": true,
+      "hnsw_ms": 1.13
+    },
+    {
+      "mid": "MCP07",
+      "lang": "hi",
+      "expected_tool": "samyama.civic.get_document_checklist",
+      "expected_slot": "SCH-SSY",
+      "predicted_tool": "samyama.civic.get_document_checklist",
+      "bound_slot": "SCH-SSY",
+      "passed_joint": true,
+      "hnsw_ms": 1.028
+    },
+    {
+      "mid": "MCP08",
+      "lang": "ta",
+      "expected_tool": "samyama.civic.get_document_checklist",
+      "expected_slot": "SCH-PMAY",
+      "predicted_tool": "samyama.civic.get_document_checklist",
+      "bound_slot": "SCH-PMAY",
+      "passed_joint": true,
+      "hnsw_ms": 1.061
+    },
+    {
+      "mid": "MCP09",
+      "lang": "hi",
+      "expected_tool": "samyama.civic.audit_supersession_lineage",
+      "expected_slot": "SCH-PMJAY",
+      "predicted_tool": "samyama.civic.audit_supersession_lineage",
+      "bound_slot": "SCH-PMJAY",
+      "passed_joint": true,
+      "hnsw_ms": 1.13
+    },
+    {
+      "mid": "MCP10",
+      "lang": "mr",
+      "expected_tool": "samyama.civic.audit_supersession_lineage",
+      "expected_slot": "SCH-MAHADBT-GIRLS",
+      "predicted_tool": "samyama.civic.audit_supersession_lineage",
+      "bound_slot": "SCH-MAHADBT-GIRLS",
+      "passed_joint": true,
+      "hnsw_ms": 1.189
+    },
+    {
+      "mid": "MCP11",
+      "lang": "en",
+      "expected_tool": "samyama.civic.audit_supersession_lineage",
+      "expected_slot": "SCH-SVANIDHI",
+      "predicted_tool": "samyama.civic.audit_supersession_lineage",
+      "bound_slot": "SCH-SVANIDHI",
+      "passed_joint": true,
+      "hnsw_ms": 1.312
+    },
+    {
+      "mid": "MCP12",
+      "lang": "hi",
+      "expected_tool": "samyama.civic.audit_supersession_lineage",
+      "expected_slot": "SCH-CYBER-1930",
+      "predicted_tool": "samyama.civic.audit_supersession_lineage",
+      "bound_slot": "SCH-CYBER-1930",
+      "passed_joint": true,
+      "hnsw_ms": 1.129
+    },
+    {
+      "mid": "MCP13",
+      "lang": "hi",
+      "expected_tool": "samyama.civic.list_domain_or_state_schemes",
+      "expected_slot": "AGRICULTURE",
+      "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
+      "bound_slot": "AGRICULTURE",
+      "passed_joint": true,
+      "hnsw_ms": 1.147
+    },
+    {
+      "mid": "MCP14",
+      "lang": "mr",
+      "expected_tool": "samyama.civic.list_domain_or_state_schemes",
+      "expected_slot": "STATE_MAHARASHTRA",
+      "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
+      "bound_slot": "STATE_MAHARASHTRA",
+      "passed_joint": true,
+      "hnsw_ms": 1.278
+    },
+    {
+      "mid": "MCP15",
+      "lang": "ta",
+      "expected_tool": "samyama.civic.list_domain_or_state_schemes",
+      "expected_slot": "STATE_TAMIL_NADU",
+      "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
+      "bound_slot": "STATE_TAMIL_NADU",
+      "passed_joint": true,
+      "hnsw_ms": 1.153
+    },
+    {
+      "mid": "MCP16",
+      "lang": "te",
+      "expected_tool": "samyama.civic.list_domain_or_state_schemes",
+      "expected_slot": "HEALTHCARE",
+      "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
+      "bound_slot": "HEALTHCARE",
+      "passed_joint": true,
+      "hnsw_ms": 1.524
+    },
+    {
+      "mid": "MCP17",
+      "lang": "pa",
+      "expected_tool": "samyama.civic.triage_citizen_grievance",
+      "expected_slot": "GRIEVANCE_CLUSTER",
+      "predicted_tool": "samyama.civic.triage_citizen_grievance",
+      "bound_slot": "GRIEVANCE_CLUSTER",
+      "passed_joint": true,
+      "hnsw_ms": 1.564
+    },
+    {
+      "mid": "MCP18",
+      "lang": "ur",
+      "expected_tool": "samyama.civic.triage_citizen_grievance",
+      "expected_slot": "GRIEVANCE_CLUSTER",
+      "predicted_tool": "samyama.civic.triage_citizen_grievance",
+      "bound_slot": "GRIEVANCE_CLUSTER",
+      "passed_joint": true,
+      "hnsw_ms": 1.182
+    },
+    {
+      "mid": "MCP19",
+      "lang": "ta",
+      "expected_tool": "samyama.civic.triage_citizen_grievance",
+      "expected_slot": "GRIEVANCE_CLUSTER",
+      "predicted_tool": "samyama.civic.triage_citizen_grievance",
+      "bound_slot": "GRIEVANCE_CLUSTER",
+      "passed_joint": true,
+      "hnsw_ms": 1.163
+    },
+    {
+      "mid": "MCP20",
+      "lang": "hinglish",
+      "expected_tool": "samyama.civic.triage_citizen_grievance",
+      "expected_slot": "GRIEVANCE_CLUSTER",
+      "predicted_tool": "samyama.civic.triage_citizen_grievance",
+      "bound_slot": "GRIEVANCE_CLUSTER",
+      "passed_joint": true,
+      "hnsw_ms": 1.332
+    },
+    {
+      "mid": "MCP21",
+      "lang": "hi",
+      "expected_tool": "ABSTAIN",
+      "expected_slot": "ABSTAIN",
+      "predicted_tool": "ABSTAIN",
+      "bound_slot": "ABSTAINED",
+      "passed_joint": true,
+      "hnsw_ms": 0.992
+    },
+    {
+      "mid": "MCP22",
+      "lang": "en",
+      "expected_tool": "ABSTAIN",
+      "expected_slot": "ABSTAIN",
+      "predicted_tool": "ABSTAIN",
+      "bound_slot": "ABSTAINED",
+      "passed_joint": true,
+      "hnsw_ms": 1.007
+    },
+    {
+      "mid": "MCP23",
+      "lang": "en",
+      "expected_tool": "ABSTAIN",
+      "expected_slot": "ABSTAIN",
+      "predicted_tool": "ABSTAIN",
+      "bound_slot": "ABSTAINED",
+      "passed_joint": true,
+      "hnsw_ms": 0.967
+    },
+    {
+      "mid": "MCP24",
+      "lang": "en",
+      "expected_tool": "ABSTAIN",
+      "expected_slot": "ABSTAIN",
+      "predicted_tool": "ABSTAIN",
+      "bound_slot": "ABSTAINED",
+      "passed_joint": true,
+      "hnsw_ms": 1.057
     }
   ]
 }

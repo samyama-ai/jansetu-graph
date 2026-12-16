@@ -2,7 +2,10 @@
 """FastAPI Interactive Server for JanSetu-Graph (`जनसेतु`) — BharatGen Param 2 Embeddathon 2026.
 
 Exposes:
-  - `GET  /`                     -> Flagship Multilingual Citizen & Officer Web Dashboard (SVG Subgraphs + Constellation)
+  - `GET  /`                     -> Flagship Multilingual Citizen & Officer Web Dashboard (SVG Subgraphs + Zero-LLM MCP Agent + Constellation)
+  - `POST /mcp`                  -> Standards-compliant JSON-RPC 2.0 Samyama Graph MCP Server (`initialize`, `tools/list`, `tools/call`)
+  - `GET  /api/mcp/tools`        -> Typed read-only Samyama Graph MCP tool schemas & compiled Cypher templates
+  - `POST /api/mcp-dispatch`     -> Zero-LLM Bipartite `Param 2` -> Samyama MCP Tool + Typed Entity Slot Router (22 + EN languages)
   - `POST /api/search`           -> Cross-lingual Param-2 + Samyama Graph `:SUPERSEDED_BY` search + abstention gate
   - `GET  /api/grievances`       -> Cross-lingual grievance deduplication & `algo.pageRank()` medoid crisis radar
   - `POST /api/triage-grievance` -> Live zero-LLM citizen complaint duplicate detection & authority SLA routing
@@ -25,8 +28,8 @@ from jansetu.graph_engine import SamyamaCivicGraphEngine
 from jansetu.ui_template import UI_HTML
 
 app = FastAPI(
-    title="JanSetu-Graph (जनसेतु) — Param 2 Embedding + Samyama Graph",
-    version="2.0.0",
+    title="JanSetu-Graph (जनसेतु) — Param 2 Embedding × Samyama Graph Zero-LLM MCP",
+    version="2.1.0",
 )
 engine = SamyamaCivicGraphEngine()
 
@@ -40,6 +43,10 @@ class GrievanceTriageRequest(BaseModel):
     text: str
     lang: str = "auto"
     district: str = "Live Citizen Portal"
+
+
+class McpDispatchRequest(BaseModel):
+    query: str
 
 
 _RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
@@ -135,6 +142,56 @@ def api_triage_grievance(req: GrievanceTriageRequest, request: Request):
         raise HTTPException(status_code=502, detail=f"Upstream embedding gateway error: {msg[:180]}") from exc
 
 
+@app.get("/api/mcp/tools")
+def api_mcp_tools() -> dict[str, Any]:
+    tools = engine.mcp_tools_list()
+    return {
+        "protocol_version": "2024-11-05",
+        "server": "samyama-jansetu-zero-llm-mcp",
+        "tool_count": len(tools),
+        "llm_calls": 0,
+        "tools": tools,
+    }
+
+
+@app.post("/mcp")
+async def api_mcp_jsonrpc(request: Request):
+    _check_rate_limit(_client_ip(request))
+    try:
+        payload = await request.json()
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid JSON-RPC body: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="MCP JSON-RPC payload must be a JSON object.")
+    return engine.mcp_jsonrpc(payload)
+
+
+@app.post("/api/mcp-dispatch")
+def api_mcp_dispatch(req: McpDispatchRequest, request: Request):
+    q = req.query.strip()
+    if not q:
+        raise HTTPException(status_code=400, detail="Query must not be empty.")
+    if len(q) > 500:
+        raise HTTPException(status_code=400, detail="Query exceeds 500-character demo limit.")
+    _check_rate_limit(_client_ip(request))
+    try:
+        return engine.dispatch_mcp(q)
+    except RuntimeError as exc:
+        msg = str(exc)
+        if any(code in msg for code in ("HTTP 401", "HTTP 403", "not configured")):
+            return JSONResponse(
+                status_code=503,
+                content={
+                    "error": "event_api_window_closed",
+                    "message": (
+                        "BharatGen's event API key window has closed for uncached strings. "
+                        "Click any of the pre-cached 22-language MCP dispatch chips above to execute live against cached 2,048-d param2-embedding vectors in Samyama Graph!"
+                    ),
+                },
+            )
+        raise HTTPException(status_code=502, detail=f"Upstream embedding gateway error: {msg[:180]}") from exc
+
+
 @app.get("/api/grievances")
 def api_grievances() -> dict[str, Any]:
     return engine.cluster_multilingual_grievances()
@@ -146,10 +203,12 @@ def api_healthz() -> dict[str, Any]:
     eff_mode = "param2" if engine.embedder.mode == "param2" else ("param2_cached" if engine.embedder.mode == "unconfigured" else engine.embedder.mode)
     return {
         "ok": st.get("status") == "healthy",
+        "version": "2.1.0",
         "embedder_mode": eff_mode,
         "samyama_version": st.get("version"),
         "nodes": st.get("storage", {}).get("nodes", 0),
         "edges": st.get("storage", {}).get("edges", 0),
+        "mcp_tools": len(engine.mcp_tools_list()),
     }
 
 

@@ -20,6 +20,13 @@ import urllib.error
 import urllib.request
 
 from jansetu.embedder import Param2EmbedClient
+from jansetu.mcp_router import (
+    dispatch_indic_query_to_mcp,
+    execute_mcp_tool,
+    handle_mcp_jsonrpc,
+    ingest_mcp_catalog,
+    list_mcp_tools_spec,
+)
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 CORPUS_JSON = ROOT_DIR / "data" / "india_civic_corpus.json"
@@ -251,6 +258,9 @@ class SamyamaCivicGraphEngine:
                 {"edges": sim_edges},
             )
 
+        # 7. Compile & vector-index typed read-only Samyama MCP Tools + Scope Slots in HNSW
+        mcp_stats = ingest_mcp_catalog(self)
+
         integrity = self.cypher("CALL db.checkIntegrity() YIELD check, ok, detail RETURN check, ok, detail")
         st = self.status()
         return {
@@ -263,6 +273,7 @@ class SamyamaCivicGraphEngine:
             "superseded_chains": len(sup_links),
             "grievances_loaded": len(grievances),
             "cross_lingual_similarity_edges": len(sim_edges),
+            **mcp_stats,
             "integrity_violations": len(integrity.get("records", [])),
             "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         }
@@ -412,10 +423,25 @@ class SamyamaCivicGraphEngine:
             if len(resolved_cards) >= top_k:
                 break
 
+        # Also expose deterministic Samyama MCP equivalent binding on Tab 1 search responses
+        top_scheme_id = None
+        if resolved_cards:
+            sc_q = self.cypher(
+                "MATCH (:CivicClause {clause_id: $cid})-[:PART_OF_SCHEME]->(s:Scheme) RETURN s.scheme_id LIMIT 1",
+                {"cid": resolved_cards[0]["clause_id"]},
+            )["records"]
+            if sc_q:
+                top_scheme_id = sc_q[0][0]
+
         return {
             "query": query_text,
             "abstained": False,
             "confidence": confidence,
+            "mcp_binding": {
+                "tool": "samyama.civic.resolve_active_clause",
+                "arguments": {"scheme_id": top_scheme_id},
+                "llm_calls": 0,
+            },
             "abstention_diagnostics": {
                 "top1_cosine": round(s1, 4),
                 "tail_mean": round(mu_tail, 4),
@@ -661,3 +687,16 @@ class SamyamaCivicGraphEngine:
             "samyama_hnsw_ms": round(hnsw_ms, 3),
             "wall_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         }
+
+    def dispatch_mcp(self, query_text: str) -> dict[str, Any]:
+        return dispatch_indic_query_to_mcp(self, query_text)
+
+    def mcp_tools_list(self) -> list[dict[str, Any]]:
+        return list_mcp_tools_spec()
+
+    def mcp_call_tool(self, tool_name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+        out, cy_ms = execute_mcp_tool(self, tool_name, arguments)
+        return {"tool": tool_name, "arguments": arguments, "samyama_cypher_ms": round(cy_ms, 3), "result": out}
+
+    def mcp_jsonrpc(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return handle_mcp_jsonrpc(self, payload)

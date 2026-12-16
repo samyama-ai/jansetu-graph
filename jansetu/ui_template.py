@@ -141,11 +141,11 @@ UI_HTML = r"""<!DOCTYPE html>
     .kpi-lbl { font-size: 12px; color: var(--muted); line-height: 1.35; }
 
     /* Navigation tabs */
-    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       background: var(--surface); color: var(--text-soft); border: 1px solid var(--border);
-      padding: 11px 18px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13.5px;
-      display: inline-flex; align-items: center; gap: 8px; transition: all 0.18s ease;
+      padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px;
+      display: inline-flex; align-items: center; gap: 7px; transition: all 0.18s ease;
     }
     .tab-btn:hover { border-color: var(--border-strong); color: var(--text); }
     .tab-btn.active {
@@ -219,8 +219,9 @@ UI_HTML = r"""<!DOCTYPE html>
 
     /* Split workspace: Results left + Visual Subgraph & Cosine Spectrum right */
     .split-grid {
-      display: grid; grid-template-columns: 7fr 5fr; gap: 16px; align-items: start;
+      display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start;
     }
+    .split-grid > div { min-width: 0; }
     @media (max-width: 1040px) { .split-grid { grid-template-columns: 1fr; } }
 
     .card {
@@ -235,10 +236,11 @@ UI_HTML = r"""<!DOCTYPE html>
 
     /* Side-by-side comparison diff banner */
     .diff-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 14px;
     }
     @media (max-width: 680px) { .diff-grid { grid-template-columns: 1fr; } }
     .diff-box {
+      min-width: 0; overflow-wrap: anywhere;
       border-radius: 11px; padding: 12px 14px; font-size: 12.8px; line-height: 1.5;
     }
     .diff-bad { background: rgba(248, 113, 113, 0.09); border: 1px solid rgba(248, 113, 113, 0.4); }
@@ -298,7 +300,7 @@ UI_HTML = r"""<!DOCTYPE html>
       text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border);
     }
     table.audit-tbl th { color: var(--muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; overflow-wrap: anywhere; }
     pre {
       background: var(--code-bg); padding: 14px; border-radius: 10px; overflow-x: auto;
       font-size: 12.5px; border: 1px solid var(--border); color: var(--text-soft);
@@ -318,6 +320,7 @@ UI_HTML = r"""<!DOCTYPE html>
       </div>
       <span class="badge b-saffron">param2-embedding · 2,048-d</span>
       <span class="badge b-cyan">Samyama Graph v1.18.0 (Rust HNSW + CSR)</span>
+      <span class="badge b-indigo">Zero-LLM MCP Server (POST /mcp)</span>
       <span class="badge b-green"><span class="pulse-dot"></span> ZERO-LLM · ZERO-RERANKER</span>
     </div>
     <div style="display:flex; align-items:center; gap:10px;">
@@ -342,15 +345,16 @@ UI_HTML = r"""<!DOCTYPE html>
       <div class="kpi-lbl">Pure-Rust in-memory HNSW + CSR property graph &amp; <code>algo.pageRank()</code> medoids (zero neural weights)</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-val" style="color:var(--indigo);">0 LLM / 0 Reranker</div>
-      <div class="kpi-lbl">Calibrated <code>2,048</code>-d anisotropic cone + tail Z-score abstention gate &amp; live audit ledger</div>
+      <div class="kpi-val" style="color:var(--indigo);">0 LLM · 5 MCP Tools</div>
+      <div class="kpi-lbl">100% Zero-LLM Bipartite <code>Param 2 → Samyama MCP</code> tool + typed entity slot dispatch &amp; open-set gate</div>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('search', this)">🔍 1. Cross-Lingual Scheme &amp; Amendment Graph Explorer</button>
-    <button class="tab-btn" onclick="switchTab('grievances', this)">📡 2. Multilingual Grievance Crisis Radar &amp; Live Triage</button>
-    <button class="tab-btn" onclick="switchTab('audit', this)">🛡️ 3. Single-Model Compliance &amp; 22-Language Audit</button>
+    <button class="tab-btn active" id="tabBtn-search" onclick="switchTab('search', this)">🔍 1. Cross-Lingual Scheme &amp; Amendment Graph</button>
+    <button class="tab-btn" id="tabBtn-mcp" onclick="switchTab('mcp', this)">⚡ 2. Zero-LLM Multilingual MCP Agent (Param 2 → Samyama MCP)</button>
+    <button class="tab-btn" id="tabBtn-grievances" onclick="switchTab('grievances', this)">📡 3. Multilingual Grievance Crisis Radar &amp; Triage</button>
+    <button class="tab-btn" id="tabBtn-audit" onclick="switchTab('audit', this)">🛡️ 4. Single-Model Compliance Audit</button>
   </div>
 
   <!-- ==================== TAB 1: SEARCH & AMENDMENT GRAPH ==================== -->
@@ -417,6 +421,62 @@ UI_HTML = r"""<!DOCTYPE html>
     <div class="split-grid">
       <div id="searchResults"></div>
       <div id="visualSidebar"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: ZERO-LLM SAMYAMA MCP AGENT ==================== -->
+  <div id="tab-mcp" class="hidden">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;">⚡ Zero-LLM Cross-Lingual Samyama MCP Router &amp; JSON-RPC 2.0 Executor</strong>
+          <div class="meta">One <code>param2-embedding</code> (2,048-d) vector jointly selects the typed <code>Samyama Graph</code> MCP endpoint <b>and</b> binds its required graph parameter slot (<code>:Scheme</code>, <code>:McpScopeSlot</code>, <code>:Grievance</code>) in <b>&lt;1 ms</b> — zero LLM JSON function-calling!</div>
+        </div>
+        <button class="theme-btn" onclick="inspectMcpToolsList()">{ } Live POST /mcp (tools/list)</button>
+      </div>
+
+      <div class="search-row">
+        <input id="mcpInput" class="main-input" type="text" placeholder="Type ANY intent in 22 Indian languages: eligibility, document checklist, amendment diff, state/sector scheme list, or complaint..." onkeydown="if(event.key==='Enter') runMcpDispatch()" />
+        <button class="primary" onclick="runMcpDispatch()">Dispatch MCP Tool →</button>
+      </div>
+
+      <div class="chip-group-row">
+        <span class="chip-group-label">📄 Document Checklists:</span>
+        <span class="chip" onclick="setMcp('पीएम किसान सन्मान निधी योजनेसाठी कोणती कागदपत्रे, सातबारा उतारा आणि केवायसी प्रमाणपत्रे आवश्यक आहेत?')">Marathi · PM-KISAN Docs</span>
+        <span class="chip" onclick="setMcp('माझी लाडकी बहीण योजनेचा अर्ज करण्यासाठी कोणती कागदपत्रे आणि दाखले जमा करावे लागतात?')">Marathi · Ladki Bahin Docs</span>
+        <span class="chip" onclick="setMcp('பிரதம மந்திரி ஆவாஸ் யோஜனா வீடு கட்டும் திட்டத்திற்கு விண்ணப்பிக்க என்னென்ன ஆவணங்கள் மற்றும் சான்றிதழ்கள் தேவை?')">Tamil · PMAY Housing Docs</span>
+        <span class="chip" onclick="setMcp('सुकन्या समृद्धि योजना खाता डाकघर में खोलने के लिए कौन-कौन से ज़रूरी दस्तावेज़ और प्रमाणपत्र (documents checklist) लगते हैं?')">Hindi · Sukanya Docs</span>
+      </div>
+
+      <div class="chip-group-row">
+        <span class="chip-group-label">⚖️ Amendment Lineage:</span>
+        <span class="chip trap" onclick="setMcp('आयुष्मान भारत योजना के पुराने २०१८ के SECC नियम और नए २०२४ के ७०+ वय वंदना संशोधित सर्कुलर में क्या बदलाव (amendment / supersede) हुआ है?')">Hindi · 2018→2024 Ayushman Diff</span>
+        <span class="chip trap" onclick="setMcp('महाराष्ट्रातील मुलींच्या अभियांत्रिकी शिक्षण फी माफीच्या जुन्या २०१९ च्या ५०% शासन निर्णयात (GR) आणि नवीन २०२४ च्या १००% निर्णयात काय बदल झाला?')">Marathi · 50%→100% Girls GR Diff</span>
+        <span class="chip trap" onclick="setMcp('What changed between the old 2020 PM SVANidhi circular and the new 2024 3-tranche ₹50,000 superseding guideline?')">English · SVANidhi ₹50k Diff</span>
+      </div>
+
+      <div class="chip-group-row">
+        <span class="chip-group-label">🗂️ Sector/State Catalog:</span>
+        <span class="chip indic2indic" onclick="setMcp('किसानों और खेती के लिए कौन-कौन सी सरकारी योजनाएं उपलब्ध हैं? सभी कृषि योजनाओं की पूरी सूची दिखाइए।')">Hindi · List Agriculture Schemes</span>
+        <span class="chip indic2indic" onclick="setMcp('महाराष्ट्र राज्य शासनाच्या महिला व विद्यार्थिनींसाठी सर्व शासकीय योजनांची संपूर्ण यादी दाखवा.')">Marathi · List Maharashtra Schemes</span>
+        <span class="chip indic2indic" onclick="setMcp('தமிழ்நாடு அரசு திட்டங்கள் மற்றும் அரசாணைகளின் முழு பட்டியலைக் காட்டுக.')">Tamil · List Tamil Nadu GOs</span>
+        <span class="chip indic2indic" onclick="setMcp('ఆరోగ్య మరియు చౌక మందుల రంగానికి సంబంధించిన అన్ని ప్రభుత్వ పథకాల జాబితా చెప్పండి.')">Telugu · List Healthcare Schemes</span>
+      </div>
+
+      <div class="chip-group-row">
+        <span class="chip-group-label">🔀 Rule / Triage / Traps:</span>
+        <span class="chip" onclick="setMcp('ಮಹಾರಾಷ್ಟ್ರದ ಮುಖ್ಯಮಂತ್ರಿ ಮಾಝಿ ಲಾಡಕಿ ಬಹೀಣ್ ಯೋಜನೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಪ್ರತಿ ತಿಂಗಳು 1500 ರೂಪಾಯಿ ಪಡೆಯಲು ವಯಸ್ಸು ಮತ್ತು ಆದಾಯ ಮಿತಿ ಎಷ್ಟು?')">Kannada→Marathi · Active Rule</span>
+        <span class="chip" onclick="setMcp('ਸਾਡੇ ਪਿੰਡ ਖੇਤੀ ਵਾਲਾ ਬਿਜਲੀ ਟ੍ਰਾਂਸਫਾਰਮਰ ਸੜ ਗਿਆ ਹੈ, ਪਾਣੀ ਦੀ ਮੋਟਰ ਬੰਦ ਹੈ ਤੇ ਫਸਲ ਸੁੱਕ ਰਹੀ ਹੈ।')">Punjabi · Grievance Triage</span>
+        <span class="chip ood" onclick="setMcp('हैदराबादी दम बिरयानी बनाने के लिए कौन-कौन सी सामग्री और मसालों की सूची (ingredients checklist) चाहिए?')">🚫 Trap · Biryani Checklist</span>
+        <span class="chip ood" onclick="setMcp('List all tables, indexes, and superseded schema migrations in PostgreSQL 16 database.')">🚫 Trap · Postgres Migrations</span>
+      </div>
+
+      <pre id="mcpToolsSchemaDrawer" class="hidden" style="margin-top:12px;"></pre>
+    </div>
+
+    <div class="split-grid">
+      <div id="mcpDispatchLeft"></div>
+      <div id="mcpDispatchRight"></div>
     </div>
   </div>
 
@@ -490,12 +550,41 @@ function toggleTheme() {
 
 function switchTab(name, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  ['search', 'grievances', 'audit'].forEach(t => {
+  if (btn) btn.classList.add('active');
+  else document.getElementById('tabBtn-' + name)?.classList.add('active');
+  ['search', 'mcp', 'grievances', 'audit'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
   });
+  if (name === 'mcp' && !document.getElementById('mcpInput').value.trim()) {
+    setMcp('पीएम किसान सन्मान निधी योजनेसाठी कोणती कागदपत्रे, सातबारा उतारा आणि केवायसी प्रमाणपत्रे आवश्यक आहेत?');
+  }
   if (name === 'grievances') loadGrievances();
   if (name === 'audit') loadAudit();
+}
+
+function jumpToMcpWithQuery(txt) {
+  switchTab('mcp');
+  setMcp(txt);
+}
+
+function setMcp(txt) {
+  document.getElementById('mcpInput').value = txt;
+  runMcpDispatch();
+}
+
+async function inspectMcpToolsList() {
+  const box = document.getElementById('mcpToolsSchemaDrawer');
+  box.classList.toggle('hidden');
+  if (!box.classList.contains('hidden')) {
+    box.textContent = 'Calling POST /mcp {"jsonrpc":"2.0","method":"tools/list"}...';
+    const r = await fetch('/mcp', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({jsonrpc: '2.0', id: 1, method: 'tools/list', params: {}})
+    });
+    const d = await r.json();
+    box.textContent = JSON.stringify(d, null, 2);
+  }
 }
 
 function setQ(txt) {
@@ -741,6 +830,17 @@ async function runSearch() {
   }
 
   let html = '';
+  if (d.mcp_binding && d.mcp_binding.arguments?.scheme_id) {
+    html += `
+      <div class="card" style="padding:11px 15px; margin-bottom:12px; border-color:rgba(129,140,248,0.45); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:12.8px;">
+          <span class="badge b-indigo">⚡ Samyama MCP Endpoint</span>
+          <code style="margin-left:6px; color:var(--cyan);">${escHtml(d.mcp_binding.tool)}(${escHtml(JSON.stringify(d.mcp_binding.arguments))})</code>
+          <span class="meta" style="margin-left:6px;">· 0 LLM tokens</span>
+        </div>
+        <button class="theme-btn" style="font-size:11.8px; padding:4px 10px;" onclick='jumpToMcpWithQuery(${JSON.stringify(q)})'>Inspect in Zero-LLM MCP Router →</button>
+      </div>`;
+  }
   if (d.supersession_rescued_top1 && d.results[0]?.superseded_lineage) {
     const sl = d.results[0].superseded_lineage;
     html += `
@@ -927,6 +1027,263 @@ async function loadAudit() {
     </table>`;
 }
 
+function renderMcpBipartiteSvg(d) {
+  if (d.abstained) {
+    const nf = d.naive_semantic_router_would_have_called || {};
+    return `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px;">🕸️ Bipartite Tool × Entity Open-Set Gate</strong>
+          <span class="badge b-red">NO_MATCHING_TOOL</span>
+        </div>
+        <div class="meta" style="margin:4px 0 10px;">Blocked false verb-frame match (<code>${escHtml((nf.tool_name || '').split('.').pop())}</code>) because no typed Samyama entity slot passed grounding.</div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 464 200" width="100%" height="195">
+            <line x1="84" y1="100" x2="195" y2="55" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4,4" class="edge-anim" />
+            <line x1="84" y1="100" x2="195" y2="145" stroke="#f87171" stroke-width="2.4" class="edge-anim" />
+            <circle cx="52" cy="100" r="30" fill="rgba(251,146,60,0.16)" stroke="#fb923c" stroke-width="2" />
+            <text x="52" y="97" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">Param 2</text>
+            <text x="52" y="110" text-anchor="middle" fill="#fdba74" font-size="8.5">1 Vector</text>
+
+            <rect x="195" y="26" width="142" height="54" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-dasharray="4,3" />
+            <text x="266" y="47" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">Verb Intent Match Only</text>
+            <text x="266" y="63" text-anchor="middle" fill="#cbd5e1" font-size="8.3">cos=${nf.intent_cosine ?? '—'} (Unbound!)</text>
+
+            <rect x="195" y="118" width="142" height="56" rx="8" fill="rgba(248,113,113,0.16)" stroke="#f87171" stroke-width="2" />
+            <text x="266" y="140" text-anchor="middle" fill="#f87171" font-size="10" font-weight="800">🛡️ SLOT GATE STOP</text>
+            <text x="266" y="156" text-anchor="middle" fill="#fca5a5" font-size="8.5">Entity cos=${nf.invalid_slot_cosine ?? '—'} &lt; 0.77</text>
+
+            <rect x="362" y="74" width="90" height="52" rx="8" fill="rgba(100,116,139,0.14)" stroke="#64748b" stroke-dasharray="4,3" />
+            <text x="407" y="97" text-anchor="middle" fill="#94a3b8" font-size="9.2" font-weight="700">0 MCP Calls</text>
+            <text x="407" y="112" text-anchor="middle" fill="#64748b" font-size="8.2">Safe Abstain</text>
+          </svg>
+        </div>
+      </div>`;
+  }
+
+  const shortTool = (d.selected_tool || '').split('.').pop();
+  const argEntries = Object.entries(d.bound_arguments || {});
+  const argLabel = argEntries.length ? `${argEntries[0][0]}=${String(argEntries[0][1]).slice(0, 18)}` : d.slot_type;
+  return `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:14px;">🕸️ Zero-LLM Bipartite MCP Dispatch Graph</strong>
+        <span class="badge b-green">${d.samyama_hnsw_ms} ms HNSW</span>
+      </div>
+      <div class="meta" style="margin:4px 0 10px;">Single 2,048-d <code>Param 2</code> vector jointly bound <code>:McpTool</code> + <code>:${escHtml(d.slot_type)}</code> &amp; ran Cypher in <b>${d.samyama_cypher_ms} ms</b>.</div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 468 210" width="100%" height="205">
+          <line x1="80" y1="105" x2="156" y2="54" stroke="#818cf8" stroke-width="2.4" class="edge-anim" />
+          <line x1="80" y1="105" x2="156" y2="156" stroke="#38bdf8" stroke-width="2.4" class="edge-anim" />
+          <line x1="312" y1="54" x2="354" y2="105" stroke="#22c55e" stroke-width="2.4" class="edge-anim-delay" />
+          <line x1="312" y1="156" x2="354" y2="105" stroke="#22c55e" stroke-width="2.4" class="edge-anim-delay" />
+
+          <circle cx="48" cy="105" r="30" fill="rgba(251,146,60,0.18)" stroke="#fb923c" stroke-width="2.2" />
+          <text x="48" y="101" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="800">Param 2</text>
+          <text x="48" y="114" text-anchor="middle" fill="#fdba74" font-size="8.3">2,048-d</text>
+
+          <rect x="156" y="24" width="156" height="58" rx="9" fill="rgba(129,140,248,0.16)" stroke="#818cf8" stroke-width="2" />
+          <text x="234" y="45" text-anchor="middle" fill="#a5b4fc" font-size="9.2" font-weight="800">⚡ :McpTool Selected</text>
+          <text x="234" y="60" text-anchor="middle" fill="#f8fafc" font-size="8.4" font-weight="700">${escHtml(shortTool.slice(0, 23))}</text>
+          <text x="234" y="73" text-anchor="middle" fill="#cbd5e1" font-size="8">intent cos = ${d.intent_cosine}</text>
+
+          <rect x="156" y="126" width="156" height="58" rx="9" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" stroke-width="2" />
+          <text x="234" y="147" text-anchor="middle" fill="#38bdf8" font-size="9.2" font-weight="800">🎯 :${escHtml(d.slot_type)} Slot Bound</text>
+          <text x="234" y="162" text-anchor="middle" fill="#f8fafc" font-size="8.3" font-weight="700">${escHtml(argLabel)}</text>
+          <text x="234" y="175" text-anchor="middle" fill="#cbd5e1" font-size="8">entity cos = ${d.entity_slot_cosine}</text>
+
+          <rect x="354" y="75" width="104" height="60" rx="10" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-width="2.4" />
+          <text x="406" y="98" text-anchor="middle" fill="#22c55e" font-size="9.8" font-weight="800">✅ JSON-RPC</text>
+          <text x="406" y="112" text-anchor="middle" fill="#f8fafc" font-size="8.5">Cypher ${d.samyama_cypher_ms} ms</text>
+          <text x="406" y="125" text-anchor="middle" fill="#86efac" font-size="8">0 LLM Tokens</text>
+        </svg>
+      </div>
+    </div>`;
+}
+
+function renderMcpRankingCard(d) {
+  const rows = (d.tool_ranking || []).map((r, idx) => {
+    const shortName = r.tool_name.replace('samyama.civic.', '');
+    const badge = (!d.abstained && idx === 0)
+      ? '<span class="badge b-green">DISPATCHED</span>'
+      : (r.slot_grounded ? '<span class="badge b-cyan">Grounded</span>' : '<span class="badge b-red">Slot Unbound</span>');
+    return `
+      <tr>
+        <td><code>${escHtml(shortName)}</code></td>
+        <td>${r.intent_cosine}</td>
+        <td>${r.entity_slot_cosine}</td>
+        <td><b>${r.joint_bipartite_score}</b></td>
+        <td>${badge}</td>
+      </tr>`;
+  }).join('');
+  return `
+    <div class="card">
+      <strong style="font-size:14px;">📊 5-Endpoint Bipartite Scoring Matrix</strong>
+      <div class="meta" style="margin:4px 0 8px;">Joint score combines <code>:McpToolExemplar</code> intent cosine with schema-constrained entity/scope HNSW grounding.</div>
+      <table class="audit-tbl">
+        <thead><tr><th>MCP Endpoint</th><th>Intent</th><th>Slot</th><th>Joint</th><th>Gate</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function renderMcpStructuredResult(d) {
+  const out = d.tool_output || {};
+  const t = d.selected_tool;
+
+  if (t === 'samyama.civic.get_document_checklist') {
+    const docs = (out.mandatory_documents || []).map(x => `<span class="doc-pill">✅ ${escHtml(x)}</span>`).join('');
+    const oldWarn = out.obsolete_circular_avoided
+      ? `<div style="margin-top:10px; font-size:12.5px; color:var(--amber);">⚡ <b>Supersession-Safe Checklist:</b> Avoided legacy circular <code>${escHtml(out.obsolete_circular_avoided)}</code> (${escHtml((out.obsolete_documents_replaced || []).join(', '))}).</div>`
+      : '';
+    return `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span class="badge b-cyan">📄 Authoritative :REQUIRES_DOCUMENT Projection</span>
+          <span class="badge b-green">${out.active_year} ACTIVE · ${escHtml(out.active_clause_id)}</span>
+        </div>
+        <h3 style="margin:10px 0 4px;">${escHtml(out.scheme_name)} — Mandatory Document Checklist (${out.document_count})</h3>
+        <div class="meta">${escHtml(out.issuing_authority)} · ${escHtml(out.clause_title)}</div>
+        <div class="docs" style="margin-top:12px;">${docs}</div>
+        ${oldWarn}
+      </div>`;
+  }
+
+  if (t === 'samyama.civic.audit_supersession_lineage') {
+    const oldC = out.superseded_circular;
+    const actC = out.active_circular || {};
+    return `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span class="badge b-amber">⚖️ Statutory :SUPERSEDED_BY* Amendment Audit</span>
+          <span class="badge b-indigo">${escHtml(out.scheme_id)}</span>
+        </div>
+        <h3 style="margin:10px 0 8px;">${escHtml(out.scheme_name)} (${escHtml(out.issuing_authority)})</h3>
+        <div class="diff-grid" style="margin-bottom:0;">
+          <div class="diff-box diff-bad">
+            <strong style="color:var(--red);">🕰️ ${oldC ? `${oldC.year} SUPERSEDED (${escHtml(oldC.clause_id)})` : 'No Prior Repealed Circular'}</strong>
+            <div style="margin-top:6px;">${oldC ? escHtml(oldC.text) : 'Original regulation remains active without prior repealed clauses.'}</div>
+          </div>
+          <div class="diff-box diff-good">
+            <strong style="color:var(--green);">✅ ${actC.year} ACTIVE (${escHtml(actC.clause_id)})</strong>
+            <div style="margin-top:6px;">${highlightText(actC.text || '', actC.key_change_span || '')}</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  if (t === 'samyama.civic.list_domain_or_state_schemes') {
+    const items = (out.schemes || []).map(s => `
+      <div style="padding:10px 12px; border:1px solid var(--border); border-radius:9px; margin-top:8px; background:var(--surface-solid);">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <b>${escHtml(s.scheme_name)}</b>
+          <div><span class="badge b-indigo">${escHtml(s.language)}</span> <span class="badge b-green">${s.year} ACTIVE</span></div>
+        </div>
+        <div style="font-size:13.5px; margin-top:4px; color:var(--text-soft);">${escHtml(s.title)}</div>
+        <div class="meta" style="margin-top:4px;"><code>${escHtml(s.scheme_id)}</code> · ${escHtml(s.authority)}</div>
+      </div>`).join('');
+    return `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span class="badge b-indigo">🗂️ Typed Scope Catalog (${escHtml(out.scope_key)})</span>
+          <span class="badge b-green">${out.active_schemes_count} Active Schemes</span>
+        </div>
+        <h3 style="margin:10px 0 4px;">${escHtml(out.scope_label)}</h3>
+        ${items}
+      </div>`;
+  }
+
+  if (t === 'samyama.civic.triage_citizen_grievance') {
+    const pol = out.routed_authority_protocol;
+    return `
+      <div class="card">
+        <span class="badge b-amber">📡 ${escHtml(out.verdict)}</span>
+        ${out.matched_cluster_medoid ? `<h3 style="margin:10px 0 6px;">Extractive Medoid (${escHtml(out.matched_cluster_medoid_lang)}): ${escHtml(out.matched_cluster_medoid)}</h3>` : ''}
+        ${pol ? `<div style="margin-top:8px; font-size:13.5px; color:var(--green);">🏛️ <b>Routed SLA Authority:</b> ${escHtml(pol.authority)} — ${escHtml(pol.scheme_name)} (<code>${escHtml(pol.clause_id)}</code>)</div>` : ''}
+      </div>`;
+  }
+
+  // Default: samyama.civic.resolve_active_clause
+  const docs = (out.required_documents || []).map(x => `<span class="doc-pill">📄 ${escHtml(x)}</span>`).join('');
+  return `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <span class="badge b-green">✅ Active Rule Resolved (${out.active_year} · ${escHtml(out.active_clause_id)})</span>
+        ${out.supersession_protected ? `<span class="badge b-amber">Protected vs ${escHtml((out.superseded_older_clauses || []).join(', '))}</span>` : ''}
+      </div>
+      <h3 style="margin:10px 0 6px;">${escHtml(out.scheme_name)} — ${escHtml(out.title)}</h3>
+      <div class="meta">${escHtml(out.issuing_authority)}</div>
+      <p class="indic-prose">${highlightText(out.text || '', out.highlight_span || '')}</p>
+      <div class="docs">${docs}</div>
+    </div>`;
+}
+
+async function runMcpDispatch() {
+  const q = document.getElementById('mcpInput').value.trim();
+  if (!q) return;
+  const left = document.getElementById('mcpDispatchLeft');
+  const right = document.getElementById('mcpDispatchRight');
+  left.innerHTML = '<div class="card">Embedding via <code>param2-embedding</code> (2,048-d) &amp; matching <code>Samyama Graph</code> MCP endpoints + typed entity slots...</div>';
+
+  const r = await fetch('/api/mcp-dispatch', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({query: q})
+  });
+  const d = await r.json();
+  loadAuditHeader();
+
+  if (!r.ok || d.error) {
+    left.innerHTML = `<div class="card" style="border-color:var(--amber);"><h3 style="margin:0 0 6px; color:var(--amber);">ℹ️ ${escHtml(d.error || 'Notice')}</h3><p style="margin:0;">${escHtml(d.message || d.detail || 'MCP dispatch failed')}</p></div>`;
+    return;
+  }
+
+  right.innerHTML = renderMcpBipartiteSvg(d) + renderMcpRankingCard(d);
+
+  if (d.abstained) {
+    const nf = d.naive_semantic_router_would_have_called || {};
+    left.innerHTML = `
+      <div class="diff-grid">
+        <div class="diff-box diff-bad">
+          <strong style="color:var(--red);">❌ Tool-Only Semantic Router (Verb-Frame Trap!)</strong>
+          <div style="margin-top:4px;">Matched verb pattern to <code>${escHtml(nf.tool_name)}</code> (intent cos=<b>${nf.intent_cosine}</b>) despite zero valid Indian civic entity!</div>
+        </div>
+        <div class="diff-box diff-good">
+          <strong style="color:var(--green);">✅ Samyama Bipartite Tool × Entity Gate</strong>
+          <div style="margin-top:4px;">Rejected in <b>${d.samyama_hnsw_ms} ms</b>! Entity slot cosine (<b>${nf.invalid_slot_cosine}</b>) failed domain grounding — <b>0 MCP tools executed</b>.</div>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(248,113,113,0.5);">
+        <span class="badge b-red">🛡️ NO_MATCHING_MCP_TOOL</span>
+        <h3 style="margin:10px 0 6px;">Deterministic MCP Tool Abstention</h3>
+        <p class="indic-prose" style="margin:0;">${escHtml(d.verdict)}</p>
+      </div>`;
+    return;
+  }
+
+  left.innerHTML = `
+    <div class="diff-grid">
+      <div class="diff-box diff-bad">
+        <strong style="color:var(--red);">🐢 Traditional LLM Function-Calling Agent</strong>
+        <div style="margin-top:4px;">Requires <b>300–1,800 ms</b> autoregressive JSON token decoding (forbidden under Zero-LLM rule &amp; brittle on low-resource Indic scripts).</div>
+      </div>
+      <div class="diff-box diff-good">
+        <strong style="color:var(--green);">⚡ Param 2 + Samyama Bipartite MCP Dispatch</strong>
+        <div style="margin-top:4px;">Selected <code>${escHtml(d.selected_tool)}</code> + bound <code>${escHtml(JSON.stringify(d.bound_arguments))}</code> in <b>${d.samyama_hnsw_ms} ms</b> HNSW + <b>${d.samyama_cypher_ms} ms</b> Cypher (<b>0 LLM calls</b>).</div>
+      </div>
+    </div>
+    ${renderMcpStructuredResult(d)}
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <strong style="font-size:13.5px;">🔌 Synthesized MCP JSON-RPC 2.0 <code>tools/call</code> &amp; Executed Read-Only Cypher</strong>
+        <span class="badge b-indigo">POST /mcp Compatible</span>
+      </div>
+      <pre style="margin:0 0 10px;">${escHtml(JSON.stringify(d.mcp_jsonrpc_call, null, 2))}</pre>
+      <div class="meta" style="margin-bottom:4px; font-weight:700;">Compiled Read-Only Samyama Cypher Procedure:</div>
+      <pre style="margin:0;">${escHtml(d.executed_cypher)}</pre>
+    </div>`;
+}
+
 async function loadAuditHeader() {
   try {
     const r = await fetch('/api/audit');
@@ -939,7 +1296,15 @@ async function loadAuditHeader() {
 }
 
 loadAuditHeader();
-setQ('मेरे पिताजी ७३ साल के रिटायर्ड कर्मचारी हैं और SECC लिस्ट में नाम नहीं है, क्या उनका ५ लाख वाला आयुष्मान कार्ड बनेगा?');
+if (window.location.hash === '#mcp') {
+  switchTab('mcp');
+} else if (window.location.hash === '#grievances') {
+  switchTab('grievances');
+} else if (window.location.hash === '#audit') {
+  switchTab('audit');
+} else {
+  setQ('मेरे पिताजी ७३ साल के रिटायर्ड कर्मचारी हैं और SECC लिस्ट में नाम नहीं है, क्या उनका ५ लाख वाला आयुष्मान कार्ड बनेगा?');
+}
 </script>
 </body>
 </html>
