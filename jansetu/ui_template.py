@@ -1,6 +1,7 @@
-"""Flagship Civic & Legal-DPI Interactive Web UI for JanSetu-Graph v2.3 (BharatGen Param 2 Embeddathon 2026).
+"""Flagship Civic & Legal-DPI Interactive Web UI for JanSetu-Graph v2.4 (BharatGen Param 2 Embeddathon 2026).
 
 Design Principles:
+  - Immediate first-visit clarity via a 3-step Visual Getting Started strip + interactive `📖 Guide & FAQ` modal.
   - Plain, self-explanatory language on every surface heading + interactive `ⓘ` info popovers for ML/Systems depth.
   - 100% Zero-LLM, Zero-Reranker, Zero external JS/CSS CDN dependencies.
   - Native Dark & Light theme support across all HTML cards and inline SVG subgraphs.
@@ -374,6 +375,118 @@ UI_HTML = r"""<!DOCTYPE html>
     }
     details.code-drawer summary::-webkit-details-marker { display: none; }
     .hidden { display: none !important; }
+
+    /* Guide Button, Visual Getting Started Strip & Interactive Guide/FAQ Modal */
+    .guide-btn {
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.16), rgba(56, 189, 248, 0.16));
+      color: var(--text); border: 1px solid rgba(56, 189, 248, 0.48);
+      border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 12.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s ease;
+    }
+    .guide-btn:hover { border-color: var(--saffron); transform: translateY(-1px); }
+
+    .qs-banner {
+      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 13px;
+      padding: 12px 15px;
+      margin-bottom: 15px;
+      box-shadow: var(--shadow);
+    }
+    .qs-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .qs-title {
+      font-size: 13px; font-weight: 800; color: var(--text);
+      display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+    }
+    .qs-actions { display: flex; align-items: center; gap: 8px; }
+    .qs-link-btn {
+      background: transparent; color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 7px; padding: 3.5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .qs-link-btn:hover { background: rgba(56, 189, 248, 0.12); }
+    .qs-close-btn {
+      background: transparent; color: var(--muted); border: none;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 3px 6px;
+    }
+    .qs-close-btn:hover { color: var(--text); }
+    .qs-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (max-width: 960px) { .qs-grid { grid-template-columns: 1fr; } }
+    .qs-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 7px; transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .qs-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .qs-step-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .qs-step-row .badge { white-space: nowrap; flex-shrink: 0; }
+    .qs-step-num {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 800; color: var(--text);
+    }
+    .qs-num-pill {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: linear-gradient(135deg, #ea580c, #2563eb); color: #fff;
+      font-size: 11px; font-weight: 800; display: inline-grid; place-items: center; flex-shrink: 0;
+    }
+    .qs-desc { font-size: 11.8px; color: var(--muted); line-height: 1.44; }
+    .qs-try-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .qs-try-btn {
+      background: rgba(56, 189, 248, 0.13); color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.38); border-radius: 7px;
+      padding: 4px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .qs-try-btn:hover { background: var(--cyan); color: #fff; }
+    .qs-try-btn.warn {
+      background: rgba(248, 113, 113, 0.12); color: var(--red); border-color: rgba(248, 113, 113, 0.4);
+    }
+    .qs-try-btn.warn:hover { background: var(--red); color: #fff; }
+
+    /* Modal Backdrop & Dialog */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(3, 7, 18, 0.76); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-dialog {
+      background: var(--surface-solid); color: var(--text);
+      border: 1px solid var(--border-strong); border-radius: 16px;
+      width: 100%; max-width: 920px; max-height: 88vh;
+      display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 15px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-nav {
+      display: flex; flex-wrap: wrap; gap: 7px; padding: 10px 20px;
+      border-bottom: 1px solid var(--border); background: var(--code-bg);
+    }
+    .m-tab-btn {
+      background: var(--card); color: var(--text-soft); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; font-size: 12.3px; font-weight: 700; cursor: pointer;
+    }
+    .m-tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-color: #3b82f6;
+    }
+    .modal-body { padding: 18px 20px; overflow-y: auto; line-height: 1.55; font-size: 13.3px; }
+    .guide-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+    @media (max-width: 720px) { .guide-grid2 { grid-template-columns: 1fr; } }
+    .guide-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 13px 15px;
+    }
+    .faq-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 15px; margin-bottom: 10px;
+    }
+    .faq-q { font-weight: 800; font-size: 13.5px; color: var(--text); margin-bottom: 5px; }
+    .faq-a { color: var(--text-soft); font-size: 12.8px; line-height: 1.55; }
   </style>
 </head>
 <body>
@@ -396,9 +509,10 @@ UI_HTML = r"""<!DOCTYPE html>
       <span class="badge b-indigo">Zero-LLM MCP Server</span>
       <span class="badge b-green"><span class="pulse-dot"></span> 0 LLMs · 0 Rerankers</span>
     </div>
-    <div style="display:flex; align-items:center; gap:10px;">
+    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
       <span id="hdrStats" class="meta">Connecting...</span>
-      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+      <button class="guide-btn" type="button" onclick="openGuideModal('quickstart')" id="guideBtn">📖 Guide &amp; FAQ</button>
+      <button class="theme-btn" type="button" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
     </div>
   </div>
 </header>
@@ -440,6 +554,65 @@ UI_HTML = r"""<!DOCTYPE html>
           data-tip="Instead of burning 300–1,800 ms on an LLM to generate tool JSON, one 2,048-d Param 2 embedding jointly matches the right MCP endpoint (POST /mcp) and binds its typed database entity (:Scheme, :StatuteSection, :McpScopeSlot, :Grievance) with 100% accuracy across 78 benchmark queries.">i</button>
       </div>
       <div class="kpi-lbl">1 <code>Param 2</code> vector selects the tool &amp; binds parameters + <code>CC-BY-4.0</code> Supreme Court KG</div>
+    </div>
+  </div>
+
+  <!-- ==================== VISUAL GETTING STARTED STRIP ==================== -->
+  <div class="qs-banner" id="quickStartBanner">
+    <div class="qs-head">
+      <div class="qs-title">
+        <span>🚀 Getting Started in 20 Seconds</span>
+        <span class="badge b-cyan">Visual Tour · 0 LLMs</span>
+        <span class="meta">Click any live scenario below to watch <b>Param 2 Embedding + Samyama Graph</b> solve what keyword &amp; flat vector search miss:</span>
+      </div>
+      <div class="qs-actions">
+        <button type="button" class="qs-link-btn" onclick="openGuideModal('legend')">🎨 Visual Legend &amp; User Guide</button>
+        <button type="button" class="qs-link-btn" onclick="openGuideModal('faq')">❓ Judge FAQ</button>
+        <button type="button" class="qs-close-btn" onclick="toggleQuickStart(false)" aria-label="Hide quick start">Hide ✕</button>
+      </div>
+    </div>
+    <div class="qs-grid">
+      <div class="qs-card">
+        <div>
+          <div class="qs-step-row">
+            <span class="qs-step-num"><span class="qs-num-pill">1</span> Rescue an Outdated Circular</span>
+            <span class="badge b-amber">🟠 Old → 🟢 2024 Active</span>
+          </div>
+          <div class="qs-desc" style="margin-top:5px;">Plain vector search ranks a repealed 2018 rule #1 when citizens mention old terms like <i>"SECC list"</i>. Watch Stage 4 promote the active 2024 order.</div>
+        </div>
+        <div class="qs-try-row">
+          <button type="button" class="qs-try-btn" onclick="runGuidedDemo('trap_ayushman')">▶ Try Hindi 73-yr Ayushman</button>
+          <button type="button" class="qs-try-btn" onclick="runGuidedDemo('indic_tamil')">▶ Hindi → Tamil Order</button>
+        </div>
+      </div>
+
+      <div class="qs-card">
+        <div>
+          <div class="qs-step-row">
+            <span class="qs-step-num"><span class="qs-num-pill">2</span> 0-LLM MCP &amp; BNS Laws</span>
+            <span class="badge b-indigo">⚡ ~1.5 ms · MCP</span>
+          </div>
+          <div class="qs-desc" style="margin-top:5px;">One <code>Param 2</code> vector picks from <b>6 database tools</b> and binds parameters — including mapping repealed <code>IPC 304A</code> to split <code>BNS 106(2)</code> + Supreme Court cases.</div>
+        </div>
+        <div class="qs-try-row">
+          <button type="button" class="qs-try-btn" onclick="runGuidedDemo('mcp_bns')">▶ Try IPC 304A → BNS 106(2)</button>
+          <button type="button" class="qs-try-btn warn" onclick="runGuidedDemo('mcp_trap')">🚫 Biryani Tool Trap</button>
+        </div>
+      </div>
+
+      <div class="qs-card">
+        <div>
+          <div class="qs-step-row">
+            <span class="qs-step-num"><span class="qs-num-pill">3</span> Crisis Radar &amp; Safety</span>
+            <span class="badge b-green">📡 12+ Scripts</span>
+          </div>
+          <div class="qs-desc" style="margin-top:5px;">Deduplicate 36 vernacular complaints into 6 shared crises via Rust <code>PageRank</code>, or verify clean <b>"No Good Answer"</b> abstention on unrelated queries.</div>
+        </div>
+        <div class="qs-try-row">
+          <button type="button" class="qs-try-btn" onclick="runGuidedDemo('grievance_punjabi')">▶ Try Punjabi Crisis Triage</button>
+          <button type="button" class="qs-try-btn warn" onclick="runGuidedDemo('search_ood')">🚫 IPL Cricket Trick</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1600,10 +1773,210 @@ if (window.location.hash === '#mcp-legal') {
   switchTab('grievances');
 } else if (window.location.hash === '#audit') {
   switchTab('audit');
+} else if (window.location.hash === '#guide' || window.location.hash === '#faq') {
+  setQ('मेरे पिताजी ७३ साल के रिटायर्ड कर्मचारी हैं और SECC लिस्ट में नाम नहीं है, क्या उनका ५ लाख वाला आयुष्मान कार्ड बनेगा?');
+  setTimeout(() => openGuideModal(window.location.hash === '#faq' ? 'faq' : 'quickstart'), 120);
 } else {
   setQ('मेरे पिताजी ७३ साल के रिटायर्ड कर्मचारी हैं और SECC लिस्ट में नाम नहीं है, क्या उनका ५ लाख वाला आयुष्मान कार्ड बनेगा?');
 }
+
+function toggleQuickStart(show) {
+  const el = document.getElementById('quickStartBanner');
+  if (!el) return;
+  if (show) el.classList.remove('hidden');
+  else el.classList.add('hidden');
+}
+
+function openGuideModal(section) {
+  const m = document.getElementById('guideModal');
+  if (!m) return;
+  m.classList.remove('hidden');
+  switchGuideSection(section || 'quickstart');
+}
+
+function closeGuideModal() {
+  const m = document.getElementById('guideModal');
+  if (m) m.classList.add('hidden');
+}
+
+function switchGuideSection(sec) {
+  ['quickstart', 'legend', 'faq'].forEach(k => {
+    const p = document.getElementById('guidePane-' + k);
+    const b = document.getElementById('guideTab-' + k);
+    if (p) p.classList.toggle('hidden', k !== sec);
+    if (b) b.classList.toggle('active', k === sec);
+  });
+}
+
+function runGuidedDemo(kind) {
+  closeGuideModal();
+  if (kind === 'trap_ayushman') {
+    switchTab('search', document.getElementById('tabBtn-search'));
+    setQ('मेरे पिताजी ७३ साल के रिटायर्ड कर्मचारी हैं और SECC लिस्ट में नाम नहीं है, क्या उनका ५ लाख वाला आयुष्मान कार्ड बनेगा?');
+  } else if (kind === 'indic_tamil') {
+    switchTab('search', document.getElementById('tabBtn-search'));
+    setQ('तमिलनाडु में सरकारी स्कूल से ६वीं से १२वीं पढ़कर कॉलेज जाने वाली छात्राओं को हर महीने १००० रुपये की पुदुमई पेण छात्रवृत्ति कैसे मिलती है?');
+  } else if (kind === 'search_ood') {
+    switchTab('search', document.getElementById('tabBtn-search'));
+    setQ('Who won yesterday IPL T20 cricket match and scorecard?');
+  } else if (kind === 'mcp_bns') {
+    switchTab('mcp', document.getElementById('tabBtn-mcp'));
+    setMcp('तेज़ रफ़्तार ट्रक ड्राइवर ने बाइक सवार को कुचल दिया और बिना पुलिस को बताए मौके से फरार हो गया (Hit-and-run) — पुरानी IPC 304A की जगह नई BNS धारा और सुप्रीम कोर्ट के फैसले बताइए।');
+  } else if (kind === 'mcp_gujarati_sc') {
+    switchTab('mcp', document.getElementById('tabBtn-mcp'));
+    setMcp('પાંચ કે વધુ લોકોના ટોળાએ ભેગા મળીને હત્યા કરી (મોબ લિંચિંગ / Mob lynching) — જૂની IPC 302 ને બદલે નવી BNS કલમ અને સુપ્રીમ કોર્ટના ચુકાદાઓ જણાવો.');
+  } else if (kind === 'mcp_trap') {
+    switchTab('mcp', document.getElementById('tabBtn-mcp'));
+    setMcp('हैदराबादी दम बिरयानी बनाने के लिए कौन-कौन सी सामग्री और मसालों की सूची (ingredients checklist) चाहिए?');
+  } else if (kind === 'grievance_punjabi') {
+    switchTab('grievances', document.getElementById('tabBtn-grievances'));
+    setG('ਸਾਡੇ ਪਿੰਡ ਖੇਤੀ ਵਾਲਾ ਬਿਜਲੀ ਟ੍ਰਾਂਸਫਾਰਮਰ ਸੜ ਗਿਆ ਹੈ, ਪਾਣੀ ਦੀ ਮੋਟਰ ਬੰਦ ਹੈ ਤੇ ਫਸਲ ਸੁੱਕ ਰਹੀ ਹੈ।');
+  } else if (kind === 'audit_tab') {
+    switchTab('audit', document.getElementById('tabBtn-audit'));
+  }
+}
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape') closeGuideModal();
+});
 </script>
+
+<!-- ==================== INTERACTIVE USER GUIDE & FAQ MODAL ==================== -->
+<div id="guideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" onclick="if(event.target===this) closeGuideModal()">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong id="guideModalTitle" style="font-size:17px;">📖 JanSetu-Graph (जनसेतु) — Interactive User Guide &amp; FAQ</strong>
+          <span class="badge b-green">Sole AI Model: Param 2 Embedding · 0 LLMs</span>
+        </div>
+        <div class="meta" style="margin-top:2px;">How one 2,048-d embedding model + pure-Rust Samyama Graph solves multilingual scheme search, BNS 2024 law lookup, and complaint triage.</div>
+      </div>
+      <button type="button" class="theme-btn" onclick="closeGuideModal()" id="guideCloseBtn">✕ Close</button>
+    </div>
+
+    <div class="modal-nav">
+      <button type="button" class="m-tab-btn active" id="guideTab-quickstart" onclick="switchGuideSection('quickstart')">🚀 1. Getting Started &amp; Visual Cues</button>
+      <button type="button" class="m-tab-btn" id="guideTab-legend" onclick="switchGuideSection('legend')">🧭 2. Four-Tab User Guide</button>
+      <button type="button" class="m-tab-btn" id="guideTab-faq" onclick="switchGuideSection('faq')">❓ 3. Judge &amp; User FAQ (7 Q&amp;As)</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- PANE 1: QUICK START & VISUAL LEGEND -->
+      <div id="guidePane-quickstart">
+        <div style="font-weight:800; font-size:14.5px; margin-bottom:6px;">What Does JanSetu-Graph Do in Plain Words?</div>
+        <p style="margin:0 0 12px; color:var(--text-soft);">
+          Most no-LLM apps only compare text similarity — which fails when a <b>2018 government circular or old IPC 1860 law has been replaced in 2024</b>, or when a user asks an unrelated trick question. <b>JanSetu-Graph</b> combines <b>BharatGen Param 2 Embedding</b> (understanding meaning across all 22 Indian languages) with <b>Samyama Graph</b> (following verified amendment &amp; statute links in <code>&lt;2 ms</code>).
+        </p>
+
+        <div style="font-weight:800; font-size:13.5px; margin-bottom:6px;">🎨 Visual Cue Legend — What the Colors &amp; Badges Mean</div>
+        <div class="guide-grid2" style="margin-bottom:14px;">
+          <div class="guide-box" style="border-color:rgba(34,197,94,0.45);">
+            <span class="badge b-green">🟢 ACTIVE 2024 RULE / VERIFIED ACTION</span>
+            <div style="margin-top:6px; font-size:12.5px; color:var(--text-soft);">Confirmed current circular or active <code>BNS 2024</code> criminal section, with the exact answer sentence highlighted in green and required KYC documents attached.</div>
+          </div>
+          <div class="guide-box" style="border-color:rgba(251,191,36,0.45);">
+            <span class="badge b-amber">🟠 OUTDATED RULE INTERCEPTED</span>
+            <div style="margin-top:6px; font-size:12.5px; color:var(--text-soft);">Shows the expired 2018–2020 circular or repealed <code>IPC</code> law that plain vector search ranked #1 — and the graph arrow (<code>SUPERSEDED_BY</code>) that rescued the answer.</div>
+          </div>
+          <div class="guide-box" style="border-color:rgba(248,113,113,0.45);">
+            <span class="badge b-red">🔴 NO GOOD ANSWER / SAFETY BLOCK</span>
+            <div style="margin-top:6px; font-size:12.5px; color:var(--text-soft);">Triggered when a query falls inside the unrelated background noise cone or fails entity verification (e.g., Biryani recipe / IPL score). <b>0 guesses, 0 database tools run.</b></div>
+          </div>
+          <div class="guide-box" style="border-color:rgba(56,189,248,0.45);">
+            <span class="badge b-cyan">ⓘ INTERACTIVE TECHNICAL POPOVERS</span>
+            <div style="margin-top:6px; font-size:12.5px; color:var(--text-soft);">Hover, focus, or tap any circular <b><code>i</code></b> button across the app to see the exact vector math, HNSW latency, or Cypher graph query under the hood.</div>
+          </div>
+        </div>
+
+        <div style="font-weight:800; font-size:13.5px; margin-bottom:6px;">⚡ Try 4 Signature Workflows Live (1 Click Each)</div>
+        <div class="qs-try-row">
+          <button type="button" class="qs-try-btn" onclick="runGuidedDemo('trap_ayushman')">1️⃣ Outdated-Rule Rescue (Hindi 73-yr Ayushman)</button>
+          <button type="button" class="qs-try-btn" onclick="runGuidedDemo('mcp_gujarati_sc')">2️⃣ Gujarati IPC 302 → BNS 103(2) + Supreme Court Cases</button>
+          <button type="button" class="qs-try-btn" onclick="runGuidedDemo('grievance_punjabi')">3️⃣ Punjabi Burnt-Transformer Duplicate Triage</button>
+          <button type="button" class="qs-try-btn warn" onclick="runGuidedDemo('mcp_trap')">4️⃣ Adversarial Biryani Verb-Frame Trap</button>
+        </div>
+      </div>
+
+      <!-- PANE 2: FOUR-TAB USER GUIDE -->
+      <div id="guidePane-legend" class="hidden">
+        <div class="guide-grid2">
+          <div class="guide-box">
+            <strong style="color:var(--cyan);">🔍 Tab 1: Scheme &amp; Circular Finder</strong>
+            <p class="meta" style="margin:6px 0 8px;">Ask eligibility or subsidy questions in any of 22 Scheduled Indian Languages, English, or Hinglish.</p>
+            <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--text-soft);">
+              <li><b>4-Stage Pipeline Bar:</b> Shows live millisecond timings for Param 2, Safety Gate, Rust HNSW, and Amendment Walk.</li>
+              <li><b>Side-by-Side Diff &amp; SVG Graph:</b> Compares what standard vector search returns vs. the active 2024 circular + required documents.</li>
+            </ul>
+            <div style="margin-top:9px;"><button type="button" class="qs-try-btn" onclick="runGuidedDemo('indic_tamil')">Open Tab 1 (Hindi → Tamil Order) →</button></div>
+          </div>
+
+          <div class="guide-box">
+            <strong style="color:var(--indigo);">⚡ Tab 2: Zero-LLM Action Router (MCP)</strong>
+            <p class="meta" style="margin:6px 0 8px;">Standards-compliant JSON-RPC 2.0 MCP server (<code>POST /mcp</code>) with 6 verified read-only database tools.</p>
+            <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--text-soft);">
+              <li><b>No LLM Needed for Function Calling:</b> One Param 2 vector matches both the tool intent and typed entity parameter in <code>~1.5 ms</code>.</li>
+              <li><b>Legal Help in Plain Words:</b> Disambiguates <code>1:N</code> split <code>BNS 2024</code> laws and retrieves real <code>CC-BY-4.0</code> Supreme Court precedents.</li>
+            </ul>
+            <div style="margin-top:9px;"><button type="button" class="qs-try-btn" onclick="runGuidedDemo('mcp_bns')">Open Tab 2 (IPC 304A → BNS 106(2)) →</button></div>
+          </div>
+
+          <div class="guide-box">
+            <strong style="color:var(--saffron);">📡 Tab 3: Grievance Crisis Radar</strong>
+            <p class="meta" style="margin:6px 0 8px;">For municipal &amp; CPGRAMS officers handling complaints written in many regional scripts.</p>
+            <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--text-soft);">
+              <li><b>Interactive 42-Node Crisis Map:</b> Click any colored cluster hub to see Hindi, Marathi, Tamil, Telugu, Bengali &amp; Punjabi reports grouped together.</li>
+              <li><b>Zero-LLM Headlines:</b> Uses Rust <code>algo.pageRank()</code> to pick the most central citizen complaint as the cluster headline.</li>
+            </ul>
+            <div style="margin-top:9px;"><button type="button" class="qs-try-btn" onclick="runGuidedDemo('grievance_punjabi')">Open Tab 3 (Live Triage) →</button></div>
+          </div>
+
+          <div class="guide-box">
+            <strong style="color:var(--green);">🛡️ Tab 4: Zero-LLM Model Audit</strong>
+            <p class="meta" style="margin:6px 0 8px;">Live rulebook compliance proof backed by <code>GET /api/audit</code>.</p>
+            <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--text-soft);">
+              <li>Verifies <b><code>LLM Calls = 0</code></b>, <b><code>Reranker Calls = 0</code></b>, and <b><code>Secondary Embeddings = 0</code></b>.</li>
+              <li>Logs every <code>param2-embedding</code> call timestamp, character count, token count, and SQLite cache hit.</li>
+            </ul>
+            <div style="margin-top:9px;"><button type="button" class="qs-try-btn" onclick="runGuidedDemo('audit_tab')">Open Tab 4 (Compliance Ledger) →</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 3: JUDGE & USER FAQ -->
+      <div id="guidePane-faq" class="hidden">
+        <div class="faq-item">
+          <div class="faq-q">Q1. Does JanSetu-Graph use any LLM, chatbot, speech model, or neural reranker anywhere?</div>
+          <div class="faq-a"><b>No — strictly zero.</b> BharatGen <code>Param 2 Embedding</code> (<code>param2-embedding</code>, 2,048-d) is the <b>only</b> AI model in the entire product. All amendment walks, MCP parameter bindings, abstention checks, and PageRank crisis headlines are pure deterministic math &amp; graph algorithms inside Apache-2.0 Rust <code>Samyama Graph v1.18.0</code>.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q2. Why not just use Simple Keyword Search (BM25) or standard Flat Vector Search?</div>
+          <div class="faq-a">On our 78-query 24-language benchmark (<code>evaluation/EVALUATION.md</code>): <b>Keyword Search (BM25)</b> gets only <b>54.0%</b> Recall@1 (for example, matching a Telugu <code>72</code>-year senior Ayushman query to <i>72-Hour Crop Insurance</i> solely on the number <code>"72"</code>!). <b>Flat Vector Search</b> improves cross-lingual Recall@1 to <b>86.5%</b>, but drops to <b>66.7%</b> on amended circulars and <b>0%</b> on out-of-domain abstention. <b>Param 2 + Samyama Graph achieves 100.0% across every pillar.</b></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q3. How can it choose among 6 MCP database tools and fill typed arguments without an LLM?</div>
+          <div class="faq-a">We index both 30 cross-lingual action exemplars (<code>:McpToolExemplar</code>) and 4 typed domain entity spaces (<code>:Scheme</code>, <code>:McpScopeSlot</code>, <code>:StatuteSection</code>, <code>:Grievance</code>) in 5 separate Rust HNSW indexes. One 2,048-d query vector probes both sides simultaneously in <code>~1.45 ms</code> and only executes when <i>both</i> the action intent and required domain entity pass verification — blocking verb-frame traps like <i>"document checklist for Hyderabadi biryani"</i>.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q4. How does the "No Good Answer" safety check avoid false matches in 2,048-d space?</div>
+          <div class="faq-a">In high-dimensional dense encoders, unrelated sentences still have ~0.65–0.72 raw cosine similarity. Instead of a naive 0.50 cutoff, we combine a calibrated <code>0.77</code> anisotropic floor with a local neighbor tail Z-score <code>z = (s₁ - μ₃..₈) / (σ₃..₈ + 0.025)</code>, requiring the top match to stand sharply above background neighbors (<b>100.0% Abstention F1</b>).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q5. Which Indian languages are supported and tested?</div>
+          <div class="faq-a"><b>All 22 Scheduled Languages of India's 8th Schedule</b> (Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani, Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit, Santali, Sindhi, Tamil, Telugu, Urdu) plus <b>English</b> and Romanized <b>Hinglish</b> — including direct <code>Hindi → Tamil</code> and <code>Kannada → Marathi</code> retrieval without English translation.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q6. Do judges need an AWS server, local setup, or active event API key after 9:00 PM cutoff?</div>
+          <div class="faq-a"><b>No setup needed.</b> Both FastAPI and the pure-Rust <code>Samyama Graph</code> engine run inside this single Always-On cloud container, pre-seeded with <b>254 verified 2,048-d Param 2 vectors</b> so all 34 UI demo chips and all 78 evaluation queries continue running live in <code>&lt;2 ms</code> even after event API keys expire.</div>
+        </div>
+        <div class="faq-item" style="margin-bottom:0;">
+          <div class="faq-q">Q7. Can external AI hosts or scripts call the MCP server directly?</div>
+          <div class="faq-a">Yes — send standards-compliant JSON-RPC 2.0 requests (<code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>) directly to <code>POST /mcp</code> on this URL.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
 """

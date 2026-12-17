@@ -29,7 +29,7 @@ from jansetu.ui_template import UI_HTML
 
 app = FastAPI(
     title="JanSetu-Graph (जनसेतु) — Param 2 Embedding × Samyama Graph Zero-LLM MCP",
-    version="2.3.0",
+    version="2.4.0",
 )
 engine = SamyamaCivicGraphEngine()
 
@@ -203,7 +203,7 @@ def api_healthz() -> dict[str, Any]:
     eff_mode = "param2" if engine.embedder.mode == "param2" else ("param2_cached" if engine.embedder.mode == "unconfigured" else engine.embedder.mode)
     return {
         "ok": st.get("status") == "healthy",
-        "version": "2.3.0",
+        "version": "2.4.0",
         "embedder_mode": eff_mode,
         "samyama_version": st.get("version"),
         "nodes": st.get("storage", {}).get("nodes", 0),

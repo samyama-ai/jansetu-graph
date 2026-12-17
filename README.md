@@ -124,6 +124,15 @@ When generative LLMs are absent (or unsafe due to hallucination risk), **flat ve
 2. **Forces Wrong Matches on Out-of-Scope Queries:** Flat top-$k$ cosine returns a random government scheme even when asked for a biryani recipe or IPL cricket score.
 3. **Cannot Group Cross-Lingual Citizen Grievances:** Identical civic emergencies (e.g., a burnt agricultural transformer or contaminated water line) reported simultaneously in Marathi, Hindi, Telugu, Tamil, Kannada, and Bengali sit in disconnected language queues.
 
+### 1.1 Who It's For & All 22 Scheduled Languages Tested
+- **Who `JanSetu-Graph` Serves:**
+  1. **Citizens & Rural Households:** Ask welfare eligibility, subsidy, and document-checklist questions in their native tongue or Romanized Hinglish and receive verified active 2024 rules (never outdated circulars).
+  2. **Common Service Centre (`CSC` / `Maha e-Seva Kendra`) Operators:** Fast `<2 ms` verification of active state Government Resolutions (`GRs`) and required KYC certificates.
+  3. **Municipal & `CPGRAMS` Grievance Officers:** Automatically cluster identical civic crises reported across regional scripts and route to responsible departments with extractive `PageRank` headlines.
+  4. **Legal-Aid Clinics, Police Desks & Citizens Navigating `BNS 2024`:** Map plain-language incident descriptions to active `Bharatiya Nyaya Sanhita (BNS 2024)` split sub-sections alongside `CC-BY-4.0` Supreme Court precedents.
+- **Languages Tested (`All 22` Scheduled Indian Languages + English + Hinglish = `24` Varieties):**
+  - **All 22 Languages of India's 8th Schedule:** Assamese (`as`), Bengali (`bn`), Bodo (`brx`), Dogri (`doi`), Gujarati (`gu`), Hindi (`hi`), Kannada (`kn`), Kashmiri (`ks`), Konkani (`kok`), Maithili (`mai`), Malayalam (`ml`), Manipuri (`mni`), Marathi (`mr`), Nepali (`ne`), Odia (`or`), Punjabi (`pa`), Sanskrit (`sa`), Santali (`sat`), Sindhi (`sd`), Tamil (`ta`), Telugu (`te`), and Urdu (`ur`) — plus **English (`en`)** and **Romanized Hinglish (`hinglish`)**, including direct **`Hindi → Tamil`** and **`Kannada → Marathi`** native-order retrieval without English pivot translation.
+
 ## 2. How `Param 2 Embedding` + `Samyama Graph` Solves All Three — Plus Replaces LLM Function-Calling (`POST /mcp`)
 
 1. **Zero-LLM Cross-Lingual `Param 2 → Samyama MCP` Server & Bipartite Tool-Entity Router (`POST /mcp` & `POST /api/mcp-dispatch`):**
@@ -252,7 +261,34 @@ curl -sS -X POST https://jansetu-graph.azurewebsites.net/api/mcp-dispatch \
   -d '{"query":"पीएम किसान सन्मान निधी योजनेसाठी कोणती कागदपत्रे, सातबारा उतारा आणि केवायसी प्रमाणपत्रे आवश्यक आहेत?"}' | jq .
 ```
 
-## 6. Credits & Licences
+## 6. Interactive User Guide, Visual Cues & FAQ
+
+*(Also available live inside the web app via the top-right **`📖 Guide & FAQ`** button or [`https://jansetu-graph.azurewebsites.net/#guide`](https://jansetu-graph.azurewebsites.net/#guide) / [`/#faq`](https://jansetu-graph.azurewebsites.net/#faq).)*
+
+### 6.1 20-Second Getting Started & Visual Color Cue Guide
+When you open [`https://jansetu-graph.azurewebsites.net`](https://jansetu-graph.azurewebsites.net), the **Visual Getting Started Strip** at the top gives you one-click live scenarios across all capabilities:
+- **🟢 Green Badge / Solid Green Graph Node (`ACTIVE 2024 RULE / VERIFIED ACTION`):** Confirmed active circular or active `BNS 2024` statute, with the exact verbatim passage highlighted in green and required KYC documents attached.
+- **🟠 Amber Badge / Dashed Amber Graph Node (`OUTDATED RULE INTERCEPTED`):** Shows the repealed `2018–2020` circular or old `IPC 1860` section that standard vector search ranked `#1`, and the `:SUPERSEDED_BY` / `:SUCCEEDED_BY` graph arrow that promoted the current 2024 law.
+- **🔴 Red Badge (`NO GOOD ANSWER / NO MATCHING DATABASE TOOL`):** Triggered when an unrelated query falls inside the `2,048`-d noise cone or fails typed entity grounding (e.g., *Biryani recipe* or *IPL cricket score*). **`0` guesses returned, `0` database tools executed.**
+- **ⓘ Cyan Info Popovers:** Hover, keyboard-focus, or tap any circular **`i`** icon to inspect the exact vector math, HNSW latency, or Cypher query running underneath.
+
+### 6.2 Tab-by-Tab User Guide
+1. **`🔍 1. Scheme & Circular Finder`:** Type or click any of the 22-language chips (Outdated-Rule Traps, `Hindi → Tamil` / `Kannada → Marathi` native orders, low-resource scripts, or red Trick chips). Watch the 4-stage pipeline bar (`Param 2` → `Safety Gate` → `Rust HNSW` → `Active-Rule Graph Walk`), side-by-side Flat Vector vs. Graph diff, and animated SVG amendment lineage.
+2. **`⚡ 2. Zero-LLM Action Router (MCP)`:** Enter a natural-language action request in any Indic language. Watch one `Param 2` vector score all **6 read-only Samyama MCP tools** (`POST /mcp` JSON-RPC 2.0) and bind typed graph slots (`scheme_id`, `scope_key`, `active_section_id`, or `complaint_text`) in `~1.45 ms` — including `1:N` `IPC → BNS 2024` split disambiguation + `CC-BY-4.0` Supreme Court precedents. Expand the bottom drawer to inspect synthesized JSON-RPC + Cypher.
+3. **`📡 3. Grievance Crisis Radar`:** Click any hub on the `42`-node SVG constellation to inspect `36` citizen complaints across `12+` languages grouped into `6` crisis clusters with `algo.pageRank()` extractive headlines, or submit a live Punjabi/Urdu/Tamil complaint for `<2 ms` duplicate detection & department SLA routing.
+4. **`🛡️ 4. Zero-LLM Model Audit`:** Live compliance dashboard reading `GET /api/audit` to prove `LLM Calls = 0`, `Reranker Calls = 0`, `Secondary Embeddings = 0`, and sole model `param2-embedding`.
+
+### 6.3 Frequently Asked Questions (FAQ)
+- **Q1: Does `JanSetu-Graph` use any LLM, chatbot, speech ASR/TTS, or neural reranker anywhere?**  
+  **No — strictly `0`.** `Param 2 Embedding` (`param2-embedding`, `2,048`-d) is the sole AI model in the product. Every amendment walk, MCP tool+slot binding, abstention check, and PageRank crisis headline is deterministic math and pure-Rust graph traversal inside Apache-2.0 `Samyama Graph v1.18.0`.
+- **Q2: Why not just use Simple Keyword Search (`BM25`) or plain Vector Search?**  
+  On our `78`-query `24`-language evaluation ([`evaluation/EVALUATION.md`](evaluation/EVALUATION.md)), **Simple Keyword Search (`Okapi BM25`)** gets only **`54.0%`** Recall@1 (for instance, matching Telugu query `Q02` about a `72`-year senior's Ayushman card to *72-Hour Crop Insurance* solely on the numeral `"72"`!). **Flat Vector Search** reaches `86.5%` Recall@1 across scripts, but drops to **`66.7%`** on amended circulars and **`0.0%`** on out-of-domain abstention. **`Param 2 + Samyama Graph` achieves `100.0%` across every pillar.**
+- **Q3: Do judges or users need a separate cloud database or active event API key after the `9:00 PM` deadline?**  
+  **No.** Both FastAPI and the pure-Rust `Samyama Graph` binary run inside one self-contained Always-On cloud container (`https://jansetu-graph.azurewebsites.net`), pre-seeded with `254` verified `2,048`-d `Param 2` vectors (`data/param2_seed_vectors.json.gz`) so all `34` UI demo chips and all `78` benchmark queries continue running live in `<2 ms` even after event API keys expire.
+
+---
+
+## 7. Credits & Licences
 - **AI Model:** BharatGen `Param 2 Embedding` (`bharatgen.com`).
 - **Open-Source Graph & Vector Engine:** [`Samyama Graph`](https://github.com/samyama-ai/samyama-graph) (`Apache-2.0`).
 - **Public Civic & Legal Reference Datasets:**
