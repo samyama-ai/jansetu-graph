@@ -16,7 +16,7 @@
     "ipc_bns_transitions_loaded": 21,
     "supreme_court_cases_loaded": 32,
     "integrity_violations": 0,
-    "elapsed_ms": 1481.71
+    "elapsed_ms": 1421.94
   },
   "retrieval_metrics": {
     "total_in_domain_queries": 37,
@@ -46,11 +46,13 @@
       "te",
       "ur"
     ],
+    "keyword_bm25_recall_at_1": 0.5405,
     "flat_vector_recall_at_1": 0.8649,
     "samyama_graph_recall_at_1": 1.0,
     "samyama_graph_recall_at_3": 1.0,
     "samyama_graph_mrr": 1.0,
     "supersession_trap_queries": 12,
+    "supersession_keyword_bm25_accuracy": 0.6667,
     "supersession_flat_accuracy": 0.6667,
     "supersession_graph_accuracy": 1.0
   },
@@ -58,6 +60,8 @@
     "ood_queries": 13,
     "ood_correctly_abstained": 13,
     "in_domain_false_abstentions": 0,
+    "keyword_bm25_abstention_f1": 0.3571,
+    "keyword_bm25_in_domain_false_abstentions": 10,
     "abstention_precision": 1.0,
     "abstention_recall": 1.0,
     "abstention_f1": 1.0
@@ -78,7 +82,7 @@
     "joint_tool_and_slot_accuracy": 1.0,
     "in_domain_joint_slot_accuracy": 1.0,
     "ood_verb_trap_abstention_rate": 1.0,
-    "mean_bipartite_hnsw_ms": 1.489
+    "mean_bipartite_hnsw_ms": 1.45
   },
   "model_compliance_audit": {
     "mode": "param2",
@@ -90,384 +94,571 @@
     "network_texts_embedded": 254,
     "total_prompt_tokens": 16940,
     "total_credits_spent": 1.694,
-    "cache_hits": 1764
+    "cache_hits": 2057
   },
   "per_query": [
     {
       "qid": "Q01",
       "lang": "hi",
+      "query": "मेरे पिताजी ७३ साल के रिटायर्ड कर्मचारी हैं और SECC लिस्ट में नाम नहीं है, क्या उनका ५ लाख वाला आयुष्मान कार्ड बनेगा?",
       "trap": true,
       "expected": "CL-PMJAY-2024-70PLUS",
+      "keyword_bm25_top1": "CL-PMJAY-2024-70PLUS",
+      "keyword_bm25_score": 6.6465,
       "flat_top1": "CL-PMJAY-2018-OLD",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
-      "passed_r1": true,
-      "hnsw_ms": 0.241
-    },
-    {
-      "qid": "Q02",
-      "lang": "te",
-      "trap": true,
-      "expected": "CL-PMJAY-2024-70PLUS",
-      "flat_top1": "CL-PMJAY-2024-70PLUS",
-      "graph_top1": "CL-PMJAY-2024-70PLUS",
-      "passed_r1": true,
-      "hnsw_ms": 0.214
-    },
-    {
-      "qid": "Q03",
-      "lang": "mr",
-      "trap": true,
-      "expected": "CL-MAHAGIRL-2024-100PCT",
-      "flat_top1": "CL-MAHAGIRL-2019-OLD",
-      "graph_top1": "CL-MAHAGIRL-2024-100PCT",
-      "passed_r1": true,
-      "hnsw_ms": 0.208
-    },
-    {
-      "qid": "Q04",
-      "lang": "hinglish",
-      "trap": true,
-      "expected": "CL-MAHAGIRL-2024-100PCT",
-      "flat_top1": "CL-MAHAGIRL-2024-100PCT",
-      "graph_top1": "CL-MAHAGIRL-2024-100PCT",
-      "passed_r1": true,
-      "hnsw_ms": 0.257
-    },
-    {
-      "qid": "Q05",
-      "lang": "hi",
-      "trap": true,
-      "expected": "CL-PMKISAN-2024-EKYC",
-      "flat_top1": "CL-PMKISAN-2024-EKYC",
-      "graph_top1": "CL-PMKISAN-2024-EKYC",
-      "passed_r1": true,
-      "hnsw_ms": 0.242
-    },
-    {
-      "qid": "Q06",
-      "lang": "mr",
-      "trap": true,
-      "expected": "CL-PMKISAN-2024-EKYC",
-      "flat_top1": "CL-PMKISAN-2019-OLD",
-      "graph_top1": "CL-PMKISAN-2024-EKYC",
-      "passed_r1": true,
-      "hnsw_ms": 0.203
-    },
-    {
-      "qid": "Q07",
-      "lang": "hi",
-      "trap": true,
-      "expected": "CL-PMFBY-2024-72HR",
-      "flat_top1": "CL-PMFBY-2024-72HR",
-      "graph_top1": "CL-PMFBY-2024-72HR",
-      "passed_r1": true,
-      "hnsw_ms": 0.221
-    },
-    {
-      "qid": "Q08",
-      "lang": "te",
-      "trap": true,
-      "expected": "CL-PMFBY-2024-72HR",
-      "flat_top1": "CL-PMFBY-2024-72HR",
-      "graph_top1": "CL-PMFBY-2024-72HR",
-      "passed_r1": true,
-      "hnsw_ms": 0.22
-    },
-    {
-      "qid": "Q09",
-      "lang": "hi",
-      "trap": true,
-      "expected": "CL-SVANIDHI-2024-TRANCHE3",
-      "flat_top1": "CL-SVANIDHI-2024-TRANCHE3",
-      "graph_top1": "CL-SVANIDHI-2024-TRANCHE3",
-      "passed_r1": true,
-      "hnsw_ms": 0.249
-    },
-    {
-      "qid": "Q10",
-      "lang": "ta",
-      "trap": true,
-      "expected": "CL-SVANIDHI-2024-TRANCHE3",
-      "flat_top1": "CL-SVANIDHI-2020-OLD",
-      "graph_top1": "CL-SVANIDHI-2024-TRANCHE3",
-      "passed_r1": true,
-      "hnsw_ms": 0.232
-    },
-    {
-      "qid": "Q11",
-      "lang": "hi",
-      "trap": true,
-      "expected": "CL-CYBER-2024-1930",
-      "flat_top1": "CL-CYBER-2024-1930",
-      "graph_top1": "CL-CYBER-2024-1930",
-      "passed_r1": true,
-      "hnsw_ms": 0.239
-    },
-    {
-      "qid": "Q12",
-      "lang": "en",
-      "trap": true,
-      "expected": "CL-CYBER-2024-1930",
-      "flat_top1": "CL-CYBER-2024-1930",
-      "graph_top1": "CL-CYBER-2024-1930",
-      "passed_r1": true,
-      "hnsw_ms": 0.205
-    },
-    {
-      "qid": "Q13",
-      "lang": "hi",
-      "trap": false,
-      "expected": "CL-JANAUSHADHI-2024",
-      "flat_top1": "CL-JANAUSHADHI-2024",
-      "graph_top1": "CL-JANAUSHADHI-2024",
-      "passed_r1": true,
-      "hnsw_ms": 0.205
-    },
-    {
-      "qid": "Q14",
-      "lang": "mr",
-      "trap": false,
-      "expected": "CL-PMKUSUM-SOLAR-2024",
-      "flat_top1": "CL-PMKUSUM-SOLAR-2024",
-      "graph_top1": "CL-PMKUSUM-SOLAR-2024",
-      "passed_r1": true,
-      "hnsw_ms": 0.218
-    },
-    {
-      "qid": "Q15",
-      "lang": "ta",
-      "trap": false,
-      "expected": "CL-SUKANYA-2024",
-      "flat_top1": "CL-SUKANYA-2024",
-      "graph_top1": "CL-SUKANYA-2024",
-      "passed_r1": true,
-      "hnsw_ms": 0.223
-    },
-    {
-      "qid": "Q16",
-      "lang": "te",
-      "trap": false,
-      "expected": "CL-SUKANYA-2024",
-      "flat_top1": "CL-SUKANYA-2024",
-      "graph_top1": "CL-SUKANYA-2024",
-      "passed_r1": true,
-      "hnsw_ms": 0.231
-    },
-    {
-      "qid": "Q17",
-      "lang": "gu",
-      "trap": false,
-      "expected": "CL-VISHWAKARMA-2024",
-      "flat_top1": "CL-VISHWAKARMA-2024",
-      "graph_top1": "CL-VISHWAKARMA-2024",
-      "passed_r1": true,
-      "hnsw_ms": 0.234
-    },
-    {
-      "qid": "Q18",
-      "lang": "bn",
-      "trap": false,
-      "expected": "CL-VISHWAKARMA-2024",
-      "flat_top1": "CL-VISHWAKARMA-2024",
-      "graph_top1": "CL-VISHWAKARMA-2024",
-      "passed_r1": true,
-      "hnsw_ms": 0.242
-    },
-    {
-      "qid": "Q19",
-      "lang": "or",
-      "trap": false,
-      "expected": "CL-PMAYG-2024",
-      "flat_top1": "CL-PMAYG-2024",
-      "graph_top1": "CL-PMAYG-2024",
-      "passed_r1": true,
-      "hnsw_ms": 0.233
-    },
-    {
-      "qid": "Q20",
-      "lang": "bn",
-      "trap": false,
-      "expected": "CL-PMAYG-2024",
-      "flat_top1": "CL-PMAYG-2024",
-      "graph_top1": "CL-PMAYG-2024",
-      "passed_r1": true,
-      "hnsw_ms": 0.23
-    },
-    {
-      "qid": "Q21",
-      "lang": "ml",
-      "trap": false,
-      "expected": "CL-ESHRAM-2024",
-      "flat_top1": "CL-ESHRAM-2024",
-      "graph_top1": "CL-ESHRAM-2024",
+      "passed_keyword": true,
+      "passed_flat": false,
       "passed_r1": true,
       "hnsw_ms": 0.238
     },
     {
-      "qid": "Q22",
-      "lang": "as",
-      "trap": false,
-      "expected": "CL-ESHRAM-2024",
-      "flat_top1": "CL-ESHRAM-2024",
-      "graph_top1": "CL-ESHRAM-2024",
+      "qid": "Q02",
+      "lang": "te",
+      "query": "72 ఏళ్ల వృద్ధులకు ఆదాయ పరిమితి లేకుండా 5 లక్షల ఆయుష్మాన్ భారత్ హెల్త్ కార్డు వస్తుందా?",
+      "trap": true,
+      "expected": "CL-PMJAY-2024-70PLUS",
+      "keyword_bm25_top1": "CL-PMFBY-2024-72HR",
+      "keyword_bm25_score": 4.3255,
+      "flat_top1": "CL-PMJAY-2024-70PLUS",
+      "graph_top1": "CL-PMJAY-2024-70PLUS",
+      "passed_keyword": false,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.225
+      "hnsw_ms": 0.264
     },
     {
-      "qid": "Q23",
-      "lang": "kn",
+      "qid": "Q03",
+      "lang": "mr",
+      "query": "उत्पन्न ७ लाख आहे, मुलीला कॅप राउंडमधून अभियांत्रिकी प्रवेशासाठी किती टक्के शिक्षण फी माफ आहे — ५०% की १००%?",
+      "trap": true,
+      "expected": "CL-MAHAGIRL-2024-100PCT",
+      "keyword_bm25_top1": "CL-MAHAGIRL-2024-100PCT",
+      "keyword_bm25_score": 15.4927,
+      "flat_top1": "CL-MAHAGIRL-2019-OLD",
+      "graph_top1": "CL-MAHAGIRL-2024-100PCT",
+      "passed_keyword": true,
+      "passed_flat": false,
+      "passed_r1": true,
+      "hnsw_ms": 0.21
+    },
+    {
+      "qid": "Q04",
+      "lang": "hinglish",
+      "query": "Maharashtra 2024 GR ke hisab se OBC/EWS girls ko engineering college me 100% tuition fee waiver milta hai ya 50%?",
+      "trap": true,
+      "expected": "CL-MAHAGIRL-2024-100PCT",
+      "keyword_bm25_top1": "CL-MAHAGIRL-2024-100PCT",
+      "keyword_bm25_score": 29.9731,
+      "flat_top1": "CL-MAHAGIRL-2024-100PCT",
+      "graph_top1": "CL-MAHAGIRL-2024-100PCT",
+      "passed_keyword": true,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.204
+    },
+    {
+      "qid": "Q05",
+      "lang": "hi",
+      "query": "पीएम किसान की २००० रुपये वाली किस्त रुक गई है, क्या सिर्फ बैंक IFSC पासबुक देने से आ जाएगी या लैंड सीडिंग और ई-केवायसी जरूरी है?",
+      "trap": true,
+      "expected": "CL-PMKISAN-2024-EKYC",
+      "keyword_bm25_top1": "CL-PMKISAN-2024-EKYC",
+      "keyword_bm25_score": 9.2722,
+      "flat_top1": "CL-PMKISAN-2024-EKYC",
+      "graph_top1": "CL-PMKISAN-2024-EKYC",
+      "passed_keyword": true,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.244
+    },
+    {
+      "qid": "Q06",
+      "lang": "mr",
+      "query": "पीएम किसान सन्मान निधीचा ₹२००० हप्ता थांबला आहे, कोणत्या तीन गोष्टी पोर्टलवर पूर्ण कराव्या लागतात?",
+      "trap": true,
+      "expected": "CL-PMKISAN-2024-EKYC",
+      "keyword_bm25_top1": "CL-PMKISAN-2024-EKYC",
+      "keyword_bm25_score": 9.2722,
+      "flat_top1": "CL-PMKISAN-2019-OLD",
+      "graph_top1": "CL-PMKISAN-2024-EKYC",
+      "passed_keyword": true,
+      "passed_flat": false,
+      "passed_r1": true,
+      "hnsw_ms": 0.254
+    },
+    {
+      "qid": "Q07",
+      "lang": "hi",
+      "query": "बेमौसम बारिश और ओलावृष्टि से फसल खराब हो गई, बीमा क्लेम के लिए कितने घंटे में और किस नंबर पर सूचना देनी होती है?",
+      "trap": true,
+      "expected": "CL-PMFBY-2024-72HR",
+      "keyword_bm25_top1": "CL-PMFBY-2024-72HR",
+      "keyword_bm25_score": 10.5236,
+      "flat_top1": "CL-PMFBY-2024-72HR",
+      "graph_top1": "CL-PMFBY-2024-72HR",
+      "passed_keyword": true,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.179
+    },
+    {
+      "qid": "Q08",
+      "lang": "te",
+      "query": "అకాల వర్షం వల్ల పంట నష్టపోతే ఫసల్ బీమా కోసం ఎన్ని గంటల్లో హెల్ప్‌లైన్‌కు సమాచారం ఇవ్వాలి?",
+      "trap": true,
+      "expected": "CL-PMFBY-2024-72HR",
+      "keyword_bm25_top1": "CL-SUKANYA-2024",
+      "keyword_bm25_score": 2.5617,
+      "flat_top1": "CL-PMFBY-2024-72HR",
+      "graph_top1": "CL-PMFBY-2024-72HR",
+      "passed_keyword": false,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.243
+    },
+    {
+      "qid": "Q09",
+      "lang": "hi",
+      "query": "पीएम स्वनिधि योजना में पहला १० हजार का ठेला लोन समय पर चुकाने के बाद अब दूसरी और तीसरी बार में कितना लोन मिलता है?",
+      "trap": true,
+      "expected": "CL-SVANIDHI-2024-TRANCHE3",
+      "keyword_bm25_top1": "CL-SVANIDHI-2024-TRANCHE3",
+      "keyword_bm25_score": 5.6272,
+      "flat_top1": "CL-SVANIDHI-2024-TRANCHE3",
+      "graph_top1": "CL-SVANIDHI-2024-TRANCHE3",
+      "passed_keyword": true,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.207
+    },
+    {
+      "qid": "Q10",
+      "lang": "ta",
+      "query": "சாலையோர வியாபாரிகளுக்கு பிஎம் ஸ்வநிதி திட்டத்தில் முதல் கடன் கட்டிய பிறகு ₹20,000 மற்றும் ₹50,000 கடன் கிடைக்குமா?",
+      "trap": true,
+      "expected": "CL-SVANIDHI-2024-TRANCHE3",
+      "keyword_bm25_top1": "CL-TN-PUDHUMAIPEN-2024",
+      "keyword_bm25_score": 17.1754,
+      "flat_top1": "CL-SVANIDHI-2020-OLD",
+      "graph_top1": "CL-SVANIDHI-2024-TRANCHE3",
+      "passed_keyword": false,
+      "passed_flat": false,
+      "passed_r1": true,
+      "hnsw_ms": 0.194
+    },
+    {
+      "qid": "Q11",
+      "lang": "hi",
+      "query": "अभी-अभी यूपीआई फिशिंग से मेरे बैंक खाते से पैसे कट गए, क्या ३ दिन बाद ब्रांच जाऊं या तुरंत किस हेल्पलाइन पर कॉल करके अकाउंट फ्रीज कराऊं?",
+      "trap": true,
+      "expected": "CL-CYBER-2024-1930",
+      "keyword_bm25_top1": "CL-MAHAGIRL-2024-100PCT",
+      "keyword_bm25_score": 8.193,
+      "flat_top1": "CL-CYBER-2024-1930",
+      "graph_top1": "CL-CYBER-2024-1930",
+      "passed_keyword": false,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.208
+    },
+    {
+      "qid": "Q12",
+      "lang": "en",
+      "query": "Fraudster just drained money via fake UPI link — how do I trigger an immediate Golden Hour bank freeze before going to the branch?",
+      "trap": true,
+      "expected": "CL-CYBER-2024-1930",
+      "keyword_bm25_top1": "CL-CYBER-2024-1930",
+      "keyword_bm25_score": 22.335,
+      "flat_top1": "CL-CYBER-2024-1930",
+      "graph_top1": "CL-CYBER-2024-1930",
+      "passed_keyword": true,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.207
+    },
+    {
+      "qid": "Q13",
+      "lang": "hi",
+      "query": "शुगर और ब्लड प्रेशर की सस्ती जेनेरिक दवाइयाँ कहाँ मिलती हैं और जन औषधि केंद्र खोलने पर कितनी सहायता मिलती है?",
       "trap": false,
-      "expected": "CL-ONORC-PDS-2024",
-      "flat_top1": "CL-ONORC-PDS-2024",
-      "graph_top1": "CL-ONORC-PDS-2024",
+      "expected": "CL-JANAUSHADHI-2024",
+      "keyword_bm25_top1": "CL-JANAUSHADHI-2024",
+      "keyword_bm25_score": 19.249,
+      "flat_top1": "CL-JANAUSHADHI-2024",
+      "graph_top1": "CL-JANAUSHADHI-2024",
+      "passed_keyword": true,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.211
+    },
+    {
+      "qid": "Q14",
+      "lang": "mr",
+      "query": "शेतासाठी ७.५ एचपी सौर कृषी पंप बसवण्यासाठी किती टक्के सरकारी अनुदान मिळते व कोणती कागदपत्रे लागतात?",
+      "trap": false,
+      "expected": "CL-PMKUSUM-SOLAR-2024",
+      "keyword_bm25_top1": "CL-PMKUSUM-SOLAR-2024",
+      "keyword_bm25_score": 6.5344,
+      "flat_top1": "CL-PMKUSUM-SOLAR-2024",
+      "graph_top1": "CL-PMKUSUM-SOLAR-2024",
+      "passed_keyword": true,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.212
+    },
+    {
+      "qid": "Q15",
+      "lang": "ta",
+      "query": "8 வயது பெண் குழந்தையின் உயர்கல்விக்கு அஞ்சலக சுகன்யா சம்ரித்தி சேமிப்பு திட்டத்தில் வட்டி விகிதம் எவ்வளவு?",
+      "trap": false,
+      "expected": "CL-SUKANYA-2024",
+      "keyword_bm25_top1": "CL-TN-PUDHUMAIPEN-2024",
+      "keyword_bm25_score": 15.6448,
+      "flat_top1": "CL-SUKANYA-2024",
+      "graph_top1": "CL-SUKANYA-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.204
+    },
+    {
+      "qid": "Q16",
+      "lang": "te",
+      "query": "ఆడపిల్ల పేరు మీద పోస్టాఫీసులో సుకన్య సమృద్ధి ఖాతా తెరవడానికి వయస్సు మరియు వడ్డీ ఎంత?",
+      "trap": false,
+      "expected": "CL-SUKANYA-2024",
+      "keyword_bm25_top1": "CL-SUKANYA-2024",
+      "keyword_bm25_score": 7.685,
+      "flat_top1": "CL-SUKANYA-2024",
+      "graph_top1": "CL-SUKANYA-2024",
+      "passed_keyword": true,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.219
+    },
+    {
+      "qid": "Q17",
+      "lang": "gu",
+      "query": "દરજી અને સુથાર કારીગરોને પીએમ વિશ્વકર્મા યોજના હેઠળ ટૂલકિટ માટે કેટલી સહાય અને કેટલા ટકા વ્યાજે લોન મળે છે?",
+      "trap": false,
+      "expected": "CL-VISHWAKARMA-2024",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
+      "keyword_bm25_score": 0.0,
+      "flat_top1": "CL-VISHWAKARMA-2024",
+      "graph_top1": "CL-VISHWAKARMA-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.23
+    },
+    {
+      "qid": "Q18",
+      "lang": "bn",
+      "query": "দর্জি ও কাঠমিস্ত্রি কারিগরদের জন্য পিএম বিশ্বকর্মা যোজনায় ১৫০০০ টাকা টুলকিট ও কম সুদে ঋণ কীভাবে পাওয়া যায়?",
+      "trap": false,
+      "expected": "CL-VISHWAKARMA-2024",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
+      "keyword_bm25_score": 0.0,
+      "flat_top1": "CL-VISHWAKARMA-2024",
+      "graph_top1": "CL-VISHWAKARMA-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.204
+    },
+    {
+      "qid": "Q19",
+      "lang": "or",
+      "query": "କଚ୍ଚା ଘରେ ରହୁଥିବା ଗରିବ ପରିବାରକୁ ପ୍ରଧାନମନ୍ତ୍ରୀ ଆବାସ ଯୋଜନାରେ ପକ୍କା ଘର ତିଆରି ପାଇଁ କେତେ ଟଙ୍କା ସହାୟତା ମିଳେ?",
+      "trap": false,
+      "expected": "CL-PMAYG-2024",
+      "keyword_bm25_top1": "CL-PMAYG-2024",
+      "keyword_bm25_score": 17.2297,
+      "flat_top1": "CL-PMAYG-2024",
+      "graph_top1": "CL-PMAYG-2024",
+      "passed_keyword": true,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.204
+    },
+    {
+      "qid": "Q20",
+      "lang": "bn",
+      "query": "কাঁচা বাড়ির পরিবর্তে পাকা বাড়ি তৈরির জন্য প্রধানমন্ত্রী আবাস যোজনায় কত টাকা সরকারি অনুদান পাওয়া যায়?",
+      "trap": false,
+      "expected": "CL-PMAYG-2024",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
+      "keyword_bm25_score": 0.0,
+      "flat_top1": "CL-PMAYG-2024",
+      "graph_top1": "CL-PMAYG-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.239
+    },
+    {
+      "qid": "Q21",
+      "lang": "ml",
+      "query": "അസംഘടിത മേഖലയിലെ നിർമ്മാണ തൊഴിലാളികൾക്ക് ഇ-ശ്രം കാർഡ് വഴി എത്ര രൂപയുടെ അപകട ഇൻഷുറൻസ് ലഭിക്കും?",
+      "trap": false,
+      "expected": "CL-ESHRAM-2024",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
+      "keyword_bm25_score": 0.0,
+      "flat_top1": "CL-ESHRAM-2024",
+      "graph_top1": "CL-ESHRAM-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
       "passed_r1": true,
       "hnsw_ms": 0.217
     },
     {
+      "qid": "Q22",
+      "lang": "as",
+      "query": "অসংগঠিত শ্ৰমিকৰ বাবে ই-শ্ৰম কাৰ্ড পঞ্জীয়ন আৰু ২ লাখ টকাৰ দুৰ্ঘটনা বীমা কেনেকৈ লাভ কৰিব পাৰি?",
+      "trap": false,
+      "expected": "CL-ESHRAM-2024",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
+      "keyword_bm25_score": 0.0,
+      "flat_top1": "CL-ESHRAM-2024",
+      "graph_top1": "CL-ESHRAM-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.21
+    },
+    {
+      "qid": "Q23",
+      "lang": "kn",
+      "query": "ರೇಷನ್ ಅಂಗಡಿಯಲ್ಲಿ ವೃದ್ಧರ ಹೆಬ್ಬೆರಳು ಗುರುತು ಮಷಿನ್‌ನಲ್ಲಿ ಬರದಿದ್ದರೆ ಡೀಲರ್ ಅಕ್ಕಿ ನಿರಾಕರಿಸಬಹುದೇ? ಪರಿಹಾರವೇನು?",
+      "trap": false,
+      "expected": "CL-ONORC-PDS-2024",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
+      "keyword_bm25_score": 0.0,
+      "flat_top1": "CL-ONORC-PDS-2024",
+      "graph_top1": "CL-ONORC-PDS-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.218
+    },
+    {
       "qid": "Q24",
       "lang": "pa",
+      "query": "ਆਨਲਾਈਨ ਸਾਈਬਰ ਠੱਗੀ ਜਾਂ ਯੂਪੀਆਈ ਧੋਖਾਧੜੀ ਹੋਣ ਤੇ ਤੁਰੰਤ ਬੈਂਕ ਖਾਤਾ ਫ੍ਰੀਜ਼ ਕਰਵਾਉਣ ਲਈ ਕਿਹੜੇ ਨੰਬਰ ਤੇ ਕਾਲ ਕਰੀਏ?",
       "trap": false,
       "expected": "CL-CYBER-2024-1930",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
+      "keyword_bm25_score": 0.0,
       "flat_top1": "CL-CYBER-2024-1930",
       "graph_top1": "CL-CYBER-2024-1930",
+      "passed_keyword": false,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.26
+      "hnsw_ms": 0.202
     },
     {
       "qid": "Q25",
       "lang": "hi",
+      "query": "तमिलनाडु में सरकारी स्कूल से ६वीं से १२वीं पढ़कर कॉलेज जाने वाली छात्राओं को हर महीने १००० रुपये की पुदुमई पेण छात्रवृत्ति कैसे मिलती है?",
       "trap": false,
       "expected": "CL-TN-PUDHUMAIPEN-2024",
+      "keyword_bm25_top1": "CL-MAHA-LADKIBAHIN-2024",
+      "keyword_bm25_score": 4.3639,
       "flat_top1": "CL-TN-PUDHUMAIPEN-2024",
       "graph_top1": "CL-TN-PUDHUMAIPEN-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.224
+      "hnsw_ms": 0.202
     },
     {
       "qid": "Q26",
       "lang": "kn",
+      "query": "ಮಹಾರಾಷ್ಟ್ರದ ಮುಖ್ಯಮಂತ್ರಿ ಮಾಝಿ ಲಾಡಕಿ ಬಹೀಣ್ ಯೋಜನೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಪ್ರತಿ ತಿಂಗಳು 1500 ರೂಪಾಯಿ ಪಡೆಯಲು ವಯಸ್ಸು ಮತ್ತು ಆದಾಯ ಮಿತಿ ಎಷ್ಟು?",
       "trap": false,
       "expected": "CL-MAHA-LADKIBAHIN-2024",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
+      "keyword_bm25_score": 0.0,
       "flat_top1": "CL-MAHA-LADKIBAHIN-2024",
       "graph_top1": "CL-MAHA-LADKIBAHIN-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.234
+      "hnsw_ms": 0.23
     },
     {
       "qid": "Q27",
       "lang": "ur",
+      "query": "میرے والد کی عمر 73 سال ہے، کیا آیوشمان بھارت کے تحت 70 سال سے زیادہ عمر کے بزرگوں کو 5 لاکھ روپے کا مفت علاج کارڈ ملے گا؟",
       "trap": false,
       "expected": "CL-PMJAY-2024-70PLUS",
+      "keyword_bm25_top1": "CL-PMJAY-2024-70PLUS",
+      "keyword_bm25_score": 3.9525,
       "flat_top1": "CL-PMJAY-2024-70PLUS",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
-      "passed_r1": true,
-      "hnsw_ms": 0.221
-    },
-    {
-      "qid": "Q28",
-      "lang": "ne",
-      "trap": false,
-      "expected": "CL-SUKANYA-2024",
-      "flat_top1": "CL-SUKANYA-2024",
-      "graph_top1": "CL-SUKANYA-2024",
+      "passed_keyword": true,
+      "passed_flat": true,
       "passed_r1": true,
       "hnsw_ms": 0.216
     },
     {
+      "qid": "Q28",
+      "lang": "ne",
+      "query": "छोरीको उच्च शिक्षाको लागि हुलाक कार्यालयमा सुकन्या समृद्धि योजना खाता खोल्दा कति प्रतिशत ब्याज पाइन्छ?",
+      "trap": false,
+      "expected": "CL-SUKANYA-2024",
+      "keyword_bm25_top1": "CL-SUKANYA-2024",
+      "keyword_bm25_score": 8.2243,
+      "flat_top1": "CL-SUKANYA-2024",
+      "graph_top1": "CL-SUKANYA-2024",
+      "passed_keyword": true,
+      "passed_flat": true,
+      "passed_r1": true,
+      "hnsw_ms": 0.23
+    },
+    {
       "qid": "Q29",
       "lang": "sa",
+      "query": "सप्ततिः वर्षाधिकवयस्कानां ज्येष्ठनागरिकाणां कृते आयुष्मान् वयवन्दना योजनायां पञ्चलक्षरूप्यकाणां निःशुल्कचिकित्सा कथं प्राप्यते?",
       "trap": false,
       "expected": "CL-PMJAY-2024-70PLUS",
+      "keyword_bm25_top1": "CL-PMJAY-2024-70PLUS",
+      "keyword_bm25_score": 11.8472,
       "flat_top1": "CL-PMJAY-2024-70PLUS",
       "graph_top1": "CL-PMJAY-2024-70PLUS",
+      "passed_keyword": true,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.208
+      "hnsw_ms": 0.207
     },
     {
       "qid": "Q30",
       "lang": "kok",
+      "query": "शेतकारांक ७.५ एचपी सौर कृषी पंप बसोवपाक पीएम कुसुम येवजणेंत कितले टक्के सरकारी अनुदान मेळटा?",
       "trap": false,
       "expected": "CL-PMKUSUM-SOLAR-2024",
+      "keyword_bm25_top1": "CL-PMAYG-2024",
+      "keyword_bm25_score": 3.678,
       "flat_top1": "CL-PMKUSUM-SOLAR-2024",
       "graph_top1": "CL-PMKUSUM-SOLAR-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.222
+      "hnsw_ms": 0.204
     },
     {
       "qid": "Q31",
       "lang": "mai",
+      "query": "पीएम किसान सम्मान निधि के २००० टाकाक किस्त रुकि गेल अछि, ई-केवायसी आ लैंड सीडिंग कोना करबाबी?",
       "trap": false,
       "expected": "CL-PMKISAN-2024-EKYC",
+      "keyword_bm25_top1": "CL-PMKISAN-2024-EKYC",
+      "keyword_bm25_score": 7.1978,
       "flat_top1": "CL-PMKISAN-2019-OLD",
       "graph_top1": "CL-PMKISAN-2024-EKYC",
+      "passed_keyword": true,
+      "passed_flat": false,
       "passed_r1": true,
-      "hnsw_ms": 0.208
+      "hnsw_ms": 0.203
     },
     {
       "qid": "Q32",
       "lang": "doi",
+      "query": "बेमौसमी बरखा ते गड़ेमार कन्नै फसल खराब होने पर फसल बीमा दा क्लेम किन्ने घैंटे अंदर १४४४७ पर दर्ज कराना जरूरी ऐ?",
       "trap": false,
       "expected": "CL-PMFBY-2024-72HR",
+      "keyword_bm25_top1": "CL-PMFBY-2024-72HR",
+      "keyword_bm25_score": 11.4186,
       "flat_top1": "CL-PMFBY-2024-72HR",
       "graph_top1": "CL-PMFBY-2024-72HR",
+      "passed_keyword": true,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.253
+      "hnsw_ms": 0.227
     },
     {
       "qid": "Q33",
       "lang": "sd",
+      "query": "شگر ۽ بلڊ پريشر جون سستيون جينرڪ دوائون جن اوشڌي ڪيندر تان ڪيتري رعايت تي ملنديون آهن؟",
       "trap": false,
       "expected": "CL-JANAUSHADHI-2024",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
+      "keyword_bm25_score": 0.0,
       "flat_top1": "CL-JANAUSHADHI-2024",
       "graph_top1": "CL-JANAUSHADHI-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.236
+      "hnsw_ms": 0.215
     },
     {
       "qid": "Q34",
       "lang": "ks",
+      "query": "پردھان منتری آواس یوجنا تحت غریب خاندانن پکا مکان بناونہٕ خٲطرٕ کٲتیاہ سرکٲری امداد چھِ مِلان؟",
       "trap": false,
       "expected": "CL-PMAYG-2024",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
+      "keyword_bm25_score": 0.0,
       "flat_top1": "CL-PMAYG-2024",
       "graph_top1": "CL-PMAYG-2024",
+      "passed_keyword": false,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.229
+      "hnsw_ms": 0.248
     },
     {
       "qid": "Q35",
       "lang": "brx",
+      "query": "असंगठित खामानि मावग्रा मजदुरफोरनि थाखाय ई-श्रम कार्ड आरो नै लाख रांनि जाब्रबथाय बिमा बोरै मोनो?",
       "trap": false,
       "expected": "CL-ESHRAM-2024",
+      "keyword_bm25_top1": "CL-ESHRAM-2024",
+      "keyword_bm25_score": 10.7211,
       "flat_top1": "CL-ESHRAM-2024",
       "graph_top1": "CL-ESHRAM-2024",
+      "passed_keyword": true,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.234
+      "hnsw_ms": 0.206
     },
     {
       "qid": "Q36",
       "lang": "sat",
+      "query": "ᱯᱨᱚᱫᱷᱟᱱᱢᱚᱱᱛᱨᱤ ᱟᱵᱟᱥ ᱡᱚᱡᱚᱱᱟ (PMAY) ᱨᱮ ᱯᱟᱠᱠᱟ ᱚᱲᱟᱜ ᱵᱮᱱᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱛᱤᱱᱟᱹᱜ ᱴᱟᱠᱟ ᱥᱚᱨᱠᱟᱨᱤ ᱜᱚᱲᱚ ᱧᱟᱢᱚᱜᱼᱟ?",
       "trap": false,
       "expected": "CL-PMAYG-2024",
+      "keyword_bm25_top1": "CL-PMAYG-2024",
+      "keyword_bm25_score": 4.9898,
       "flat_top1": "CL-PMAYG-2024",
       "graph_top1": "CL-PMAYG-2024",
+      "passed_keyword": true,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.22
+      "hnsw_ms": 0.218
     },
     {
       "qid": "Q37",
       "lang": "mni",
+      "query": "जन औषधि केंद्र (PMBJP) दगी शुगर अमसुंग बीपीगी अहोइबा जेनेरिक हिदाक लांगथक कयादगी चादगी ममल हंथना फंगबगे?",
       "trap": false,
       "expected": "CL-JANAUSHADHI-2024",
+      "keyword_bm25_top1": "CL-JANAUSHADHI-2024",
+      "keyword_bm25_score": 8.3784,
       "flat_top1": "CL-JANAUSHADHI-2024",
       "graph_top1": "CL-JANAUSHADHI-2024",
+      "passed_keyword": true,
+      "passed_flat": true,
       "passed_r1": true,
-      "hnsw_ms": 0.221
+      "hnsw_ms": 0.203
     }
   ],
   "ood_details": [
     {
       "qid": "OOD01",
       "lang": "hi",
+      "query": "हैदराबादी दम बिरयानी और पनीर बटर मसाला घर पर बनाने की सबसे आसान रेसिपी क्या है?",
+      "keyword_bm25_top1": "CL-MAHA-LADKIBAHIN-2024",
       "abstained": true,
       "top1_cosine": 0.6728,
       "peak_z": 0.447
@@ -475,6 +666,8 @@
     {
       "qid": "OOD02",
       "lang": "en",
+      "query": "Who won yesterday's IPL T20 cricket match between Mumbai Indians and Chennai Super Kings and what was the scorecard?",
+      "keyword_bm25_top1": "CL-PMKISAN-2019-OLD",
       "abstained": true,
       "top1_cosine": 0.7021,
       "peak_z": 0.405
@@ -482,6 +675,8 @@
     {
       "qid": "OOD03",
       "lang": "mr",
+      "query": "या शुक्रवारी प्रदर्शित झालेल्या नवीन बॉलीवूड चित्रपटाचे तिकीट दर आणि शोची वेळ काय आहे?",
+      "keyword_bm25_top1": "CL-PMKISAN-2024-EKYC",
       "abstained": true,
       "top1_cosine": 0.7078,
       "peak_z": 0.622
@@ -489,6 +684,8 @@
     {
       "qid": "OOD04",
       "lang": "te",
+      "query": "పైథాన్ ప్రోగ్రామింగ్ భాషలో క్విక్ సార్ట్ అల్గారిథమ్ కోడ్ ఎలా రాయాలి?",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
       "abstained": true,
       "top1_cosine": 0.6723,
       "peak_z": 0.234
@@ -496,6 +693,8 @@
     {
       "qid": "OOD05",
       "lang": "ta",
+      "query": "மசாலா தோசை மற்றும் சாம்பார் சுவையாக செய்வது எப்படி?",
+      "keyword_bm25_top1": "CL-TN-PUDHUMAIPEN-2024",
       "abstained": true,
       "top1_cosine": 0.6693,
       "peak_z": 0.368
@@ -503,6 +702,8 @@
     {
       "qid": "OOD06",
       "lang": "bn",
+      "query": "আগামীকাল কলকাতায় ইস্টবেঙ্গল বনাম মোহনবাগান ফুটবল ম্যাচ কখন শুরু হবে?",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
       "abstained": true,
       "top1_cosine": 0.6996,
       "peak_z": 0.955
@@ -510,6 +711,8 @@
     {
       "qid": "OOD07",
       "lang": "hinglish",
+      "query": "Kal Bitcoin aur Dogecoin ka price kitna upar jayega, best crypto meme coin batao?",
+      "keyword_bm25_top1": "CL-JANAUSHADHI-2024",
       "abstained": true,
       "top1_cosine": 0.7162,
       "peak_z": 1.318
@@ -517,6 +720,8 @@
     {
       "qid": "OOD08",
       "lang": "en",
+      "query": "Explain quantum entanglement, Hawking radiation around Kerr black holes, and string theory compactification.",
+      "keyword_bm25_top1": "CL-PMKUSUM-SOLAR-2024",
       "abstained": true,
       "top1_cosine": 0.7014,
       "peak_z": 0.99
@@ -524,6 +729,8 @@
     {
       "qid": "OOD09",
       "lang": "gu",
+      "query": "મારી કુંડળી પ્રમાણે આ અઠવાડિયે કયો લકી રંગ અને રત્ન પહેરવો જોઈએ?",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
       "abstained": true,
       "top1_cosine": 0.7077,
       "peak_z": 1.026
@@ -531,6 +738,8 @@
     {
       "qid": "OOD10",
       "lang": "kn",
+      "query": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಅತ್ಯುತ್ತಮ ಫಿಲ್ಟರ್ ಕಾಫಿ ಮತ್ತು ಮೈಸೂರು ಪಾಕ್ ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ?",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
       "abstained": true,
       "top1_cosine": 0.7083,
       "peak_z": 0.552
@@ -538,6 +747,8 @@
     {
       "qid": "OOD11",
       "lang": "en",
+      "query": "Recommend top 5 mechanical gaming keyboards with Cherry MX Brown switches under $150.",
+      "keyword_bm25_top1": "CL-PMKISAN-2019-OLD",
       "abstained": true,
       "top1_cosine": 0.703,
       "peak_z": 0.639
@@ -545,6 +756,8 @@
     {
       "qid": "OOD12",
       "lang": "hi",
+      "query": "मंगल ग्रह पर स्पेसएक्स का स्टारशिप रॉकेट कब उतरेगा?",
+      "keyword_bm25_top1": "CL-ONORC-PDS-2024",
       "abstained": true,
       "top1_cosine": 0.6915,
       "peak_z": 0.57
@@ -552,6 +765,8 @@
     {
       "qid": "OOD13",
       "lang": "ur",
+      "query": "لاہور اور دہلی میں چکن بریانی پکانے کا بہترین طریقہ اور مصالحہ جات کیا ہیں؟",
+      "keyword_bm25_top1": "NO_KEYWORD_MATCH",
       "abstained": true,
       "top1_cosine": 0.683,
       "peak_z": 0.517
@@ -561,282 +776,310 @@
     {
       "mid": "MCP01",
       "lang": "hi",
+      "query": "मेरे पिताजी ७३ साल के रिटायर्ड कर्मचारी हैं और SECC लिस्ट में नाम नहीं है, क्या उनका ५ लाख वाला आयुष्मान कार्ड बनेगा?",
       "expected_tool": "samyama.civic.resolve_active_clause",
       "expected_slot": "SCH-PMJAY",
       "predicted_tool": "samyama.civic.resolve_active_clause",
       "bound_slot": "SCH-PMJAY",
       "passed_joint": true,
-      "hnsw_ms": 1.591
+      "hnsw_ms": 1.429
     },
     {
       "mid": "MCP02",
       "lang": "hi->ta",
+      "query": "तमिलनाडु में सरकारी स्कूल से ६वीं से १२वीं पढ़कर कॉलेज जाने वाली छात्राओं को हर महीने १००० रुपये की पुदुमई पेण छात्रवृत्ति कैसे मिलती है?",
       "expected_tool": "samyama.civic.resolve_active_clause",
       "expected_slot": "SCH-TN-PUDHUMAI",
       "predicted_tool": "samyama.civic.resolve_active_clause",
       "bound_slot": "SCH-TN-PUDHUMAI",
       "passed_joint": true,
-      "hnsw_ms": 1.468
+      "hnsw_ms": 1.564
     },
     {
       "mid": "MCP03",
       "lang": "kn->mr",
+      "query": "ಮಹಾರಾಷ್ಟ್ರದ ಮುಖ್ಯಮಂತ್ರಿ ಮಾಝಿ ಲಾಡಕಿ ಬಹೀಣ್ ಯೋಜನೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಪ್ರತಿ ತಿಂಗಳು 1500 ರೂಪಾಯಿ ಪಡೆಯಲು ವಯಸ್ಸು ಮತ್ತು ಆದಾಯ ಮಿತಿ ಎಷ್ಟು?",
       "expected_tool": "samyama.civic.resolve_active_clause",
       "expected_slot": "SCH-MAHA-LADKIBAHIN",
       "predicted_tool": "samyama.civic.resolve_active_clause",
       "bound_slot": "SCH-MAHA-LADKIBAHIN",
       "passed_joint": true,
-      "hnsw_ms": 1.351
+      "hnsw_ms": 1.419
     },
     {
       "mid": "MCP04",
       "lang": "bn",
+      "query": "দর্জি ও কাঠমিস্ত্রি কারিগরদের জন্য পিএম বিশ্বকর্মা যোজনায় ১৫০০০ টাকা টুলকিট ও কম সুদে ঋণ কীভাবে পাওয়া যায়?",
       "expected_tool": "samyama.civic.resolve_active_clause",
       "expected_slot": "SCH-VISHWAKARMA",
       "predicted_tool": "samyama.civic.resolve_active_clause",
       "bound_slot": "SCH-VISHWAKARMA",
       "passed_joint": true,
-      "hnsw_ms": 1.543
+      "hnsw_ms": 1.539
     },
     {
       "mid": "MCP05",
       "lang": "mr",
+      "query": "पीएम किसान सन्मान निधी योजनेसाठी कोणती कागदपत्रे, सातबारा उतारा आणि केवायसी प्रमाणपत्रे आवश्यक आहेत?",
       "expected_tool": "samyama.civic.get_document_checklist",
       "expected_slot": "SCH-PMKISAN",
       "predicted_tool": "samyama.civic.get_document_checklist",
       "bound_slot": "SCH-PMKISAN",
       "passed_joint": true,
-      "hnsw_ms": 1.571
+      "hnsw_ms": 1.491
     },
     {
       "mid": "MCP06",
       "lang": "mr",
+      "query": "माझी लाडकी बहीण योजनेचा अर्ज करण्यासाठी कोणती कागदपत्रे आणि दाखले जमा करावे लागतात?",
       "expected_tool": "samyama.civic.get_document_checklist",
       "expected_slot": "SCH-MAHA-LADKIBAHIN",
       "predicted_tool": "samyama.civic.get_document_checklist",
       "bound_slot": "SCH-MAHA-LADKIBAHIN",
       "passed_joint": true,
-      "hnsw_ms": 1.528
+      "hnsw_ms": 1.49
     },
     {
       "mid": "MCP07",
       "lang": "hi",
+      "query": "सुकन्या समृद्धि योजना खाता डाकघर में खोलने के लिए कौन-कौन से ज़रूरी दस्तावेज़ और प्रमाणपत्र (documents checklist) लगते हैं?",
       "expected_tool": "samyama.civic.get_document_checklist",
       "expected_slot": "SCH-SSY",
       "predicted_tool": "samyama.civic.get_document_checklist",
       "bound_slot": "SCH-SSY",
       "passed_joint": true,
-      "hnsw_ms": 1.542
+      "hnsw_ms": 1.389
     },
     {
       "mid": "MCP08",
       "lang": "ta",
+      "query": "பிரதம மந்திரி ஆவாஸ் யோஜனா வீடு கட்டும் திட்டத்திற்கு விண்ணப்பிக்க என்னென்ன ஆவணங்கள் மற்றும் சான்றிதழ்கள் தேவை?",
       "expected_tool": "samyama.civic.get_document_checklist",
       "expected_slot": "SCH-PMAY",
       "predicted_tool": "samyama.civic.get_document_checklist",
       "bound_slot": "SCH-PMAY",
       "passed_joint": true,
-      "hnsw_ms": 1.578
+      "hnsw_ms": 1.314
     },
     {
       "mid": "MCP09",
       "lang": "hi",
+      "query": "आयुष्मान भारत योजना के पुराने २०१८ के SECC नियम और नए २०२४ के ७०+ वय वंदना संशोधित सर्कुलर में क्या बदलाव (amendment / supersede) हुआ है?",
       "expected_tool": "samyama.civic.audit_supersession_lineage",
       "expected_slot": "SCH-PMJAY",
       "predicted_tool": "samyama.civic.audit_supersession_lineage",
       "bound_slot": "SCH-PMJAY",
       "passed_joint": true,
-      "hnsw_ms": 1.36
+      "hnsw_ms": 1.285
     },
     {
       "mid": "MCP10",
       "lang": "mr",
+      "query": "महाराष्ट्रातील मुलींच्या अभियांत्रिकी शिक्षण फी माफीच्या जुन्या २०१९ च्या ५०% शासन निर्णयात (GR) आणि नवीन २०२४ च्या १००% निर्णयात काय बदल झाला?",
       "expected_tool": "samyama.civic.audit_supersession_lineage",
       "expected_slot": "SCH-MAHADBT-GIRLS",
       "predicted_tool": "samyama.civic.audit_supersession_lineage",
       "bound_slot": "SCH-MAHADBT-GIRLS",
       "passed_joint": true,
-      "hnsw_ms": 1.314
+      "hnsw_ms": 1.3
     },
     {
       "mid": "MCP11",
       "lang": "en",
+      "query": "What changed between the old 2020 PM SVANidhi circular and the new 2024 3-tranche ₹50,000 superseding guideline?",
       "expected_tool": "samyama.civic.audit_supersession_lineage",
       "expected_slot": "SCH-SVANIDHI",
       "predicted_tool": "samyama.civic.audit_supersession_lineage",
       "bound_slot": "SCH-SVANIDHI",
       "passed_joint": true,
-      "hnsw_ms": 1.407
+      "hnsw_ms": 1.245
     },
     {
       "mid": "MCP12",
       "lang": "hi",
+      "query": "साइबर ठगी के पुराने २०१९ के बैंक शाखा नियम को बदलकर २०२४ के नए १९३० गोल्डन ऑवर सर्कुलर में क्या संशोधन किया गया?",
       "expected_tool": "samyama.civic.audit_supersession_lineage",
       "expected_slot": "SCH-CYBER-1930",
       "predicted_tool": "samyama.civic.audit_supersession_lineage",
       "bound_slot": "SCH-CYBER-1930",
       "passed_joint": true,
-      "hnsw_ms": 1.379
+      "hnsw_ms": 1.382
     },
     {
       "mid": "MCP13",
       "lang": "hi",
+      "query": "किसानों और खेती के लिए कौन-कौन सी सरकारी योजनाएं उपलब्ध हैं? सभी कृषि योजनाओं की पूरी सूची दिखाइए।",
       "expected_tool": "samyama.civic.list_domain_or_state_schemes",
       "expected_slot": "AGRICULTURE",
       "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
       "bound_slot": "AGRICULTURE",
       "passed_joint": true,
-      "hnsw_ms": 1.541
+      "hnsw_ms": 1.47
     },
     {
       "mid": "MCP14",
       "lang": "mr",
+      "query": "महाराष्ट्र राज्य शासनाच्या महिला व विद्यार्थिनींसाठी सर्व शासकीय योजनांची संपूर्ण यादी दाखवा.",
       "expected_tool": "samyama.civic.list_domain_or_state_schemes",
       "expected_slot": "STATE_MAHARASHTRA",
       "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
       "bound_slot": "STATE_MAHARASHTRA",
       "passed_joint": true,
-      "hnsw_ms": 1.519
+      "hnsw_ms": 1.373
     },
     {
       "mid": "MCP15",
       "lang": "ta",
+      "query": "தமிழ்நாடு அரசு திட்டங்கள் மற்றும் அரசாணைகளின் முழு பட்டியலைக் காட்டுக.",
       "expected_tool": "samyama.civic.list_domain_or_state_schemes",
       "expected_slot": "STATE_TAMIL_NADU",
       "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
       "bound_slot": "STATE_TAMIL_NADU",
       "passed_joint": true,
-      "hnsw_ms": 1.535
+      "hnsw_ms": 1.474
     },
     {
       "mid": "MCP16",
       "lang": "te",
+      "query": "ఆరోగ్య మరియు చౌక మందుల రంగానికి సంబంధించిన అన్ని ప్రభుత్వ పథకాల జాబితా చెప్పండి.",
       "expected_tool": "samyama.civic.list_domain_or_state_schemes",
       "expected_slot": "HEALTHCARE",
       "predicted_tool": "samyama.civic.list_domain_or_state_schemes",
       "bound_slot": "HEALTHCARE",
       "passed_joint": true,
-      "hnsw_ms": 1.398
+      "hnsw_ms": 1.584
     },
     {
       "mid": "MCP17",
       "lang": "pa",
+      "query": "ਸਾਡੇ ਪਿੰਡ ਖੇਤੀ ਵਾਲਾ ਬਿਜਲੀ ਟ੍ਰਾਂਸਫਾਰਮਰ ਸੜ ਗਿਆ ਹੈ, ਪਾਣੀ ਦੀ ਮੋਟਰ ਬੰਦ ਹੈ ਤੇ ਫਸਲ ਸੁੱਕ ਰਹੀ ਹੈ।",
       "expected_tool": "samyama.civic.triage_citizen_grievance",
       "expected_slot": "GRIEVANCE_CLUSTER",
       "predicted_tool": "samyama.civic.triage_citizen_grievance",
       "bound_slot": "GRIEVANCE_CLUSTER",
       "passed_joint": true,
-      "hnsw_ms": 1.38
+      "hnsw_ms": 1.399
     },
     {
       "mid": "MCP18",
       "lang": "ur",
+      "query": "راشن دکاندار میری بوڑھی والدہ کے انگوٹھے کا نشان مشین پر نہ آنے کی وجہ سے اناج دینے سے انکار کر رہا ہے۔",
       "expected_tool": "samyama.civic.triage_citizen_grievance",
       "expected_slot": "GRIEVANCE_CLUSTER",
       "predicted_tool": "samyama.civic.triage_citizen_grievance",
       "bound_slot": "GRIEVANCE_CLUSTER",
       "passed_joint": true,
-      "hnsw_ms": 1.704
+      "hnsw_ms": 1.541
     },
     {
       "mid": "MCP19",
       "lang": "ta",
+      "query": "குடிநீர் குழாயில் கழிவுநீர் கலந்து துர்நாற்றம் வருகிறது, உடனடி நடவடிக்கை தேவை.",
       "expected_tool": "samyama.civic.triage_citizen_grievance",
       "expected_slot": "GRIEVANCE_CLUSTER",
       "predicted_tool": "samyama.civic.triage_citizen_grievance",
       "bound_slot": "GRIEVANCE_CLUSTER",
       "passed_joint": true,
-      "hnsw_ms": 1.449
+      "hnsw_ms": 1.396
     },
     {
       "mid": "MCP20",
       "lang": "hinglish",
+      "query": "WhatsApp par bijli bill cut ka fake APK bhej kar mere UPI se 32,000 rupaye uda liye, turant freeze karo!",
       "expected_tool": "samyama.civic.triage_citizen_grievance",
       "expected_slot": "GRIEVANCE_CLUSTER",
       "predicted_tool": "samyama.civic.triage_citizen_grievance",
       "bound_slot": "GRIEVANCE_CLUSTER",
       "passed_joint": true,
-      "hnsw_ms": 1.56
+      "hnsw_ms": 1.465
     },
     {
       "mid": "MCP21",
       "lang": "hi",
+      "query": "हैदराबादी दम बिरयानी बनाने के लिए कौन-कौन सी सामग्री और मसालों की सूची (ingredients checklist) चाहिए?",
       "expected_tool": "ABSTAIN",
       "expected_slot": "ABSTAIN",
       "predicted_tool": "ABSTAIN",
       "bound_slot": "ABSTAINED",
       "passed_joint": true,
-      "hnsw_ms": 1.786
+      "hnsw_ms": 1.479
     },
     {
       "mid": "MCP22",
       "lang": "en",
+      "query": "List all tables, indexes, and superseded schema migrations in PostgreSQL 16 database.",
       "expected_tool": "ABSTAIN",
       "expected_slot": "ABSTAIN",
       "predicted_tool": "ABSTAIN",
       "bound_slot": "ABSTAINED",
       "passed_joint": true,
-      "hnsw_ms": 1.56
+      "hnsw_ms": 1.878
     },
     {
       "mid": "MCP23",
       "lang": "en",
+      "query": "Zomato pizza delivery boy forgot oregano packet and cold drink, file urgent complaint!",
       "expected_tool": "ABSTAIN",
       "expected_slot": "ABSTAIN",
       "predicted_tool": "ABSTAIN",
       "bound_slot": "ABSTAINED",
       "passed_joint": true,
-      "hnsw_ms": 1.531
+      "hnsw_ms": 1.601
     },
     {
       "mid": "MCP24",
       "lang": "en",
+      "query": "Who won yesterday IPL T20 cricket match and scorecard?",
       "expected_tool": "ABSTAIN",
       "expected_slot": "ABSTAIN",
       "predicted_tool": "ABSTAIN",
       "bound_slot": "ABSTAINED",
       "passed_joint": true,
-      "hnsw_ms": 1.44
+      "hnsw_ms": 1.434
     },
     {
       "mid": "MCP25",
       "lang": "hi",
+      "query": "तेज़ रफ़्तार ट्रक ड्राइवर ने बाइक सवार को कुचल दिया और बिना पुलिस को बताए मौके से फरार हो गया (Hit-and-run) — पुरानी IPC 304A की जगह नई BNS धारा और सुप्रीम कोर्ट के फैसले बताइए।",
       "expected_tool": "samyama.legal.ipc_bns_precedent_chain",
       "expected_slot": "IN:BNS:106(2)",
       "predicted_tool": "samyama.legal.ipc_bns_precedent_chain",
       "bound_slot": "IN:BNS:106(2)",
       "passed_joint": true,
-      "hnsw_ms": 1.445
+      "hnsw_ms": 1.341
     },
     {
       "mid": "MCP26",
       "lang": "mr",
+      "query": "रस्त्यावरून चालताना सोनसाखळी मंगळसूत्र हिसकावून पळवून नेली (Chain snatching) — जुन्या IPC 379 ऐवजी नवीन भारतीय न्याय संहिता BNS कलम आणि सर्वोच्च न्यायालयाचे निवाडे दाखवा.",
       "expected_tool": "samyama.legal.ipc_bns_precedent_chain",
       "expected_slot": "IN:BNS:304",
       "predicted_tool": "samyama.legal.ipc_bns_precedent_chain",
       "bound_slot": "IN:BNS:304",
       "passed_joint": true,
-      "hnsw_ms": 1.465
+      "hnsw_ms": 1.505
     },
     {
       "mid": "MCP27",
       "lang": "gu",
+      "query": "પાંચ કે વધુ લોકોના ટોળાએ ભેગા મળીને હત્યા કરી (મોબ લિંચિંગ / Mob lynching) — જૂની IPC 302 ને બદલે નવી BNS કલમ અને સુપ્રીમ કોર્ટના ચુકાદાઓ જણાવો.",
       "expected_tool": "samyama.legal.ipc_bns_precedent_chain",
       "expected_slot": "IN:BNS:103(2)",
       "predicted_tool": "samyama.legal.ipc_bns_precedent_chain",
       "bound_slot": "IN:BNS:103(2)",
       "passed_joint": true,
-      "hnsw_ms": 1.369
+      "hnsw_ms": 1.29
     },
     {
       "mid": "MCP28",
       "lang": "hi",
+      "query": "दूसरे जिले के पुलिस थाने में ज़ीरो एफआईआर (Zero-FIR / e-FIR) दर्ज करने से मना कर रहे हैं — पुराने CrPC 154 की जगह नया BNSS नियम और सुप्रीम कोर्ट फैसला क्या है?",
       "expected_tool": "samyama.legal.ipc_bns_precedent_chain",
       "expected_slot": "IN:BNSS:173",
       "predicted_tool": "samyama.legal.ipc_bns_precedent_chain",
       "bound_slot": "IN:BNSS:173",
       "passed_joint": true,
-      "hnsw_ms": 1.376
+      "hnsw_ms": 1.513
     }
   ]
 }

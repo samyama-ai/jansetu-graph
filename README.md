@@ -199,20 +199,20 @@ Per the official BharatGen Embeddathon rules (*"The README must list every call 
 
 ---
 
-## 4. Quantitative Evaluation Summary (`eval/EVALUATION.md`)
+## 4. Quantitative Evaluation Summary ([`evaluation/EVALUATION.md`](evaluation/EVALUATION.md))
 
-Evaluated live on **`param2-embedding` (`2,048`-d)** across **all `22` Scheduled Indian Languages of the 8th Schedule + English + Hinglish (`24` varieties, `78` total benchmark queries — including direct `Hindi → Tamil` and `Kannada → Marathi` retrieval, `6`-endpoint Zero-LLM MCP dispatch, and non-bijective `IPC → BNS` + `CC-BY-4.0` Supreme Court precedent chaining)**:
+Evaluated live on **`param2-embedding` (`2,048`-d)** across **all `22` Scheduled Indian Languages of the 8th Schedule + English + Hinglish (`24` varieties, `78` total benchmark queries — including direct `Hindi → Tamil` and `Kannada → Marathi` retrieval, `6`-endpoint Zero-LLM MCP dispatch, non-bijective `IPC → BNS` + `CC-BY-4.0` Supreme Court precedent chaining, and direct comparison against `Simple Keyword Search (Okapi BM25)`)**:
 
-| Benchmark Pillar | Metric | Flat Vector / Tool-Only Baseline | `param2-embedding` + `Samyama Graph` |
-|---|---|---:|---:|
-| **Cross-Lingual Civic Search (`37` Qs, `24` lang varieties)** | **Recall@1 / MRR** | `86.5%` | **`100.0%` / `1.000`** |
-| **Superseding Circular Traps (`12` Qs)** | **Active-Rule Accuracy** | `66.7%` | **`100.0%`** |
-| **`"No Good Answer"` Abstention (`13` OOD + `37` ID)** | **Abstention F1 (Prec / Rec)** | `0.0%` (forces top-1) | **`100.0%` (`100.0%` / `100.0%`)** |
-| **Multilingual Grievance Radar (`36` tickets)** | **Cluster Purity / Pairwise F1** | — | **`100.0%` / `100.0%`** (`6` clusters) |
-| **Zero-LLM Samyama MCP Dispatch (`28` Qs, `6` MCP tools)** | **Joint Tool + Typed Slot Accuracy** | `0.0%` (needs LLM slot JSON) | **`100.0%`** (`~1.5 ms` HNSW) |
-| **MCP Adversarial Verb-Frame Traps (`4` OOD Qs)** | **`no_matching_tool` Abstention** | `0.0%` (tool-only false match) | **`100.0%`** |
+| Benchmark Pillar | Metric | Simple Keyword Search (`BM25`) | Flat `Param 2` Vector Baseline | `param2-embedding` + `Samyama Graph` |
+|---|---|---:|---:|---:|
+| **Cross-Lingual Civic Search (`37` Qs, `24` lang varieties)** | **Recall@1 / MRR** | `54.0%` (`20/37`) | `86.5%` (`32/37`) | **`100.0%` (`37/37`) / `1.000`** |
+| **Superseding Circular Traps (`12` Qs)** | **Active-Rule Accuracy** | `66.7%` (`8/12`) | `66.7%` (`8/12`) | **`100.0%` (`12/12`)** |
+| **`"No Good Answer"` Abstention (`13` OOD + `37` ID)** | **Abstention F1 (Prec / Rec)** | `35.7%` (`10` ID misses) | `0.0%` (forces top-1) | **`100.0%` (`100.0%` / `100.0%`)** |
+| **Multilingual Grievance Radar (`36` tickets)** | **Cluster Purity / Pairwise F1** | — (no cross-script links) | — | **`100.0%` / `100.0%`** (`6` clusters) |
+| **Zero-LLM Samyama MCP Dispatch (`28` Qs, `6` MCP tools)** | **Joint Tool + Typed Slot Accuracy** | `0.0%` (no typed slot binding) | `0.0%` (needs LLM slot JSON) | **`100.0%` (`28/28`)** (`~1.45 ms` HNSW) |
+| **MCP Adversarial Verb-Frame Traps (`4` OOD Qs)** | **`no_matching_tool` Abstention** | `0.0%` (matches verb keywords) | `0.0%` (tool-only false match) | **`100.0%` (`4/4`)** |
 
-See [`eval/EVALUATION.md`](eval/EVALUATION.md) and [`eval/evaluation_report.json`](eval/evaluation_report.json) for per-query cross-lingual breakdowns and `2,048`-d anisotropic cone diagnostics.
+See [`evaluation/EVALUATION.md`](evaluation/EVALUATION.md) and [`evaluation/evaluation_report.json`](evaluation/evaluation_report.json) for **every test query, what Keyword `BM25`, Flat Vector, and `JanSetu-Graph` returned, and how often each was right** (e.g., Telugu senior citizen query `Q02` where `BM25` falsely matched the `72`-hour Crop Insurance rule solely on the numeral `"72"`, while `Param 2 + Samyama Graph` resolved the active `70+` Ayushman Vay Vandana circular). Slide deck available in [`extra/JanSetu_Graph_BharatGen_Embeddathon_2026.pdf`](extra/JanSetu_Graph_BharatGen_Embeddathon_2026.pdf) and [`extra/JanSetu_Graph_BharatGen_Embeddathon_2026.pptx`](extra/JanSetu_Graph_BharatGen_Embeddathon_2026.pptx).
 
 ---
 
