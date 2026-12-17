@@ -73,11 +73,19 @@ def test_01_healthz_contract() -> None:
     code, hz = _http_get("/healthz")
     assert code == 200, f"Expected 200 from /healthz, got {code}"
     assert hz["ok"] is True, f"Unhealthy engine: {hz}"
-    assert hz.get("version") == "2.4.0", f"Expected version 2.4.0, got {hz}"
+    assert hz.get("version") == "2.4.1", f"Expected version 2.4.1, got {hz}"
     assert hz.get("samyama_version") == "1.18.0"
     assert int(hz.get("nodes", 0)) >= 270, f"Expected >=270 nodes, got {hz}"
     assert int(hz.get("edges", 0)) >= 460, f"Expected >=460 edges, got {hz}"
     assert int(hz.get("mcp_tools", 0)) == 6, f"Expected 6 MCP tools, got {hz}"
+
+    # Verify hosted 7-slide PDF deck (/deck.pdf) is served inline directly by the app
+    pdf_req = urllib.request.Request(f"{BASE_URL}/deck.pdf", headers={"User-Agent": "JanSetu-E2E/2.4"})
+    with urllib.request.urlopen(pdf_req, timeout=25.0) as pdf_resp:
+        assert pdf_resp.status == 200
+        assert "application/pdf" in (pdf_resp.headers.get("Content-Type") or "")
+        head_bytes = pdf_resp.read(16)
+        assert head_bytes.startswith(b"%PDF-"), f"Invalid PDF magic bytes on /deck.pdf: {head_bytes!r}"
 
 
 def test_02_audit_zero_llm_contract() -> None:
@@ -92,7 +100,7 @@ def test_02_audit_zero_llm_contract() -> None:
 
 def test_03_mcp_jsonrpc_protocol() -> None:
     code, init_r = _http_post("/mcp", {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-    assert code == 200 and init_r["result"]["serverInfo"]["version"] == "2.4.0"
+    assert code == 200 and init_r["result"]["serverInfo"]["version"] == "2.4.1"
 
     code, list_r = _http_post("/mcp", {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
     tools = list_r["result"]["tools"]
@@ -317,15 +325,17 @@ def test_05_browser_ui_layout_tooltips_themes_and_flows() -> None:
                   document.getElementById('guideTab-faq').click();
                   const faqCount = document.querySelectorAll('#guidePane-faq .faq-item').length;
                   const qsCards = document.querySelectorAll('#quickStartBanner .qs-card').length;
+                  const deckHref = document.getElementById('deckBtn')?.getAttribute('href') || '';
                   document.getElementById('guideCloseBtn').click();
                   const isClosed = modal.classList.contains('hidden');
-                  return {isOpen, legendVisible, faqCount, qsCards, isClosed};
+                  return {isOpen, legendVisible, faqCount, qsCards, deckHref, isClosed};
                 })()
                 """)
                 assert guide_check["isOpen"] is True, f"Guide modal failed to open: {guide_check}"
                 assert guide_check["legendVisible"] is True
                 assert guide_check["faqCount"] >= 7, f"Expected >=7 FAQ items, got {guide_check}"
                 assert guide_check["qsCards"] == 3, f"Expected 3 QuickStart visual cue cards, got {guide_check}"
+                assert guide_check["deckHref"] == "/deck.pdf", f"Missing /deck.pdf menu button: {guide_check}"
                 assert guide_check["isClosed"] is True, f"Guide modal failed to close: {guide_check}"
 
                 await eval_js("document.getElementById('tabBtn-audit').click()")

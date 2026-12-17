@@ -511,6 +511,7 @@ UI_HTML = r"""<!DOCTYPE html>
     </div>
     <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
       <span id="hdrStats" class="meta">Connecting...</span>
+      <a class="guide-btn" href="/deck.pdf" target="_blank" rel="noopener" id="deckBtn" style="text-decoration:none;">📊 Slides (PDF)</a>
       <button class="guide-btn" type="button" onclick="openGuideModal('quickstart')" id="guideBtn">📖 Guide &amp; FAQ</button>
       <button class="theme-btn" type="button" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
     </div>
@@ -566,6 +567,7 @@ UI_HTML = r"""<!DOCTYPE html>
         <span class="meta">Click any live scenario below to watch <b>Param 2 Embedding + Samyama Graph</b> solve what keyword &amp; flat vector search miss:</span>
       </div>
       <div class="qs-actions">
+        <a class="qs-link-btn" href="/deck.pdf" target="_blank" rel="noopener" style="text-decoration:none;">📊 7-Slide Deck (PDF)</a>
         <button type="button" class="qs-link-btn" onclick="openGuideModal('legend')">🎨 Visual Legend &amp; User Guide</button>
         <button type="button" class="qs-link-btn" onclick="openGuideModal('faq')">❓ Judge FAQ</button>
         <button type="button" class="qs-close-btn" onclick="toggleQuickStart(false)" aria-label="Hide quick start">Hide ✕</button>
@@ -1859,6 +1861,8 @@ document.addEventListener('keydown', (ev) => {
       <button type="button" class="m-tab-btn active" id="guideTab-quickstart" onclick="switchGuideSection('quickstart')">🚀 1. Getting Started &amp; Visual Cues</button>
       <button type="button" class="m-tab-btn" id="guideTab-legend" onclick="switchGuideSection('legend')">🧭 2. Four-Tab User Guide</button>
       <button type="button" class="m-tab-btn" id="guideTab-faq" onclick="switchGuideSection('faq')">❓ 3. Judge &amp; User FAQ (7 Q&amp;As)</button>
+      <a class="m-tab-btn" href="/deck.pdf" target="_blank" rel="noopener" style="text-decoration:none;">📊 Open 7-Slide Deck (PDF) ↗</a>
+      <a class="m-tab-btn" href="/deck.pptx" style="text-decoration:none;">⬇ PPTX</a>
     </div>
 
     <div class="modal-body">

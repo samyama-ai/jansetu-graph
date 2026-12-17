@@ -16,6 +16,7 @@ COPY --chown=user:user app.py README.md LICENSE /app/
 COPY --chown=user:user jansetu /app/jansetu
 COPY --chown=user:user data/build_india_civic_dataset.py data/india_civic_corpus.json data/eval_benchmark.json data/param2_seed_vectors.json.gz /app/data/
 COPY --chown=user:user eval /app/eval
+COPY --chown=user:user extra /app/extra
 COPY --chown=user:user tests /app/tests
 COPY --chown=user:user scripts /app/scripts
 RUN chmod +x /app/scripts/*.sh

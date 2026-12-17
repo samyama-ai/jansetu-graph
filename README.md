@@ -2,7 +2,7 @@
 
 **Built for the BharatGen `Param 2 Embedding` Embeddathon 2026 (Techfest, IIT Bombay)**  
 **Team:** `SamyamaAI` (`TM-22FC2364860` — Sandeep Kunkunuru & Madhulatha Mandarapu)  
-**🌐 Live Interactive Demo:** **[`https://jansetu-graph.azurewebsites.net`](https://jansetu-graph.azurewebsites.net)** *(Zero-LLM MCP Tab: [`https://jansetu-graph.azurewebsites.net/#mcp`](https://jansetu-graph.azurewebsites.net/#mcp))*  
+**🌐 Live Interactive Demo:** **[`https://jansetu-graph.azurewebsites.net`](https://jansetu-graph.azurewebsites.net)** *(Zero-LLM MCP Tab: [`/#mcp`](https://jansetu-graph.azurewebsites.net/#mcp) · Hosted 7-Slide Deck: [`/deck.pdf`](https://jansetu-graph.azurewebsites.net/deck.pdf) · Guide & FAQ: [`/#guide`](https://jansetu-graph.azurewebsites.net/#guide))*  
 **Core Stack:** **BharatGen `Param 2 Embedding` (`param2-embedding`, `2,048`-d, `22 + EN` languages)** × **[`Samyama Graph`](https://github.com/samyama-ai/samyama-graph) (`Apache-2.0`, Pure Rust HNSW + CSR Property Graph + JSON-RPC 2.0 MCP Server)** — **100% Zero-LLM, Zero-Reranker**
 
 ![JanSetu-Graph Zero-LLM Multilingual Samyama MCP Dispatch](docs/jansetu-mcp-dispatch.png)

@@ -17,19 +17,24 @@ from __future__ import annotations
 
 from collections import defaultdict, deque
 import os
+from pathlib import Path
 import time
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 from jansetu.graph_engine import SamyamaCivicGraphEngine
 from jansetu.ui_template import UI_HTML
 
+ROOT_DIR = Path(__file__).resolve().parent
+DECK_PDF = ROOT_DIR / "extra" / "JanSetu_Graph_BharatGen_Embeddathon_2026.pdf"
+DECK_PPTX = ROOT_DIR / "extra" / "JanSetu_Graph_BharatGen_Embeddathon_2026.pptx"
+
 app = FastAPI(
     title="JanSetu-Graph (जनसेतु) — Param 2 Embedding × Samyama Graph Zero-LLM MCP",
-    version="2.4.0",
+    version="2.4.1",
 )
 engine = SamyamaCivicGraphEngine()
 
@@ -203,7 +208,7 @@ def api_healthz() -> dict[str, Any]:
     eff_mode = "param2" if engine.embedder.mode == "param2" else ("param2_cached" if engine.embedder.mode == "unconfigured" else engine.embedder.mode)
     return {
         "ok": st.get("status") == "healthy",
-        "version": "2.4.0",
+        "version": "2.4.1",
         "embedder_mode": eff_mode,
         "samyama_version": st.get("version"),
         "nodes": st.get("storage", {}).get("nodes", 0),
@@ -219,6 +224,29 @@ def api_audit() -> dict[str, Any]:
         "samyama_engine": st,
         "model_audit": engine.embedder.audit_summary(),
     }
+
+
+@app.get("/deck.pdf")
+@app.get("/slides.pdf")
+def serve_deck_pdf() -> FileResponse:
+    if not DECK_PDF.exists():
+        raise HTTPException(status_code=404, detail="Presentation PDF not found.")
+    return FileResponse(
+        DECK_PDF,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'inline; filename="JanSetu_Graph_BharatGen_Embeddathon_2026.pdf"'},
+    )
+
+
+@app.get("/deck.pptx")
+def serve_deck_pptx() -> FileResponse:
+    if not DECK_PPTX.exists():
+        raise HTTPException(status_code=404, detail="Presentation PPTX not found.")
+    return FileResponse(
+        DECK_PPTX,
+        media_type="application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        filename="JanSetu_Graph_BharatGen_Embeddathon_2026.pptx",
+    )
 
 
 @app.get("/", response_class=HTMLResponse)

@@ -1113,7 +1113,7 @@ def handle_mcp_jsonrpc(engine: "SamyamaCivicGraphEngine", body: dict[str, Any]) 
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {
                     "name": "samyama-jansetu-zero-llm-mcp",
-                    "version": "2.4.0",
+                    "version": "2.4.1",
                 },
             },
         }
