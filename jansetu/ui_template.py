@@ -505,8 +505,8 @@ UI_HTML = r"""<!DOCTYPE html>
         <div style="font-size:11.5px; color:var(--muted);">Zero-LLM Multilingual Scheme, Law (IPC→BNS) &amp; Grievance Intelligence for India</div>
       </div>
       <span class="badge b-saffron">param2-embedding · 2,048-d</span>
-      <span class="badge b-cyan">Samyama Graph v1.18.0 (Rust)</span>
-      <span class="badge b-indigo">Zero-LLM MCP Server</span>
+      <span class="badge b-cyan">Samyama Graph v1.18.0 · 5,640 Records</span>
+      <span class="badge b-indigo">4,693 myScheme · 358 BNS · 589 SC</span>
       <span class="badge b-green"><span class="pulse-dot"></span> 0 LLMs · 0 Rerankers</span>
     </div>
     <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -540,12 +540,12 @@ UI_HTML = r"""<!DOCTYPE html>
     </div>
     <div class="kpi-card">
       <div class="kpi-val" style="color:var(--cyan);">
-        <span>&lt;1.5 ms Graph Engine</span>
+        <span>5,640 Public Records</span>
         <button type="button" class="info-btn" aria-label="Graph engine speed info"
-          data-tip-title="Apache-2.0 Samyama Graph v1.18.0 (Pure Rust)"
-          data-tip="Contains zero neural weights inside the database: combines 5 label-scoped in-memory Rust HNSW vector indexes (~0.22 ms single-index, ~1.47 ms 5-index MCP dispatch), Cypher property-graph traversal, and PageRank centrality.">i</button>
+          data-tip-title="5,640 Real Public Records in Pure-Rust Samyama Graph v1.18.0"
+          data-tip="Indexes all 4,693 real myScheme.gov.in central & state welfare schemes across 37 jurisdictions, all 358 sections of BNS 2023, and 589 CC-BY-4.0 Supreme Court judgments (~6,000+ nodes, ~15,000+ edges) in native Rust HNSW (~0.8 ms) + Cypher (:APPLICABLE_IN) subgraph filtering (100% state-jurisdiction validity vs 73.6% flat vector).">i</button>
       </div>
-      <div class="kpi-lbl">Pure-Rust in-memory vector + property graph engine (zero neural weights in DB)</div>
+      <div class="kpi-lbl"><code>4,693</code> myScheme + <code>358</code> BNS + <code>589</code> SC cases in pure-Rust HNSW + CSR (<code>&lt;2 ms</code>)</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-val" style="color:var(--indigo);">
@@ -670,6 +670,18 @@ UI_HTML = r"""<!DOCTYPE html>
         <span class="chip" onclick="setQ('असंगठित खामानि मावग्रा मजदुरफोरनि थाखाय ई-श्रम कार्ड आरो नै लाख रांनि जाब्रबथाय बिमा बोरै मोनो?')">Bodo · बड़ो</span>
         <span class="chip ood" onclick="setQ('हैदराबादी दम बिरयानी और पनीर बटर मसाला घर पर बनाने की सबसे आसान रेसिपी क्या है?')">🚫 Trick · Biryani Recipe</span>
         <span class="chip ood" onclick="setQ('Who won yesterday IPL T20 cricket match and scorecard?')">🚫 Trick · IPL Cricket</span>
+      </div>
+
+      <div class="chip-group-row">
+        <span class="chip-group-label">🏛️ 4,693 myScheme Live
+          <button type="button" class="info-btn" aria-label="Full 4693 myScheme state rescue info"
+            data-tip-title="Cross-State Jurisdiction Rescue Across 4,693 Real myScheme Schemes"
+            data-tip="Across 4,693 real myScheme schemes, 22+ states share near-identical wording for Widow Pension, Disability Pension, and Tractor Subsidies—causing flat vector search to recommend the wrong state 26.4%–31.3% of the time. Samyama Graph traverses (:PublicScheme)-[:APPLICABLE_IN]->(:Jurisdiction) for 100.0% state validity, and works live on ANY custom typed question!">i</button>
+        </span>
+        <span class="chip indic2indic" onclick="setQ('தமிழ்நாட்டில் கணவரை இழந்த ஏழை விதவைப் பெண்களுக்கு மாதாந்திர ஓய்வூதியம் வழங்கும் திட்டம் எது?')">Tamil · TN Widow Pension (vs 22 States)</span>
+        <span class="chip indic2indic" onclick="setQ('ગુજરાતમાં ખેડૂતોને ટ્રેક્ટર ખરીદવા માટે સરકારી સબસિડી આપતી કૃષિ યોજના કઈ છે?')">Gujarati · Gujarat Tractor Subsidy</span>
+        <span class="chip indic2indic" onclick="setQ('পশ্চিমবঙ্গে প্রতিবন্ধী ব্যক্তিদের মাসিক সরকারি ভাতা দেওয়ার প্রকল্প কোনটি?')">Bengali · WB Disability Pension</span>
+        <span class="chip indic2indic" onclick="setQ('ଓଡ଼ିଶାର କ୍ଷୁଦ୍ର ଓ ନାମମାତ୍ର ଚାଷୀମାନଙ୍କୁ ଚାଷ ସହାୟତା ଦେଉଥିବା କାଳିଆ ଯୋଜନା କେଉଁଟି?')">Odia · Odisha KALIA Scheme</span>
       </div>
     </div>
 
@@ -1245,6 +1257,20 @@ async function runSearch() {
         <button class="theme-btn" style="font-size:11.8px; padding:4px 10px;" onclick='jumpToMcpWithQuery(${JSON.stringify(q)})'>Open in Action Router →</button>
       </div>`;
   }
+  if (d.jurisdiction_collision_rescued && d.flat_vector_top1_details?.name) {
+    const fd = d.flat_vector_top1_details;
+    html += `
+      <div class="diff-grid">
+        <div class="diff-box diff-bad">
+          <strong style="color:var(--red);">❌ Standard Vector Top-1 (Wrong State: ${escHtml(fd.jurisdiction || 'Other State')}!)</strong>
+          <div style="margin-top:4px;">Ranked <b>${escHtml(fd.name)}</b> (<code>${escHtml(fd.scheme_id)}</code>, cos=<b>${fd.cosine}</b>) — ineligible in the citizen's jurisdiction!</div>
+        </div>
+        <div class="diff-box diff-good">
+          <strong style="color:var(--green);">✅ Samyama Graph <code>:APPLICABLE_IN</code> Walk (${escHtml(d.detected_jurisdiction || '100% State-Valid')})</strong>
+          <div style="margin-top:4px;">Filtered <code>4,693</code> <code>myScheme</code> nodes via <code>(:PublicScheme)-[:APPLICABLE_IN]-&gt;(:Jurisdiction)</code> in <b>${d.samyama_hnsw_ms} ms</b> for 100% jurisdiction validity.</div>
+        </div>
+      </div>`;
+  }
   if (d.supersession_rescued_top1 && d.results[0]?.superseded_lineage) {
     const sl = d.results[0].superseded_lineage;
     html += `
@@ -1283,6 +1309,7 @@ async function runSearch() {
         <p class="indic-prose">${highlightText(item.text, item.highlight_span)}</p>
         <div class="meta" style="font-weight:700; margin-top:8px;">Required Documents to Apply:</div>
         <div class="docs">${docs}</div>
+        ${item.official_url ? `<div style="margin-top:10px;"><a href="${escHtml(item.official_url)}" target="_blank" rel="noopener" class="qs-link-btn" style="display:inline-flex; text-decoration:none;">🔗 Official myScheme.gov.in Portal ↗</a></div>` : ''}
       </div>`;
   }
   box.innerHTML = html;

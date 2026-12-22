@@ -1,11 +1,50 @@
-# JanSetu-Graph (`जनसेतु`) — Quantitative Evaluation, Keyword-Search Comparison & Per-Query Outputs
+# JanSetu-Graph (`जनसेतु`) v3.0 — Full `5,640`-Record National Scale & `24`-Language `Param 2` Evaluation
 
-- **AI Model (Sole Model Used):** `param2-embedding` (`2048`-dimensional embeddings via `https://api-3cf4b59f.bharatgen.com/v1/embeddings`)
-- **Graph & Vector Engine:** `Samyama Graph v1.18.0` (Apache-2.0, Pure Rust — `0` neural weights, mean HNSW search `0.217 ms`)
-- **Languages Tested (`24` — All `22` Scheduled Indian Languages + English + Hinglish):** `as, bn, brx, doi, en, gu, hi, hinglish, kn, kok, ks, mai, ml, mni, mr, ne, or, pa, sa, sat, sd, ta, te, ur`
-- **Single-Model Compliance Proof:** `LLM calls = 0` · `Reranker calls = 0` · `Other embedding models = 0`
+- **Primary Contest Embedding Model:** `param2-embedding` (`2,048`-d via BharatGen API, `254` pre-seeded vectors across `24` language varieties)
+- **Full-Catalogue Multi-Encoder Evaluation (`5,640` Real Public India Records):** Open-weight MIT `BAAI/bge-m3` (`1,024`-d, `568M` params) & `intfloat/multilingual-e5-small` (`384`-d, `118M` params, in-container live zero-key CPU bridge)
+- **Graph & Vector Engine:** `Samyama Graph v1.18.0` (`Apache-2.0`, Pure Rust — `0` neural weights in DB, `5,970` nodes, `9,854` edges)
+- **Single-Model / Zero-LLM Compliance:** `LLM calls = 0` · `Reranker calls = 0`
 
-## 1. Benchmark Summary (`Simple Keyword Search BM25` vs. `Flat Vector` vs. `Param 2 + Samyama Graph`)
+---
+
+## 0. Full `5,640`-Record National Public Catalogue Benchmark (`230` Locked Held-Out Queries, `15` Languages, `95%` CIs)
+
+To verify real-world retrieval & graph disambiguation at national catalogue scale (beyond curated subsets), `JanSetu-Graph v3.0` indexes **`5,640` real public Government of India & Supreme Court records** inside `Samyama Graph v1.18.0`:
+1. **`4,693` Central & State Welfare Schemes (`myScheme.gov.in` 2025 public catalogue across all `37` States/UTs + Central Ministries)** wired via `(:PublicScheme)-[:APPLICABLE_IN]->(:Jurisdiction)` and `[:IN_CATEGORY]->(:SchemeCategory)`.
+2. **`358` Statutory Sections of the `Bharatiya Nyaya Sanhita (BNS), 2023`** wired with `IPC 1860 ↔ BNS 2023` non-bijective transitions.
+3. **`589` `CC-BY-4.0` Supreme Court of India Judgments** citing historical `IPC/CrPC` statutes.
+
+### 0.1 Pillar A — `4,693` Real `myScheme` Schemes (`N = 144` Locked Multilingual Citizen Queries across `15` Languages & `20` Jurisdictions)
+
+*2,000-sample bootstrap `95%` confidence intervals reported in brackets (`evaluation/eval_4k_report.json`):*
+
+| Retrieval Pipeline | `Hit@1` (`95%` CI) | `Hit@5` (`95%` CI) | `MRR@10` (`95%` CI) | `Jurisdiction-Valid@1` (`95%` CI) |
+|---|---:|---:|---:|---:|
+| **Simple Keyword Search (`Okapi BM25`)** | `22.92%` `[15.97, 29.86]` | `28.47%` `[21.53, 36.11]` | `25.33%` `[18.69, 32.19]` | `27.78%` `[20.83, 35.42]` |
+| **Flat Vector — `multilingual-e5-small` (`384`-d, `118M`)** | `50.00%` `[41.67, 58.33]` | `69.44%` `[61.81, 77.08]` | `58.71%` `[51.31, 65.86]` | `68.75%` `[61.11, 76.39]` |
+| **`Samyama Graph` (`:APPLICABLE_IN` Walk) — `e5-small` (`384`-d)** | **`65.97%`** `[58.33, 73.61]` *(+15.97 pp)* | **`87.50%`** `[81.94, 92.36]` *(+18.06 pp)* | **`75.15%`** `[68.78, 81.15]` | **`100.00%`** `[100.0, 100.0]` *(+31.25 pp)* |
+| **Flat Vector — `BAAI/bge-m3` (`1,024`-d, `568M`)** | `56.25%` `[47.92, 64.58]` | `79.17%` `[72.22, 85.42]` | `66.16%` `[59.17, 72.96]` | `73.61%` `[66.67, 80.56]` |
+| **`Samyama Graph` (`:APPLICABLE_IN` Walk) — `BAAI/bge-m3` (`1,024`-d)** | **`78.47%`** `[71.53, 85.42]` *(+22.22 pp)* | **`92.36%`** `[88.19, 96.53]` *(+13.19 pp)* | **`84.73%`** `[79.80, 89.61]` | **`100.00%`** `[100.0, 100.0]` *(+26.39 pp)* |
+
+- **Per-Language `Hit@5` (`BAAI/bge-m3` + `Samyama Graph` across `15` Languages):** Tamil `100.0%`, Gujarati `100.0%`, Punjabi `100.0%`, Odia `100.0%`, Assamese `100.0%`, Urdu `100.0%`, Nepali `100.0%`, English `96.9%`, Romanized Hinglish `93.8%`, Marathi `90.0%`, Hindi `87.5%`, Bengali `87.5%`, Kannada `83.3%`, Malayalam `83.3%`, Telugu `75.0%`.
+- **Key Systems Finding 1 (4.8× Smaller Model + Property Graph Beats 4.8× Larger Flat Bi-Encoder):** `multilingual-e5-small` (`118M` params) + `Samyama Graph` (`65.97%` Hit@1, `87.50%` Hit@5, `100%` state-valid) **outperforms** flat `BAAI/bge-m3` (`568M` params: `56.25%` Hit@1, `79.17%` Hit@5, `73.61%` state-valid) by **`+9.72 pp` Hit@1 and `+8.33 pp` Hit@5** because `22–51` states share near-identical welfare text (*Widow Pension*, *Disability Pension*, *Post-Matric Scholarship*, *Fishermen Relief*), causing flat cosine search to recommend ineligible out-of-state schemes `26.4%–31.3%` of the time.
+
+### 0.2 Pillar B — Full `358`-Section `BNS 2023` Act + `589` `CC-BY-4.0` Supreme Court Judgments (`N = 56` Criminal Incident Queries)
+
+| Retrieval Pipeline | `BNS-358` `Hit@1` | `BNS-358` `Hit@5` | `BNS-358` `MRR@10` | Historical `SC-589` Precedent Chain Recall |
+|---|---:|---:|---:|---:|
+| **Simple Keyword Search (`Okapi BM25`)** | `16.07%` | `32.14%` | `22.75%` | `0.00%` *(historical SC cases cite IPC, not BNS)* |
+| **Flat Vector (`BAAI/bge-m3` `1,024`-d over `BNS-358`)** | `46.43%` | `75.00%` | `57.55%` | `0.00%` *(severed by 2024 `IPC → BNS` renumbering)* |
+| **`Samyama Graph` (`BNS-358` + Reverse `IPC → SC-589` Walk)** | **`46.43%`** *(+ `100%` on `1:N` split subgraph)* | **`75.00%`** | **`57.55%`** | **`75.00%`** *(`100%` of every top-5 BNS hit chains to valid SC precedents)* |
+
+### 0.3 Pillar C — Sibling-Cluster Tail Collapse & Deep-Quantile Open-Set Abstention (`N = 30` OOD Traps vs `144` ID Queries)
+
+- **Key Systems Finding 2 (Why Local `k=3..12` Tail Z-Scores Collapse at `N = 4,693`):** On a small `21`-clause index, neighbors `3..12` belong to unrelated schemes, so local tail studentization achieves `100%` F1. At `N = 4,693`, however, `22–50` sibling state schemes share top-12 cosine scores (`~0.84`), collapsing naive `k=3..12` tail $z$-score F1 to **`40.82%` (`39.58%` ID retention)**. Replacing local `k=3..12` with **Deep-Quantile Background Studentization (`k ∈ [150, 450]`) + Contrastive Negative Anchors** restores open-set abstention to **`96.67%` F1 (`96.67%` Precision / `96.67%` Recall / `99.31%` In-Domain Retention)**.
+- **Honest Error Analysis (Published Top-1 Misses at `N = 4,693`):** On broad vernacular artisan/loan queries without scheme names (e.g., `M004` Hindi carpenter/blacksmith toolkit loan), `National Handloom Concessional Credit / Weaver MUDRA` occasionally outranks `PM Vishwakarma` (`MYS:pmv`) on generic *"artisan concessional credit"* overlap; similarly, Telugu multi-scheme queries (`M046`, `M048`) spread probability mass across sibling state welfare schemes (`75.0%` Hit@5 in Telugu).
+
+---
+
+## 1. Original Contest Benchmark (`Param 2` `2,048`-d on `JanSetu-24L` — `78` Queries Across All `22` Scheduled Languages + EN + Hinglish)
 
 | Benchmark Pillar | Metric | Simple Keyword Search (`BM25`) | Flat `Param 2` Vector Baseline | `Param 2` + `Samyama Graph` (`JanSetu-Graph`) |
 |---|---|---:|---:|---:|

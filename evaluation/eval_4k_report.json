@@ -1,0 +1,637 @@
+{
+  "corpus": {
+    "myscheme_schemes": 4693,
+    "bns_2023_sections": 358,
+    "supreme_court_judgments": 589,
+    "total_public_records": 5640,
+    "states_and_uts_covered": 37
+  },
+  "benchmark_queries": {
+    "myscheme_4693_queries": 144,
+    "bns_358_sc_589_queries": 56,
+    "ood_trap_queries": 30,
+    "total_held_out_queries": 230,
+    "languages_tested": [
+      "as",
+      "bn",
+      "en",
+      "gu",
+      "hi",
+      "hinglish",
+      "kn",
+      "ml",
+      "mr",
+      "ne",
+      "or",
+      "pa",
+      "ta",
+      "te",
+      "ur"
+    ]
+  },
+  "pillar_1_myscheme_4693": {
+    "okapi_bm25": {
+      "n_queries": 144,
+      "hit_at_1_pct": 22.92,
+      "hit_at_1_ci95": [
+        15.97,
+        30.56
+      ],
+      "hit_at_5_pct": 28.47,
+      "hit_at_5_ci95": [
+        20.83,
+        36.11
+      ],
+      "mrr_at_10_pct": 25.22,
+      "mrr_at_10_ci95": [
+        18.58,
+        32.4
+      ],
+      "jurisdiction_valid_at_1_pct": 27.78,
+      "jurisdiction_valid_at_1_ci95": [
+        20.14,
+        35.42
+      ],
+      "hit_at_5_by_lang_pct": {
+        "as": 0.0,
+        "bn": 0.0,
+        "en": 87.5,
+        "gu": 0.0,
+        "hi": 0.0,
+        "hinglish": 75.0,
+        "kn": 0.0,
+        "ml": 0.0,
+        "mr": 0.0,
+        "ne": 0.0,
+        "or": 0.0,
+        "pa": 0.0,
+        "ta": 10.0,
+        "te": 0.0,
+        "ur": 0.0
+      },
+      "sample_top1_misses": [
+        {
+          "qid": "M001",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं एक छोटा किसान हूँ, हर साल खेती के लिए 6000 रुपये की सीधी सरकारी सहायता किस योजना में मिलती है?",
+          "predicted_top1": "MYS:tws (Madhya Pradesh) — Tap Water Scheme (Nal Jal Yojana)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M002",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "गरीब परिवार को अस्पताल में 5 लाख रुपये तक के मुफ्त इलाज और ऑपरेशन के लिए कौन सी केंद्रीय स्वास्थ्य योजना है?",
+          "predicted_top1": "MYS:tws (Madhya Pradesh) — Tap Water Scheme (Nal Jal Yojana)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M003",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं सड़क किनारे सब्जी और फल का ठेला लगाता हूँ, बिना गारंटी छोटा कार्यशील पूंजी लोन किस सरकारी योजना से मिलेगा?",
+          "predicted_top1": "MYS:tws (Madhya Pradesh) — Tap Water Scheme (Nal Jal Yojana)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M004",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं पारंपरिक बढ़ई और लोहार का काम करता हूँ, औजार किट और कम ब्याज कर्ज के लिए सरकार की कौन सी योजना है?",
+          "predicted_top1": "MYS:tws (Madhya Pradesh) — Tap Water Scheme (Nal Jal Yojana)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M005",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "ग्रामीण गरीब परिवार की महिला के नाम पर मुफ्त रसोई गैस सिलेंडर कनेक्शन किस योजना में मिलता है?",
+          "predicted_top1": "MYS:tws (Madhya Pradesh) — Tap Water Scheme (Nal Jal Yojana)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M006",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "पहली बार गर्भवती होने वाली महिला को पोषण और प्रसव सहायता के लिए नकद राशि किस केंद्रीय योजना में दी जाती है?",
+          "predicted_top1": "MYS:tws (Madhya Pradesh) — Tap Water Scheme (Nal Jal Yojana)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M007",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "भारी बारिश और ओलावृष्टि से खरीफ की फसल खराब होने पर मुआवजे के लिए सरकारी फसल बीमा योजना कौन सी है?",
+          "predicted_top1": "MYS:tws (Madhya Pradesh) — Tap Water Scheme (Nal Jal Yojana)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M008",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "छोटी दुकान या सिलाई यूनिट शुरू करने के लिए 10 लाख तक का बिना गिरवी व्यापार ऋण किस योजना से मिलता है?",
+          "predicted_top1": "MYS:tws (Madhya Pradesh) — Tap Water Scheme (Nal Jal Yojana)",
+          "hit_in_top5": false
+        }
+      ]
+    },
+    "flat_vector_e5_small_384d": {
+      "n_queries": 144,
+      "hit_at_1_pct": 50.0,
+      "hit_at_1_ci95": [
+        41.67,
+        58.33
+      ],
+      "hit_at_5_pct": 69.44,
+      "hit_at_5_ci95": [
+        61.11,
+        76.39
+      ],
+      "mrr_at_10_pct": 58.43,
+      "mrr_at_10_ci95": [
+        51.06,
+        65.53
+      ],
+      "jurisdiction_valid_at_1_pct": 68.75,
+      "jurisdiction_valid_at_1_ci95": [
+        61.11,
+        75.69
+      ],
+      "hit_at_5_by_lang_pct": {
+        "as": 33.3,
+        "bn": 50.0,
+        "en": 87.5,
+        "gu": 87.5,
+        "hi": 58.3,
+        "hinglish": 87.5,
+        "kn": 50.0,
+        "ml": 50.0,
+        "mr": 60.0,
+        "ne": 50.0,
+        "or": 75.0,
+        "pa": 50.0,
+        "ta": 80.0,
+        "te": 62.5,
+        "ur": 33.3
+      },
+      "sample_top1_misses": [
+        {
+          "qid": "M001",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं एक छोटा किसान हूँ, हर साल खेती के लिए 6000 रुपये की सीधी सरकारी सहायता किस योजना में मिलती है?",
+          "predicted_top1": "MYS:nmsa-pkvy (Gujarat) — National Mission For Sustainable Agriculture-Parmparagat Krishi Vikas Yojana (NMSA-PKVY)",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M002",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "गरीब परिवार को अस्पताल में 5 लाख रुपये तक के मुफ्त इलाज और ऑपरेशन के लिए कौन सी केंद्रीय स्वास्थ्य योजना है?",
+          "predicted_top1": "MYS:hmdg (Central) — Health Minister’s Discretionary Grant",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M003",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं सड़क किनारे सब्जी और फल का ठेला लगाता हूँ, बिना गारंटी छोटा कार्यशील पूंजी लोन किस सरकारी योजना से मिलेगा?",
+          "predicted_top1": "MYS:bvby (Haryana) — Bhavantar Bharpai Yojana",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M004",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं पारंपरिक बढ़ई और लोहार का काम करता हूँ, औजार किट और कम ब्याज कर्ज के लिए सरकार की कौन सी योजना है?",
+          "predicted_top1": "MYS:scvi-cls (Puducherry) — Scheme for Cottage and Village Industries (Composite Loan Scheme)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M005",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "ग्रामीण गरीब परिवार की महिला के नाम पर मुफ्त रसोई गैस सिलेंडर कनेक्शन किस योजना में मिलता है?",
+          "predicted_top1": "MYS:zvy (Gujarat) — Zupda Vijlikaran Yojana",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M006",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "पहली बार गर्भवती होने वाली महिला को पोषण और प्रसव सहायता के लिए नकद राशि किस केंद्रीय योजना में दी जाती है?",
+          "predicted_top1": "MYS:nss-g (Gujarat) — NAMO Shree Scheme",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M007",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "भारी बारिश और ओलावृष्टि से खरीफ की फसल खराब होने पर मुआवजे के लिए सरकारी फसल बीमा योजना कौन सी है?",
+          "predicted_top1": "MYS:wbcism (Madhya Pradesh) — Weather Based Crop Insurance Scheme",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M008",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "छोटी दुकान या सिलाई यूनिट शुरू करने के लिए 10 लाख तक का बिना गिरवी व्यापार ऋण किस योजना से मिलता है?",
+          "predicted_top1": "MYS:sfssimsis (Puducherry) — Scheme for SSI / MSI Sector (PIPDIC)",
+          "hit_in_top5": false
+        }
+      ]
+    },
+    "samyama_graph_e5_small_384d": {
+      "n_queries": 144,
+      "hit_at_1_pct": 65.97,
+      "hit_at_1_ci95": [
+        58.33,
+        73.61
+      ],
+      "hit_at_5_pct": 87.5,
+      "hit_at_5_ci95": [
+        81.25,
+        92.36
+      ],
+      "mrr_at_10_pct": 74.73,
+      "mrr_at_10_ci95": [
+        68.5,
+        80.63
+      ],
+      "jurisdiction_valid_at_1_pct": 100.0,
+      "jurisdiction_valid_at_1_ci95": [
+        100.0,
+        100.0
+      ],
+      "hit_at_5_by_lang_pct": {
+        "as": 100.0,
+        "bn": 87.5,
+        "en": 96.9,
+        "gu": 87.5,
+        "hi": 79.2,
+        "hinglish": 93.8,
+        "kn": 66.7,
+        "ml": 66.7,
+        "mr": 80.0,
+        "ne": 100.0,
+        "or": 100.0,
+        "pa": 100.0,
+        "ta": 100.0,
+        "te": 75.0,
+        "ur": 66.7
+      },
+      "sample_top1_misses": [
+        {
+          "qid": "M002",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "गरीब परिवार को अस्पताल में 5 लाख रुपये तक के मुफ्त इलाज और ऑपरेशन के लिए कौन सी केंद्रीय स्वास्थ्य योजना है?",
+          "predicted_top1": "MYS:hmdg (Central) — Health Minister’s Discretionary Grant",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M003",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं सड़क किनारे सब्जी और फल का ठेला लगाता हूँ, बिना गारंटी छोटा कार्यशील पूंजी लोन किस सरकारी योजना से मिलेगा?",
+          "predicted_top1": "MYS:pm-kisan (Central) — Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M004",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं पारंपरिक बढ़ई और लोहार का काम करता हूँ, औजार किट और कम ब्याज कर्ज के लिए सरकार की कौन सी योजना है?",
+          "predicted_top1": "MYS:gvyoj (Central) — Khadi Gramodyog Vikas Yojana: Gramodyog Vikas Yojana",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M006",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "पहली बार गर्भवती होने वाली महिला को पोषण और प्रसव सहायता के लिए नकद राशि किस केंद्रीय योजना में दी जाती है?",
+          "predicted_top1": "MYS:jsy1 (Central) — Janani Suraksha Yojana (JSY)",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M008",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "छोटी दुकान या सिलाई यूनिट शुरू करने के लिए 10 लाख तक का बिना गिरवी व्यापार ऋण किस योजना से मिलता है?",
+          "predicted_top1": "MYS:cbssc-msy (Central) — Mahila Samriddhi Yojana",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M009",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "असंगठित क्षेत्र के कामगारों को 60 वर्ष की उम्र के बाद हर महीने निश्चित पेंशन के लिए कौन सी योजना है?",
+          "predicted_top1": "MYS:pm-sym (Central) — Pradhan Mantri Shram Yogi Maan-dhan",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M011",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "सरकारी स्कूल में कक्षा 8 पास करने वाले गरीब मेधावी छात्र को आगे की पढ़ाई के लिए राष्ट्रीय छात्रवृत्ति योजना कौन सी है?",
+          "predicted_top1": "MYS:bhmnsp (Central) — Begum Hazrat Mahal National Scholarship Program",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M013",
+          "lang": "hi",
+          "citizen_state": "Madhya Pradesh",
+          "query": "मध्य प्रदेश की विवाहित और गरीब महिलाओं को हर महीने बैंक खाते में आर्थिक सहायता देने वाली मुख्यमंत्री योजना कौन सी है?",
+          "predicted_top1": "MYS:mmkvymp (Madhya Pradesh) — Mukhyamantri Kanya Vivah Yojana- Madhya Pradesh",
+          "hit_in_top5": false
+        }
+      ]
+    },
+    "flat_vector_bge_m3_1024d": {
+      "n_queries": 144,
+      "hit_at_1_pct": 56.25,
+      "hit_at_1_ci95": [
+        47.92,
+        64.58
+      ],
+      "hit_at_5_pct": 79.17,
+      "hit_at_5_ci95": [
+        72.22,
+        85.42
+      ],
+      "mrr_at_10_pct": 65.54,
+      "mrr_at_10_ci95": [
+        58.63,
+        72.48
+      ],
+      "jurisdiction_valid_at_1_pct": 73.61,
+      "jurisdiction_valid_at_1_ci95": [
+        65.97,
+        80.56
+      ],
+      "hit_at_5_by_lang_pct": {
+        "as": 100.0,
+        "bn": 87.5,
+        "en": 93.8,
+        "gu": 100.0,
+        "hi": 75.0,
+        "hinglish": 81.2,
+        "kn": 83.3,
+        "ml": 50.0,
+        "mr": 60.0,
+        "ne": 100.0,
+        "or": 75.0,
+        "pa": 50.0,
+        "ta": 60.0,
+        "te": 75.0,
+        "ur": 66.7
+      },
+      "sample_top1_misses": [
+        {
+          "qid": "M003",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं सड़क किनारे सब्जी और फल का ठेला लगाता हूँ, बिना गारंटी छोटा कार्यशील पूंजी लोन किस सरकारी योजना से मिलेगा?",
+          "predicted_top1": "MYS:kvmy (Chhattisgarh) — Kisan Vriksha Mitra Yojana",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M004",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं पारंपरिक बढ़ई और लोहार का काम करता हूँ, औजार किट और कम ब्याज कर्ज के लिए सरकार की कौन सी योजना है?",
+          "predicted_top1": "MYS:tlsbgtkvn (Gujarat) — Term Loan Scheme (GTKVN)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M006",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "पहली बार गर्भवती होने वाली महिला को पोषण और प्रसव सहायता के लिए नकद राशि किस केंद्रीय योजना में दी जाती है?",
+          "predicted_top1": "MYS:nss-g (Gujarat) — NAMO Shree Scheme",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M007",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "भारी बारिश और ओलावृष्टि से खरीफ की फसल खराब होने पर मुआवजे के लिए सरकारी फसल बीमा योजना कौन सी है?",
+          "predicted_top1": "MYS:nai (Central) — National Agriculture Insurance Scheme",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M008",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "छोटी दुकान या सिलाई यूनिट शुरू करने के लिए 10 लाख तक का बिना गिरवी व्यापार ऋण किस योजना से मिलता है?",
+          "predicted_top1": "MYS:sfssimsis (Puducherry) — Scheme for SSI / MSI Sector (PIPDIC)",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M009",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "असंगठित क्षेत्र के कामगारों को 60 वर्ष की उम्र के बाद हर महीने निश्चित पेंशन के लिए कौन सी योजना है?",
+          "predicted_top1": "MYS:pm-sym (Central) — Pradhan Mantri Shram Yogi Maan-dhan",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M010",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "रिक्शा चालक और दिहाड़ी मजदूर के लिए 60 साल बाद 3000 रुपये मासिक पेंशन वाली सरकारी योजना बताइए।",
+          "predicted_top1": "MYS:pmkmdy (Central) — Pradhan Mantri Kisan Maandhan Yojana",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M011",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "सरकारी स्कूल में कक्षा 8 पास करने वाले गरीब मेधावी छात्र को आगे की पढ़ाई के लिए राष्ट्रीय छात्रवृत्ति योजना कौन सी है?",
+          "predicted_top1": "MYS:gpcs (Madhya Pradesh) — General Poor Class Scholarship (Class 6 to 8)",
+          "hit_in_top5": true
+        }
+      ]
+    },
+    "samyama_graph_bge_m3_1024d": {
+      "n_queries": 144,
+      "hit_at_1_pct": 78.47,
+      "hit_at_1_ci95": [
+        71.53,
+        85.42
+      ],
+      "hit_at_5_pct": 92.36,
+      "hit_at_5_ci95": [
+        88.19,
+        96.53
+      ],
+      "mrr_at_10_pct": 84.73,
+      "mrr_at_10_ci95": [
+        79.8,
+        89.61
+      ],
+      "jurisdiction_valid_at_1_pct": 100.0,
+      "jurisdiction_valid_at_1_ci95": [
+        100.0,
+        100.0
+      ],
+      "hit_at_5_by_lang_pct": {
+        "as": 100.0,
+        "bn": 87.5,
+        "en": 96.9,
+        "gu": 100.0,
+        "hi": 87.5,
+        "hinglish": 93.8,
+        "kn": 83.3,
+        "ml": 83.3,
+        "mr": 90.0,
+        "ne": 100.0,
+        "or": 100.0,
+        "pa": 100.0,
+        "ta": 100.0,
+        "te": 75.0,
+        "ur": 100.0
+      },
+      "sample_top1_misses": [
+        {
+          "qid": "M004",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "मैं पारंपरिक बढ़ई और लोहार का काम करता हूँ, औजार किट और कम ब्याज कर्ज के लिए सरकार की कौन सी योजना है?",
+          "predicted_top1": "MYS:nhdpccwms (Central) — National Handloom Development Programme: Concessional Credit/Weaver MUDRA Scheme",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M007",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "भारी बारिश और ओलावृष्टि से खरीफ की फसल खराब होने पर मुआवजे के लिए सरकारी फसल बीमा योजना कौन सी है?",
+          "predicted_top1": "MYS:nai (Central) — National Agriculture Insurance Scheme",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M008",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "छोटी दुकान या सिलाई यूनिट शुरू करने के लिए 10 लाख तक का बिना गिरवी व्यापार ऋण किस योजना से मिलता है?",
+          "predicted_top1": "MYS:sl (Central) — Skill Loan Scheme",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M009",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "असंगठित क्षेत्र के कामगारों को 60 वर्ष की उम्र के बाद हर महीने निश्चित पेंशन के लिए कौन सी योजना है?",
+          "predicted_top1": "MYS:pm-sym (Central) — Pradhan Mantri Shram Yogi Maan-dhan",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M010",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "रिक्शा चालक और दिहाड़ी मजदूर के लिए 60 साल बाद 3000 रुपये मासिक पेंशन वाली सरकारी योजना बताइए।",
+          "predicted_top1": "MYS:pmkmdy (Central) — Pradhan Mantri Kisan Maandhan Yojana",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M012",
+          "lang": "hi",
+          "citizen_state": "Central",
+          "query": "अनुसूचित जाति या महिला उद्यमी को नया विनिर्माण व्यवसाय शुरू करने के लिए 10 लाख से 1 करोड़ का बैंक ऋण किस योजना में मिलता है?",
+          "predicted_top1": "MYS:nssw (Central) — New Swarnima Scheme For Women",
+          "hit_in_top5": false
+        },
+        {
+          "qid": "M021",
+          "lang": "hi",
+          "citizen_state": "Madhya Pradesh",
+          "query": "मध्य प्रदेश में बाहर से आकर कॉलेज में पढ़ने वाले विद्यार्थियों के लिए छात्रावास और आवास सहायता योजना कौन सी है?",
+          "predicted_top1": "MYS:scbshas (Madhya Pradesh) — Scheduled Caste Boys/Girls Housing Assistance Scheme",
+          "hit_in_top5": true
+        },
+        {
+          "qid": "M031",
+          "lang": "mr",
+          "citizen_state": "Central",
+          "query": "रस्त्यावर भाजीपाला किंवा फळांची हातगाडी लावणाऱ्या फेरीवाल्यांना खेळत्या भांडवलासाठी कर्ज योजना कोणती?",
+          "predicted_top1": "MYS:sui (Central) — Stand-Up India",
+          "hit_in_top5": true
+        }
+      ]
+    }
+  },
+  "pillar_2_bns_358_and_sc_589": {
+    "okapi_bm25": {
+      "n_queries": 56,
+      "bns_hit_at_1_pct": 14.29,
+      "bns_hit_at_5_pct": 30.36,
+      "bns_mrr_at_10_pct": 21.21,
+      "sc_precedent_chain_recall_pct": 0.0
+    },
+    "flat_vector_e5_small_384d": {
+      "n_queries": 56,
+      "bns_hit_at_1_pct": 32.14,
+      "bns_hit_at_5_pct": 48.21,
+      "bns_mrr_at_10_pct": 38.17,
+      "sc_precedent_chain_recall_pct": 0.0
+    },
+    "samyama_graph_e5_small_384d": {
+      "n_queries": 56,
+      "bns_hit_at_1_pct": 32.14,
+      "bns_hit_at_5_pct": 48.21,
+      "bns_mrr_at_10_pct": 38.17,
+      "sc_precedent_chain_recall_pct": 48.21
+    },
+    "flat_vector_bge_m3_1024d": {
+      "n_queries": 56,
+      "bns_hit_at_1_pct": 46.43,
+      "bns_hit_at_5_pct": 75.0,
+      "bns_mrr_at_10_pct": 57.55,
+      "sc_precedent_chain_recall_pct": 0.0
+    },
+    "samyama_graph_bge_m3_1024d": {
+      "n_queries": 56,
+      "bns_hit_at_1_pct": 46.43,
+      "bns_hit_at_5_pct": 75.0,
+      "bns_mrr_at_10_pct": 57.55,
+      "sc_precedent_chain_recall_pct": 75.0
+    }
+  },
+  "pillar_3_open_set_abstention_4k": {
+    "e5_small_384d": {
+      "min_cosine": 0.81,
+      "min_z_peak": 1.2,
+      "ood_abstention_f1_pct": 40.82,
+      "ood_precision_pct": 25.64,
+      "ood_recall_pct": 100.0,
+      "id_retention_pct": 39.58
+    },
+    "bge_m3_1024d": {
+      "min_cosine": 0.7,
+      "min_z_peak": 1.2,
+      "ood_abstention_f1_pct": 34.29,
+      "ood_precision_pct": 20.69,
+      "ood_recall_pct": 100.0,
+      "id_retention_pct": 20.14
+    },
+    "naive_top12_z_e5_small": {
+      "min_cosine": 0.81,
+      "min_z_peak": 1.2,
+      "ood_abstention_f1_pct": 40.82,
+      "ood_precision_pct": 25.64,
+      "ood_recall_pct": 100.0,
+      "id_retention_pct": 39.58
+    },
+    "deep_quantile_contrastive_gate_e5_small": {
+      "margin_cut": 0.02,
+      "deep_z_cut": 1.2,
+      "f1": 96.67,
+      "prec": 96.67,
+      "rec": 96.67,
+      "id_ret": 99.31
+    }
+  },
+  "gpu_device": "Tesla T4",
+  "elapsed_sec": 118.19
+}

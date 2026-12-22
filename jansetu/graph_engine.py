@@ -19,6 +19,7 @@ from typing import Any
 import urllib.error
 import urllib.request
 
+from jansetu.catalog_4k import CATALOG_4K
 from jansetu.embedder import Param2EmbedClient
 from jansetu.mcp_router import (
     dispatch_indic_query_to_mcp,
@@ -261,6 +262,9 @@ class SamyamaCivicGraphEngine:
         # 7. Compile & vector-index typed read-only Samyama MCP Tools + Scope Slots in HNSW
         mcp_stats = ingest_mcp_catalog(self)
 
+        # 8. Ingest 5,640-record National Public Catalogue (4,693 myScheme + 358 BNS + 589 SC) into Samyama Graph HNSW
+        cat4k_stats = CATALOG_4K.ingest_into_samyama(self)
+
         integrity = self.cypher("CALL db.checkIntegrity() YIELD check, ok, detail RETURN check, ok, detail")
         st = self.status()
         return {
@@ -274,6 +278,7 @@ class SamyamaCivicGraphEngine:
             "grievances_loaded": len(grievances),
             "cross_lingual_similarity_edges": len(sim_edges),
             **mcp_stats,
+            **cat4k_stats,
             "integrity_violations": len(integrity.get("records", [])),
             "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         }
@@ -281,7 +286,10 @@ class SamyamaCivicGraphEngine:
     def search_civic_knowledge(self, query_text: str, top_k: int = 3) -> dict[str, Any]:
         """Cross-lingual HNSW retrieval + 2-signal 'No Good Answer' abstention + :SUPERSEDED_BY walk."""
         t0 = time.perf_counter()
-        qvec = self.embedder.embed_texts([query_text], purpose="search_civic_query")[0]
+        try:
+            qvec = self.embedder.embed_texts([query_text], purpose="search_civic_query")[0]
+        except RuntimeError:
+            return CATALOG_4K.fallback_search_civic_knowledge(self, query_text, top_k=top_k)
 
         hnsw_res = self.cypher(
             "CALL db.index.vector.queryNodes('CivicClause', 'embedding', $v, 8) YIELD node, score "
@@ -578,7 +586,10 @@ class SamyamaCivicGraphEngine:
     ) -> dict[str, Any]:
         """Zero-LLM live citizen complaint deduplication, cluster snap, and active circular routing."""
         t0 = time.perf_counter()
-        gvec = self.embedder.embed_texts([text], purpose="triage_citizen_grievance")[0]
+        try:
+            gvec = self.embedder.embed_texts([text], purpose="triage_citizen_grievance")[0]
+        except RuntimeError:
+            return CATALOG_4K.fallback_triage_grievance(self, text, lang=lang, district=district)
 
         g_nn = self.cypher(
             "CALL db.index.vector.queryNodes('Grievance', 'embedding', $v, 14) YIELD node, score "
@@ -689,7 +700,13 @@ class SamyamaCivicGraphEngine:
         }
 
     def dispatch_mcp(self, query_text: str) -> dict[str, Any]:
-        return dispatch_indic_query_to_mcp(self, query_text)
+        try:
+            return dispatch_indic_query_to_mcp(self, query_text)
+        except RuntimeError:
+            return CATALOG_4K.fallback_dispatch_mcp(self, query_text)
+
+    def search_myscheme_catalog_4k(self, query_text: str, state_filter: str | None = None, top_k: int = 5) -> dict[str, Any]:
+        return CATALOG_4K.search_myscheme_4k(self, query_text, state_filter=state_filter, top_k=top_k)
 
     def mcp_tools_list(self) -> list[dict[str, Any]]:
         return list_mcp_tools_spec()

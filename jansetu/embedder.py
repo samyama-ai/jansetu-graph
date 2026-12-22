@@ -124,6 +124,7 @@ class Param2EmbedClient:
         if allow_dryrun_smoke is None:
             allow_dryrun_smoke = os.environ.get("JANSETU_DRYRUN_SMOKE", "0").strip() in ("1", "true", "yes")
         self.mode = "param2" if self.api_key else ("dryrun_smoke" if allow_dryrun_smoke else "unconfigured")
+        self._upstream_dead = False
 
         CACHE_DB.parent.mkdir(parents=True, exist_ok=True)
         AUDIT_LOG.parent.mkdir(parents=True, exist_ok=True)
@@ -201,6 +202,8 @@ class Param2EmbedClient:
         return [f"{prefix}{t}" for t in texts]
 
     def _call_param2_http(self, texts: list[str], purpose: str = "query") -> tuple[list[list[float]], int, float]:
+        if self._upstream_dead:
+            raise RuntimeError("Param 2 contest API host offline (fast circuit-breaker active).")
         if not self.api_key:
             raise RuntimeError(
                 "BHARATGEN_API_KEY / PARAM_API_KEY is not set. Export PARAM_API_KEY='<your-techfest-key>' "
@@ -228,13 +231,14 @@ class Param2EmbedClient:
             "Authorization": f"Bearer {self.api_key}",
         }
 
-        max_retries = int(os.environ.get("BHARATGEN_MAX_RETRIES", "5"))
+        max_retries = int(os.environ.get("BHARATGEN_MAX_RETRIES", "1"))
+        http_timeout = float(os.environ.get("BHARATGEN_HTTP_TIMEOUT", "4.0"))
         resp_obj: Any = None
         last_err: Exception | None = None
         for attempt in range(max_retries):
             req = urllib.request.Request(self.api_url, data=encoded_body, headers=headers, method="POST")
             try:
-                with urllib.request.urlopen(req, timeout=60.0) as resp:
+                with urllib.request.urlopen(req, timeout=http_timeout) as resp:
                     resp_obj = json.loads(resp.read().decode("utf-8"))
                 break
             except urllib.error.HTTPError as exc:
@@ -248,6 +252,9 @@ class Param2EmbedClient:
                 raise last_err from exc
             except (urllib.error.URLError, TimeoutError) as exc:
                 last_err = exc
+                if "no address associated with hostname" in str(exc).lower() or "name or service not known" in str(exc).lower():
+                    self._upstream_dead = True
+                    raise RuntimeError(f"Param 2 contest host DNS offline: {exc}") from exc
                 if attempt + 1 < max_retries:
                     time.sleep(min(12.0, 1.0 * (2 ** attempt)))
                     continue

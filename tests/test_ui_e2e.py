@@ -73,10 +73,11 @@ def test_01_healthz_contract() -> None:
     code, hz = _http_get("/healthz")
     assert code == 200, f"Expected 200 from /healthz, got {code}"
     assert hz["ok"] is True, f"Unhealthy engine: {hz}"
-    assert hz.get("version") == "2.4.1", f"Expected version 2.4.1, got {hz}"
+    assert hz.get("version") == "3.0.0", f"Expected version 3.0.0, got {hz}"
     assert hz.get("samyama_version") == "1.18.0"
-    assert int(hz.get("nodes", 0)) >= 270, f"Expected >=270 nodes, got {hz}"
-    assert int(hz.get("edges", 0)) >= 460, f"Expected >=460 edges, got {hz}"
+    assert int(hz.get("nodes", 0)) >= 5900, f"Expected >=5900 nodes across 5,640-record graph, got {hz}"
+    assert int(hz.get("edges", 0)) >= 9800, f"Expected >=9800 edges across 5,640-record graph, got {hz}"
+    assert int(hz.get("public_records_4k", 0)) == 5640, f"Expected 5640 public records, got {hz}"
     assert int(hz.get("mcp_tools", 0)) == 6, f"Expected 6 MCP tools, got {hz}"
 
     # Verify hosted 7-slide PDF deck (/deck.pdf) is served inline directly by the app
@@ -100,7 +101,7 @@ def test_02_audit_zero_llm_contract() -> None:
 
 def test_03_mcp_jsonrpc_protocol() -> None:
     code, init_r = _http_post("/mcp", {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-    assert code == 200 and init_r["result"]["serverInfo"]["version"] == "2.4.1"
+    assert code == 200 and init_r["result"]["serverInfo"]["version"] == "3.0.0"
 
     code, list_r = _http_post("/mcp", {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
     tools = list_r["result"]["tools"]
@@ -388,6 +389,29 @@ def test_05_browser_ui_layout_tooltips_themes_and_flows() -> None:
         proc.wait(timeout=5)
 
 
+def test_06_live_uncached_queries_and_4k_catalog_zero_502() -> None:
+    """Chaos Gate: Verifies arbitrary uncached multilingual queries return HTTP 200 (zero 502/hang) even when event API host is offline!"""
+    # 1. Arbitrary Tamil query over 4,693 myScheme -> must return Tamil Nadu or Central scheme (HTTP 200)
+    c1, r1 = _http_post("/api/search", {"query": "தமிழ்நாட்டில் கணவரை இழந்த ஏழை விதவைப் பெண்களுக்கு மாதாந்திர ஓய்வூதியம் வழங்கும் திட்டம் எது?"})
+    assert c1 == 200 and r1.get("abstained") is False and len(r1.get("results", [])) >= 1, f"Uncached Tamil search failed: {c1} {r1}"
+
+    # 2. Direct /api/search-catalog over 4,693 myScheme schemes (Gujarati tractor subsidy)
+    c2, r2 = _http_post("/api/search-catalog", {"query": "ગુજરાતમાં ખેડૂતોને ટ્રેક્ટર ખરીદવા માટે સરકારી સબસિડી આપતી કૃષિ યોજના કઈ છે?", "top_k": 3})
+    assert c2 == 200 and r2.get("abstained") is False and r2["results"][0]["jurisdiction"] in ("Gujarat", "Central"), f"Catalog 4K search failed: {c2} {r2}"
+
+    # 3. Arbitrary uncached Hinglish MCP dispatch -> HTTP 200
+    c3, r3 = _http_post("/api/mcp-dispatch", {"query": "raaste mein chalte waqt mere gale se gold chain jhatke se snatch karke bike wala bhaag gaya, kaun si BNS dhara lagegi?"})
+    assert c3 == 200 and r3.get("abstained") is False and r3.get("selected_tool") is not None, f"Uncached MCP failed: {c3} {r3}"
+
+    # 4. Arbitrary uncached live grievance -> HTTP 200
+    c4, r4 = _http_post("/api/triage-grievance", {"text": "हमारे मोहल्ले में पीने के पानी की पाइपलाइन में गंदा नाले का पानी मिल रहा है, तुरंत ठीक कराएं।"})
+    assert c4 == 200 and r4.get("abstained") is False, f"Uncached grievance triage failed: {c4} {r4}"
+
+    # 5. Arbitrary uncached Out-of-Domain trick query -> HTTP 200 clean abstention
+    c5, r5 = _http_post("/api/search", {"query": "How do I fix a PyTorch CUDA out-of-memory error while training a Vision Transformer?"})
+    assert c5 == 200 and r5.get("abstained") is True, f"Expected clean OOD abstention on PyTorch query: {c5} {r5}"
+
+
 def main() -> None:
     tests = [
         test_01_healthz_contract,
@@ -395,6 +419,7 @@ def main() -> None:
         test_03_mcp_jsonrpc_protocol,
         test_04_ingest_external_guard,
         test_05_browser_ui_layout_tooltips_themes_and_flows,
+        test_06_live_uncached_queries_and_4k_catalog_zero_502,
     ]
     t0 = time.perf_counter()
     print(f"=== Running JanSetu-Graph v2.3 Full E2E UI & Protocol Suite against {BASE_URL} ===")

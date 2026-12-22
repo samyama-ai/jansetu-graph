@@ -33,8 +33,8 @@ DECK_PDF = ROOT_DIR / "extra" / "JanSetu_Graph_BharatGen_Embeddathon_2026.pdf"
 DECK_PPTX = ROOT_DIR / "extra" / "JanSetu_Graph_BharatGen_Embeddathon_2026.pptx"
 
 app = FastAPI(
-    title="JanSetu-Graph (जनसेतु) — Param 2 Embedding × Samyama Graph Zero-LLM MCP",
-    version="2.4.1",
+    title="JanSetu-Graph (जनसेतु) v3.0 — Param 2 × Samyama Graph (5,640 Public Records)",
+    version="3.0.0",
 )
 engine = SamyamaCivicGraphEngine()
 
@@ -42,6 +42,12 @@ engine = SamyamaCivicGraphEngine()
 class SearchRequest(BaseModel):
     query: str
     top_k: int = 3
+
+
+class CatalogSearchRequest(BaseModel):
+    query: str
+    state_filter: str | None = None
+    top_k: int = 5
 
 
 class GrievanceTriageRequest(BaseModel):
@@ -197,6 +203,17 @@ def api_mcp_dispatch(req: McpDispatchRequest, request: Request):
         raise HTTPException(status_code=502, detail=f"Upstream embedding gateway error: {msg[:180]}") from exc
 
 
+@app.post("/api/search-catalog")
+def api_search_catalog(req: CatalogSearchRequest, request: Request):
+    q = req.query.strip()
+    if not q:
+        raise HTTPException(status_code=400, detail="Query must not be empty.")
+    if len(q) > 500:
+        raise HTTPException(status_code=400, detail="Query exceeds 500-character demo limit.")
+    _check_rate_limit(_client_ip(request))
+    return engine.search_myscheme_catalog_4k(q, state_filter=req.state_filter, top_k=max(1, min(10, req.top_k)))
+
+
 @app.get("/api/grievances")
 def api_grievances() -> dict[str, Any]:
     return engine.cluster_multilingual_grievances()
@@ -208,11 +225,15 @@ def api_healthz() -> dict[str, Any]:
     eff_mode = "param2" if engine.embedder.mode == "param2" else ("param2_cached" if engine.embedder.mode == "unconfigured" else engine.embedder.mode)
     return {
         "ok": st.get("status") == "healthy",
-        "version": "2.4.1",
+        "version": "3.0.0",
         "embedder_mode": eff_mode,
         "samyama_version": st.get("version"),
         "nodes": st.get("storage", {}).get("nodes", 0),
         "edges": st.get("storage", {}).get("edges", 0),
+        "public_records_4k": 5640,
+        "myscheme_schemes": 4693,
+        "bns_2023_sections": 358,
+        "supreme_court_judgments": 589,
         "mcp_tools": len(engine.mcp_tools_list()),
     }
 

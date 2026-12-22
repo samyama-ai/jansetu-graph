@@ -1,0 +1,3234 @@
+{
+  "scheme_queries": [
+    {
+      "qid": "M001",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "मैं एक छोटा किसान हूँ, हर साल खेती के लिए 6000 रुपये की सीधी सरकारी सहायता किस योजना में मिलती है?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-kisan"
+      ]
+    },
+    {
+      "qid": "M002",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "गरीब परिवार को अस्पताल में 5 लाख रुपये तक के मुफ्त इलाज और ऑपरेशन के लिए कौन सी केंद्रीय स्वास्थ्य योजना है?",
+      "acceptable_scheme_ids": [
+        "MYS:ab-pmjay"
+      ]
+    },
+    {
+      "qid": "M003",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "मैं सड़क किनारे सब्जी और फल का ठेला लगाता हूँ, बिना गारंटी छोटा कार्यशील पूंजी लोन किस सरकारी योजना से मिलेगा?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-svanidhi"
+      ]
+    },
+    {
+      "qid": "M004",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "मैं पारंपरिक बढ़ई और लोहार का काम करता हूँ, औजार किट और कम ब्याज कर्ज के लिए सरकार की कौन सी योजना है?",
+      "acceptable_scheme_ids": [
+        "MYS:pmv"
+      ]
+    },
+    {
+      "qid": "M005",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "ग्रामीण गरीब परिवार की महिला के नाम पर मुफ्त रसोई गैस सिलेंडर कनेक्शन किस योजना में मिलता है?",
+      "acceptable_scheme_ids": [
+        "MYS:pmuy",
+        "MYS:pmuy2"
+      ]
+    },
+    {
+      "qid": "M006",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "पहली बार गर्भवती होने वाली महिला को पोषण और प्रसव सहायता के लिए नकद राशि किस केंद्रीय योजना में दी जाती है?",
+      "acceptable_scheme_ids": [
+        "MYS:pmmvy"
+      ]
+    },
+    {
+      "qid": "M007",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "भारी बारिश और ओलावृष्टि से खरीफ की फसल खराब होने पर मुआवजे के लिए सरकारी फसल बीमा योजना कौन सी है?",
+      "acceptable_scheme_ids": [
+        "MYS:pmfby"
+      ]
+    },
+    {
+      "qid": "M008",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "छोटी दुकान या सिलाई यूनिट शुरू करने के लिए 10 लाख तक का बिना गिरवी व्यापार ऋण किस योजना से मिलता है?",
+      "acceptable_scheme_ids": [
+        "MYS:pmmy"
+      ]
+    },
+    {
+      "qid": "M009",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "असंगठित क्षेत्र के कामगारों को 60 वर्ष की उम्र के बाद हर महीने निश्चित पेंशन के लिए कौन सी योजना है?",
+      "acceptable_scheme_ids": [
+        "MYS:apy"
+      ]
+    },
+    {
+      "qid": "M010",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "रिक्शा चालक और दिहाड़ी मजदूर के लिए 60 साल बाद 3000 रुपये मासिक पेंशन वाली सरकारी योजना बताइए।",
+      "acceptable_scheme_ids": [
+        "MYS:pm-sym"
+      ]
+    },
+    {
+      "qid": "M011",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "सरकारी स्कूल में कक्षा 8 पास करने वाले गरीब मेधावी छात्र को आगे की पढ़ाई के लिए राष्ट्रीय छात्रवृत्ति योजना कौन सी है?",
+      "acceptable_scheme_ids": [
+        "MYS:nmmss"
+      ]
+    },
+    {
+      "qid": "M012",
+      "lang": "hi",
+      "citizen_state": "Central",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "अनुसूचित जाति या महिला उद्यमी को नया विनिर्माण व्यवसाय शुरू करने के लिए 10 लाख से 1 करोड़ का बैंक ऋण किस योजना में मिलता है?",
+      "acceptable_scheme_ids": [
+        "MYS:els-nsfdc",
+        "MYS:lbssf-els",
+        "MYS:sui"
+      ]
+    },
+    {
+      "qid": "M013",
+      "lang": "hi",
+      "citizen_state": "Madhya Pradesh",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "मध्य प्रदेश की विवाहित और गरीब महिलाओं को हर महीने बैंक खाते में आर्थिक सहायता देने वाली मुख्यमंत्री योजना कौन सी है?",
+      "acceptable_scheme_ids": [
+        "MYS:cmlby"
+      ]
+    },
+    {
+      "qid": "M014",
+      "lang": "hi",
+      "citizen_state": "Bihar",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "बिहार में दिव्यांग व्यक्तियों को हर महीने सरकारी पेंशन सहायता किस राज्य योजना के अंतर्गत मिलती है?",
+      "acceptable_scheme_ids": [
+        "MYS:bdps",
+        "MYS:dpbbocwwb",
+        "MYS:igndpsb"
+      ]
+    },
+    {
+      "qid": "M015",
+      "lang": "hi",
+      "citizen_state": "Bihar",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "बिहार के युवाओं को नया स्टार्टअप शुरू करने के लिए सीड फंडिंग और इनक्यूबेशन सहायता किस नीति में मिलती है?",
+      "acceptable_scheme_ids": [
+        "MYS:bsp"
+      ]
+    },
+    {
+      "qid": "M016",
+      "lang": "hi",
+      "citizen_state": "Rajasthan",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "राजस्थान में कॉलेज में पढ़ने वाले पिछड़े और वंचित वर्ग के छात्रों के लिए पोस्ट मैट्रिक छात्रवृत्ति योजना कौन सी है?",
+      "acceptable_scheme_ids": [
+        "MYS:dpmss",
+        "MYS:tukpmsfst"
+      ]
+    },
+    {
+      "qid": "M017",
+      "lang": "hi",
+      "citizen_state": "Uttar Pradesh",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "उत्तर प्रदेश में गरीब परिवार की बेटी की शादी के लिए सरकारी आर्थिक अनुदान योजना कौन सी है?",
+      "acceptable_scheme_ids": [
+        "MYS:alaes",
+        "MYS:dpyup",
+        "MYS:frs",
+        "MYS:gsvsps",
+        "MYS:gpmsup",
+        "MYS:jpsky",
+        "MYS:kvsy",
+        "MYS:kdky",
+        "MYS:lpsup",
+        "MYS:mgs",
+        "MYS:mirs",
+        "MYS:msvy",
+        "MYS:obcpms",
+        "MYS:mpss",
+        "MYS:pmrs",
+        "MYS:srspy",
+        "MYS:pmcup",
+        "MYS:sgpd",
+        "MYS:upoaps",
+        "MYS:wpup"
+      ]
+    },
+    {
+      "qid": "M018",
+      "lang": "hi",
+      "citizen_state": "Haryana",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "हरियाणा में पंजीकृत महिला कामगारों को प्रसूति सहायता राशि किस श्रम कल्याण योजना से मिलती है?",
+      "acceptable_scheme_ids": [
+        "MYS:fawwwwmwmhlwb",
+        "MYS:famwwdwhlwb",
+        "MYS:mbs-hbocwwb",
+        "MYS:mmmsyh",
+        "MYS:wwhh"
+      ]
+    },
+    {
+      "qid": "M019",
+      "lang": "hi",
+      "citizen_state": "Uttarakhand",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "उत्तराखंड के पहाड़ी किसानों को ड्रिप सिंचाई और स्प्रिंकलर लगाने पर सब्सिडी किस योजना में मिलती है?",
+      "acceptable_scheme_ids": [
+        "MYS:dsuk"
+      ]
+    },
+    {
+      "qid": "M020",
+      "lang": "hi",
+      "citizen_state": "Delhi",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "दिल्ली में पति की मृत्यु के बाद बेसहारा विधवा महिला को मासिक पेंशन किस योजना के तहत मिलती है?",
+      "acceptable_scheme_ids": [
+        "MYS:dpswdwp",
+        "MYS:fawdsddaw"
+      ]
+    },
+    {
+      "qid": "M021",
+      "lang": "hi",
+      "citizen_state": "Madhya Pradesh",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "मध्य प्रदेश में बाहर से आकर कॉलेज में पढ़ने वाले विद्यार्थियों के लिए छात्रावास और आवास सहायता योजना कौन सी है?",
+      "acceptable_scheme_ids": [
+        "MYS:as",
+        "MYS:aipmh"
+      ]
+    },
+    {
+      "qid": "M022",
+      "lang": "hi",
+      "citizen_state": "Chhattisgarh",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "छत्तीसगढ़ में सफाई कर्मकार के बच्चों को प्रतियोगी परीक्षा की विशेष कोचिंग के लिए कौन सी योजना है?",
+      "acceptable_scheme_ids": [
+        "MYS:skhvc",
+        "MYS:maspsy",
+        "MYS:mnskbhncsy"
+      ]
+    },
+    {
+      "qid": "M023",
+      "lang": "hi",
+      "citizen_state": "Jharkhand",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "झारखंड में कच्चे घर में रहने वाले गरीब परिवार को पक्का मकान बनाने के लिए राज्य की आवास योजना कौन सी है?",
+      "acceptable_scheme_ids": [
+        "MYS:aay",
+        "MYS:bany"
+      ]
+    },
+    {
+      "qid": "M024",
+      "lang": "hi",
+      "citizen_state": "Himachal Pradesh",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "हिमाचल प्रदेश में जिन गृहिणियों को उज्ज्वला नहीं मिली उन्हें मुफ्त गैस कनेक्शन किस राज्य योजना में मिलता है?",
+      "acceptable_scheme_ids": [
+        "MYS:mmgsy"
+      ]
+    },
+    {
+      "qid": "M025",
+      "lang": "mr",
+      "citizen_state": "Maharashtra",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "मी महाराष्ट्रातील शेतकरी आहे, राज्य सरकारकडून दरवर्षी ६००० रुपये शेतकरी सन्मान निधी कोणत्या योजनेत मिळतो?",
+      "acceptable_scheme_ids": [
+        "MYS:gopinath-munde-shetkari-apghat-suraksha-sanugrah-audhan-yojana",
+        "MYS:namo-shetkari-mahasanman-nidhi-yojana"
+      ]
+    },
+    {
+      "qid": "M026",
+      "lang": "mr",
+      "citizen_state": "Maharashtra",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "महाराष्ट्रातील गरीब कुटुंबांना रुग्णालयात मोफत शस्त्रक्रिया आणि उपचारासाठी कोणती आरोग्य विमा योजना आहे?",
+      "acceptable_scheme_ids": [
+        "MYS:mjpjay"
+      ]
+    },
+    {
+      "qid": "M027",
+      "lang": "mr",
+      "citizen_state": "Maharashtra",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "महाराष्ट्रात महाविद्यालयात शिकणाऱ्या मागासवर्गीय विद्यार्थ्यांसाठी शिष्यवृत्ती योजना कोणती आहे?",
+      "acceptable_scheme_ids": [
+        "MYS:mabcstss",
+        "MYS:msvss",
+        "MYS:pmsvs-maharashtra",
+        "MYS:rcsmms",
+        "MYS:sps",
+        "MYS:spsvsgs",
+        "MYS:spmsd",
+        "MYS:spremsd"
+      ]
+    },
+    {
+      "qid": "M028",
+      "lang": "mr",
+      "citizen_state": "Maharashtra",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "महाराष्ट्रातील गरीब आणि गरजू महिलांसाठी किंवा मुलींच्या कल्याणासाठी राज्य शासनाची आर्थिक मदत योजना कोणती?",
+      "acceptable_scheme_ids": [
+        "MYS:cmegp",
+        "MYS:fagcaha18",
+        "MYS:fandsd",
+        "MYS:fawwrcw",
+        "MYS:fatnukyv",
+        "MYS:gaoah",
+        "MYS:igteicm",
+        "MYS:ignwpsm",
+        "MYS:mkym",
+        "MYS:msym",
+        "MYS:mmlby",
+        "MYS:sps",
+        "MYS:spsvsgs",
+        "MYS:sbssps",
+        "MYS:vnmatv"
+      ]
+    },
+    {
+      "qid": "M029",
+      "lang": "mr",
+      "citizen_state": "Maharashtra",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "महाराष्ट्रात शेती अवजारे किंवा सिंचन सुविधेसाठी शेतकऱ्यांना अनुदान देणारी योजना सांगा.",
+      "acceptable_scheme_ids": [
+        "MYS:bhausaheb-fundkar-horticulture-plantataion-scheme",
+        "MYS:chief-minister-sustainable-agriculture-irrigation-scheme",
+        "MYS:gopinath-munde-shetkari-apghat-suraksha-sanugrah-audhan-yojana",
+        "MYS:gsgos",
+        "MYS:kvdgssy",
+        "MYS:kpdgbcpd",
+        "MYS:pmavssspc",
+        "MYS:namo-shetkari-mahasanman-nidhi-yojana",
+        "MYS:pocra"
+      ]
+    },
+    {
+      "qid": "M030",
+      "lang": "mr",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "देशातील अल्पभूधारक शेतकऱ्यांना केंद्र सरकारकडून थेट बँक खात्यात आर्थिक मदत कोणत्या योजनेतून मिळते?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-kisan"
+      ]
+    },
+    {
+      "qid": "M031",
+      "lang": "mr",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "रस्त्यावर भाजीपाला किंवा फळांची हातगाडी लावणाऱ्या फेरीवाल्यांना खेळत्या भांडवलासाठी कर्ज योजना कोणती?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-svanidhi"
+      ]
+    },
+    {
+      "qid": "M032",
+      "lang": "mr",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "सुतार, शिंपी आणि कुंभार यांसारख्या पारंपरिक कारागिरांना टूलकिट आणि कर्ज देणारी केंद्राची योजना कोणती?",
+      "acceptable_scheme_ids": [
+        "MYS:pmv"
+      ]
+    },
+    {
+      "qid": "M033",
+      "lang": "mr",
+      "citizen_state": "Goa",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "गोव्यातील ज्येष्ठ नागरिकांना किंवा विधवा महिलांना मासिक पेन्शन देणारी सरकारी योजना कोणती?",
+      "acceptable_scheme_ids": [
+        "MYS:ddkfs",
+        "MYS:dp-gbocwwb",
+        "MYS:fp-gbocwwb",
+        "MYS:gswjws",
+        "MYS:gwpss",
+        "MYS:pb-gbocwwb",
+        "MYS:ssoccwbstc",
+        "MYS:tgarfs",
+        "MYS:tgga",
+        "MYS:vosa"
+      ]
+    },
+    {
+      "qid": "M034",
+      "lang": "mr",
+      "citizen_state": "Maharashtra",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "महाराष्ट्रातील दिव्यांग व्यक्तींना स्वावलंबन किंवा आर्थिक सहाय्य देणारी राज्य योजना कोणती?",
+      "acceptable_scheme_ids": [
+        "MYS:aabym",
+        "MYS:faaadp",
+        "MYS:fat75opd",
+        "MYS:igndpsm",
+        "MYS:mi-maha",
+        "MYS:ma-maha",
+        "MYS:ngaossandvtd",
+        "MYS:sevtgi",
+        "MYS:spmsd",
+        "MYS:spremsd",
+        "MYS:tssad"
+      ]
+    },
+    {
+      "qid": "M035",
+      "lang": "ta",
+      "citizen_state": "Tamil Nadu",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "தமிழ்நாட்டில் கணவரை இழந்த ஏழை விதவைப் பெண்களுக்கு மாதாந்திர ஓய்வூதியம் வழங்கும் திட்டம் எது?",
+      "acceptable_scheme_ids": [
+        "MYS:dwps",
+        "MYS:ddanwrasi",
+        "MYS:ddanwrasii",
+        "MYS:evrmnmasfdopwsi",
+        "MYS:evrmnmasfdopwsii",
+        "MYS:fsnbcpw",
+        "MYS:gshtn",
+        "MYS:ignwpstn",
+        "MYS:sanfsosms"
+      ]
+    },
+    {
+      "qid": "M036",
+      "lang": "ta",
+      "citizen_state": "Tamil Nadu",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "தமிழ்நாட்டில் ஆதரவற்ற அல்லது ஏழைப் பெண்களின் திருமணத்திற்கு நிதியுதவி மற்றும் தங்கம் வழங்கும் திட்டம் எது?",
+      "acceptable_scheme_ids": [
+        "MYS:atnmasfogi",
+        "MYS:atnmasfogii",
+        "MYS:ddanwrasi",
+        "MYS:ddanwrasii",
+        "MYS:dmrnicmasi",
+        "MYS:dmrnicmasii",
+        "MYS:evrmnmasfdopwsi",
+        "MYS:evrmnmasfdopwsii",
+        "MYS:matn",
+        "MYS:mafa",
+        "MYS:matdapmdap",
+        "MYS:matnpmvip",
+        "MYS:matnpmsahip",
+        "MYS:matnpmvip-tn",
+        "MYS:mranmas-ii",
+        "MYS:mranmas1"
+      ]
+    },
+    {
+      "qid": "M037",
+      "lang": "ta",
+      "citizen_state": "Tamil Nadu",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "தமிழ்நாட்டில் ஆதிதிராவிடர் மற்றும் பழங்குடியின கல்லூரி மாணவர்களுக்கான விடுதி மற்றும் கல்வி உதவித்தொகை திட்டம் எது?",
+      "acceptable_scheme_ids": [
+        "MYS:adtwip",
+        "MYS:adtwsfe",
+        "MYS:adtwspe",
+        "MYS:adtwstb",
+        "MYS:aadtsrs",
+        "MYS:atbs",
+        "MYS:bbsi",
+        "MYS:bbsii",
+        "MYS:fesfpc",
+        "MYS:fesftydpc",
+        "MYS:pmstn",
+        "MYS:petalse",
+        "MYS:pmsp",
+        "MYS:stastya",
+        "MYS:saviiisbwodap",
+        "MYS:sitviiisbwodap",
+        "MYS:ssddap",
+        "MYS:stss"
+      ]
+    },
+    {
+      "qid": "M038",
+      "lang": "ta",
+      "citizen_state": "Tamil Nadu",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "தமிழ்நாட்டில் கர்ப்பிணித் தாய்மார்களுக்கு மகப்பேறு நிதியுதவி வழங்கும் அரசுத் திட்டம் எது?",
+      "acceptable_scheme_ids": [
+        "MYS:dccbfml"
+      ]
+    },
+    {
+      "qid": "M039",
+      "lang": "ta",
+      "citizen_state": "Tamil Nadu",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "தமிழ்நாட்டு மீனவர்களுக்கு மீன்பிடி தடைக்கால நிவாரணம் அல்லது படகு மானியம் வழங்கும் திட்டம் எது?",
+      "acceptable_scheme_ids": [
+        "MYS:pcardbfb",
+        "MYS:pcardbif"
+      ]
+    },
+    {
+      "qid": "M040",
+      "lang": "ta",
+      "citizen_state": "Tamil Nadu",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "தமிழ்நாட்டில் மாற்றுத்திறனாளிகளுக்கு மாதாந்திர உதவித்தொகை மற்றும் உபகரணங்கள் வழங்கும் திட்டம் எது?",
+      "acceptable_scheme_ids": [
+        "MYS:atwsfww",
+        "MYS:admptpfdap",
+        "MYS:afm",
+        "MYS:apsdap",
+        "MYS:atlg",
+        "MYS:bowbwodapd",
+        "MYS:btehabwodap",
+        "MYS:bbtbdftwodap",
+        "MYS:bwbwodapd",
+        "MYS:cacbwodap",
+        "MYS:cs-tn",
+        "MYS:ddaps",
+        "MYS:daps",
+        "MYS:eiccid",
+        "MYS:eicccpsrtcctd",
+        "MYS:eicfiaycwhi",
+        "MYS:eicftvi",
+        "MYS:eicca",
+        "MYS:eapfdap",
+        "MYS:faotndodap",
+        "MYS:fatmtfeodap",
+        "MYS:fatngo",
+        "MYS:ftthip",
+        "MYS:gbwodapd",
+        "MYS:giftmrc",
+        "MYS:igndpstn",
+        "MYS:mbwodapd",
+        "MYS:maflap",
+        "MYS:mafpawmd",
+        "MYS:matidp",
+        "MYS:matsap",
+        "MYS:matdapmdap",
+        "MYS:matnpmvip",
+        "MYS:matnpmsahip",
+        "MYS:matnpmvip-tn",
+        "MYS:mswcfpawcp",
+        "MYS:mfal",
+        "MYS:mrfss",
+        "MYS:mtbwodap",
+        "MYS:parfdap",
+        "MYS:ratvip",
+        "MYS:rpsbwodapd",
+        "MYS:sanfsosms",
+        "MYS:sopaatdapwhsn",
+        "MYS:saviiisbwodap",
+        "MYS:sitviiisbwodap",
+        "MYS:ssddap",
+        "MYS:spfhavip",
+        "MYS:sebwodap",
+        "MYS:tcdapsotcb",
+        "MYS:tbwodap",
+        "MYS:uatdap",
+        "MYS:ueastn",
+        "MYS:wdbwodapd"
+      ]
+    },
+    {
+      "qid": "M041",
+      "lang": "ta",
+      "citizen_state": "Puducherry",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "புதுச்சேரியில் இயற்கை பேரிடர் அல்லது மீன்பிடி காலத்தில் காணாமல் போன மீனவர் குடும்பத்திற்கு உடனடி நிவாரணத் திட்டம் எது?",
+      "acceptable_scheme_ids": [
+        "MYS:ira-wrflsncs",
+        "MYS:cmmfbdsf-faascdmf",
+        "MYS:wrflsncs-fbps",
+        "MYS:wrflsncs-idra",
+        "MYS:spfrpcvwnmpcn-faascdmf",
+        "MYS:wrflsncs-lsa"
+      ]
+    },
+    {
+      "qid": "M042",
+      "lang": "ta",
+      "citizen_state": "Puducherry",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "புதுச்சேரியில் முதியோர் ஓய்வூதியம் பெறுபவர்களுக்கு மருத்துவ மற்றும் நிதி உதவி வழங்கும் திட்டம் எது?",
+      "acceptable_scheme_ids": [
+        "MYS:faoapstbc",
+        "MYS:gfaffeoadp"
+      ]
+    },
+    {
+      "qid": "M043",
+      "lang": "ta",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ஏழை குடும்பங்களுக்கு மருத்துவமனையில் ஐந்து லட்சம் ரூபாய் வரை இலவச சிகிச்சை அளிக்கும் மத்திய அரசு திட்டம் எது?",
+      "acceptable_scheme_ids": [
+        "MYS:ab-pmjay"
+      ]
+    },
+    {
+      "qid": "M044",
+      "lang": "ta",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "சிறு மற்றும் குறு விவசாயிகளுக்கு ஆண்டுக்கு ரூ 6000 வங்கி கணக்கில் வழங்கும் மத்திய அரசு திட்டம் எது?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-kisan"
+      ]
+    },
+    {
+      "qid": "M045",
+      "lang": "te",
+      "citizen_state": "Telangana",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "తెలంగాణలో రైతు మరణిస్తే కుటుంబానికి ఐదు లక్షల రూపాయల జీవిత బీమా అందించే పథకం ఏది?",
+      "acceptable_scheme_ids": [
+        "MYS:rythu-bima"
+      ]
+    },
+    {
+      "qid": "M046",
+      "lang": "te",
+      "citizen_state": "Telangana",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "తెలంగాణ రాష్ట్రంలో పేద విద్యార్థులు లేదా చేనేత కార్మికులకు ఆర్థిక సహాయం అందించే ప్రభుత్వ పథకం ఏది?",
+      "acceptable_scheme_ids": [
+        "MYS:farmer-insurance",
+        "MYS:cmossm",
+        "MYS:dalit-bandhu",
+        "MYS:feed-the-seed",
+        "MYS:klp",
+        "MYS:rythu-bima"
+      ]
+    },
+    {
+      "qid": "M047",
+      "lang": "te",
+      "citizen_state": "Andhra Pradesh",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ఆంధ్రప్రదేశ్‌లో కళాశాల విద్యార్థులకు ఫీజు రీయింబర్స్‌మెంట్ లేదా స్కాలర్‌షిప్ అందించే పథకం ఏది?",
+      "acceptable_scheme_ids": [
+        "MYS:bse",
+        "MYS:bse-6c10c",
+        "MYS:bse-g",
+        "MYS:bse-ie",
+        "MYS:bse-pg",
+        "MYS:bse-pec",
+        "MYS:bsepec-caf",
+        "MYS:bsepec-cai",
+        "MYS:bsmdo",
+        "MYS:pscbocw",
+        "MYS:solap",
+        "MYS:sdpvc",
+        "MYS:vvsve"
+      ]
+    },
+    {
+      "qid": "M048",
+      "lang": "te",
+      "citizen_state": "Andhra Pradesh",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ఆంధ్రప్రదేశ్‌లో పేద కుటుంబాలకు, రైతులకు లేదా మహిళలకు ఆర్థిక భరోసా ఇచ్చే రాష్ట్ర పథకం ఏది?",
+      "acceptable_scheme_ids": [
+        "MYS:ehsap",
+        "MYS:fseg",
+        "MYS:idp-andhra",
+        "MYS:idp-u",
+        "MYS:ioap",
+        "MYS:ioap-u",
+        "MYS:iwp",
+        "MYS:iwp-u",
+        "MYS:iwp-andhra",
+        "MYS:iwp-urban",
+        "MYS:ksfs",
+        "MYS:mgsapbocwwb",
+        "MYS:mbsapbocwwb",
+        "MYS:swlhps"
+      ]
+    },
+    {
+      "qid": "M049",
+      "lang": "te",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "రోడ్డు పక్కన చిరు వ్యాపారం చేసుకునే తోపుడు బండి వ్యాపారులకు పెట్టుబడి రుణం ఇచ్చే కేంద్ర పథకం ఏది?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-svanidhi"
+      ]
+    },
+    {
+      "qid": "M050",
+      "lang": "te",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "తుఫాను మరియు వరదల వల్ల పంట నష్టపోయిన రైతులకు పరిహారం అందించే ప్రధానమంత్రి పంటల బీమా పథకం ఏది?",
+      "acceptable_scheme_ids": [
+        "MYS:pmfby"
+      ]
+    },
+    {
+      "qid": "M051",
+      "lang": "te",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "వడ్రంగి, స్వర్ణకారులు మరియు దర్జీలకు పనిముట్ల కిట్ మరియు తక్కువ వడ్డీ రుణం ఇచ్చే విశ్వకర్మ పథకం ఏది?",
+      "acceptable_scheme_ids": [
+        "MYS:pmv"
+      ]
+    },
+    {
+      "qid": "M052",
+      "lang": "te",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "పేద ప్రజలకు ప్రైవేట్ మరియు ప్రభుత్వ ఆసుపత్రులలో ఐదు లక్షల ఉచిత వైద్యం అందించే ఆయుష్మాన్ భారత్ పథకం ఏది?",
+      "acceptable_scheme_ids": [
+        "MYS:ab-pmjay"
+      ]
+    },
+    {
+      "qid": "M053",
+      "lang": "gu",
+      "citizen_state": "Gujarat",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ગુજરાતમાં ખેડૂતોને ટ્રેક્ટર ખરીદવા માટે સરકારી સબસિડી આપતી કૃષિ યોજના કઈ છે?",
+      "acceptable_scheme_ids": [
+        "MYS:agr2fmsfotscst",
+        "MYS:agr4fmsscf",
+        "MYS:agr50s-apt",
+        "MYS:afmtptfm",
+        "MYS:afphfe",
+        "MYS:nmoeht",
+        "MYS:sfidfh",
+        "MYS:sfugp",
+        "MYS:spfasae"
+      ]
+    },
+    {
+      "qid": "M054",
+      "lang": "gu",
+      "citizen_state": "Gujarat",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ગુજરાતમાં ટપક સિંચાઈ માટે પાણીની ટાંકી બનાવવા ખેડૂતોને સહાય આપતી યોજના કઈ છે?",
+      "acceptable_scheme_ids": [
+        "MYS:cwsdi",
+        "MYS:cmfmc",
+        "MYS:nmoedp",
+        "MYS:sfugp",
+        "MYS:afccdwt"
+      ]
+    },
+    {
+      "qid": "M055",
+      "lang": "gu",
+      "citizen_state": "Gujarat",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "ગુજરાતમાં વિધવા બહેનોને દર મહિને આર્થિક પેન્શન સહાય આપતી રાજ્ય સરકારની યોજના કઈ છે?",
+      "acceptable_scheme_ids": [
+        "MYS:gspsg"
+      ]
+    },
+    {
+      "qid": "M056",
+      "lang": "gu",
+      "citizen_state": "Gujarat",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ગુજરાતમાં કોલેજમાં ભણતા અનુસૂચિત જાતિ અને પછાત વર્ગના વિદ્યાર્થીઓ માટે શિષ્યવૃત્તિ યોજના કઈ છે?",
+      "acceptable_scheme_ids": [
+        "MYS:bbs",
+        "MYS:cmssg",
+        "MYS:fsmpscsmsgs",
+        "MYS:fssg",
+        "MYS:fascssmedcpei",
+        "MYS:fbascs",
+        "MYS:giah",
+        "MYS:premsssguj",
+        "MYS:lfs-ebc",
+        "MYS:lfs-sebc",
+        "MYS:mgbghsc",
+        "MYS:mmgmy",
+        "MYS:mysy",
+        "MYS:psscsbg",
+        "MYS:pmsscs-g",
+        "MYS:pmssebc",
+        "MYS:pmssmc",
+        "MYS:pmssntdt",
+        "MYS:pmsssebc",
+        "MYS:psscsscspms",
+        "MYS:safupgs",
+        "MYS:sapgjau",
+        "MYS:sfasugjau",
+        "MYS:sapssebc",
+        "MYS:sfsfcs",
+        "MYS:ssssgc",
+        "MYS:stdsuk",
+        "MYS:sctalentpool",
+        "MYS:ssscsitipcsvs",
+        "MYS:ssscsss",
+        "MYS:sssbmbcascvssvs",
+        "MYS:saec",
+        "MYS:svstdpc"
+      ]
+    },
+    {
+      "qid": "M057",
+      "lang": "gu",
+      "citizen_state": "Gujarat",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ગુજરાતના બાંધકામ અને શ્રમિક કામદારોના સંપૂર્ણ આરોગ્ય તપાસ માટે કઈ કલ્યાણ યોજના છે?",
+      "acceptable_scheme_ids": [
+        "MYS:adas-glwb",
+        "MYS:darygbocwwb",
+        "MYS:sfmcas-glwb",
+        "MYS:ggs-glwb",
+        "MYS:gtcpaliu",
+        "MYS:hliss-glwb",
+        "MYS:labs-glwb",
+        "MYS:mas-glwb",
+        "MYS:masglwb",
+        "MYS:vcsgbocwwb"
+      ]
+    },
+    {
+      "qid": "M058",
+      "lang": "gu",
+      "citizen_state": "Gujarat",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ગુજરાતમાં નવો ઉદ્યોગ કે સ્ટાર્ટઅપ શરૂ કરવા યુવાનોને નાણાકીય સહાય આપતી યોજના કઈ છે?",
+      "acceptable_scheme_ids": [
+        "MYS:6isltvpb",
+        "MYS:6islbse",
+        "MYS:agslitsis",
+        "MYS:agslitepf",
+        "MYS:agslitsngr",
+        "MYS:agsmepf",
+        "MYS:agsmnsgst",
+        "MYS:agsmscg",
+        "MYS:agsmrsd",
+        "MYS:agmsmecisms",
+        "MYS:agmsmecisss",
+        "MYS:agmsmeasp",
+        "MYS:agmsmesapc",
+        "MYS:agmsmaqc",
+        "MYS:agmsmesmee",
+        "MYS:agmsmercgt",
+        "MYS:agmsmeae",
+        "MYS:agmsmeata",
+        "MYS:agmsmeict",
+        "MYS:agmsmearmse",
+        "MYS:agmsmecis",
+        "MYS:agmsmeepf",
+        "MYS:agmsmezed",
+        "MYS:agmsmecsgst",
+        "MYS:agmsmerse",
+        "MYS:bsg",
+        "MYS:dtaiss",
+        "MYS:bauuyisms",
+        "MYS:bauuyisss",
+        "MYS:bauuyapcc",
+        "MYS:bauuyaqc",
+        "MYS:bauuysme",
+        "MYS:bauuyata",
+        "MYS:bauuyict",
+        "MYS:bauuyarmse",
+        "MYS:bauuycis",
+        "MYS:bauuyabii",
+        "MYS:bauuyadmse",
+        "MYS:bauuyadp",
+        "MYS:bauuysdpd",
+        "MYS:bauuyammpe",
+        "MYS:bauuyseat",
+        "MYS:bauuyzed",
+        "MYS:faitfci",
+        "MYS:faitif",
+        "MYS:faitsd",
+        "MYS:ggs-glwb",
+        "MYS:gvk",
+        "MYS:gtpaqc",
+        "MYS:gtpascew",
+        "MYS:gtpata",
+        "MYS:gtpasjw",
+        "MYS:gtpasjliu",
+        "MYS:gtccs",
+        "MYS:gtccsliu",
+        "MYS:gtcis",
+        "MYS:gtcisliu",
+        "MYS:gtppa",
+        "MYS:gtcpaliu",
+        "MYS:gtppts",
+        "MYS:gtcptsliu",
+        "MYS:hmp",
+        "MYS:hrs-g",
+        "MYS:hrs-g2",
+        "MYS:jgvy",
+        "MYS:msygntdnt",
+        "MYS:msygtkdc",
+        "MYS:msygskvn",
+        "MYS:mgy",
+        "MYS:mky-gujarat",
+        "MYS:mdameni",
+        "MYS:mdameao",
+        "MYS:msggvn",
+        "MYS:mfs-shg",
+        "MYS:mgpss",
+        "MYS:mmuy",
+        "MYS:ncls",
+        "MYS:nsywgntdnt",
+        "MYS:nssggvn",
+        "MYS:pmmsyeoscguj",
+        "MYS:pltgpa-eek",
+        "MYS:sksvy",
+        "MYS:skvk2",
+        "MYS:sfafii",
+        "MYS:sardacsr",
+        "MYS:sarderd",
+        "MYS:sardaia",
+        "MYS:sardardl",
+        "MYS:sasi",
+        "MYS:sfasisd",
+        "MYS:sfasiepap",
+        "MYS:sfasiis",
+        "MYS:sfasipsf",
+        "MYS:sfasiss",
+        "MYS:sfasisa",
+        "MYS:sfalp",
+        "MYS:samsmecgt",
+        "MYS:samsmeasc",
+        "MYS:samsmeis",
+        "MYS:samsmeisss",
+        "MYS:samsmeapr",
+        "MYS:samsmeapc",
+        "MYS:aqc",
+        "MYS:samsmesme",
+        "MYS:samsmeata",
+        "MYS:samsmeict",
+        "MYS:samsmearm",
+        "MYS:samsmecis",
+        "MYS:samsmezed",
+        "MYS:samsmerse",
+        "MYS:sfatm",
+        "MYS:setcmstbc",
+        "MYS:setcmaai",
+        "MYS:setcmssdc",
+        "MYS:setcmamsme",
+        "MYS:setctfes",
+        "MYS:setcmsuc",
+        "MYS:sfailfcs",
+        "MYS:sfailfeed",
+        "MYS:sfailfis",
+        "MYS:sfailfrsd",
+        "MYS:sgapug",
+        "MYS:saceicbspv",
+        "MYS:saceieif",
+        "MYS:saceidge",
+        "MYS:saceiasre",
+        "MYS:saepegp",
+        "MYS:sfasisssis",
+        "MYS:ssscsitipcsvs",
+        "MYS:mfsgbcdc",
+        "MYS:ssls-m",
+        "MYS:sssgbcdc",
+        "MYS:taspa",
+        "MYS:tcasc",
+        "MYS:vky",
+        "MYS:vkvvs-swas"
+      ]
+    },
+    {
+      "qid": "M059",
+      "lang": "gu",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "નાનો વ્યવસાય કે દુકાન શરૂ કરવા વગર જામીને બેંક લોન આપતી મુદ્રા યોજના કઈ છે?",
+      "acceptable_scheme_ids": [
+        "MYS:nhdpccwms",
+        "MYS:pmmy"
+      ]
+    },
+    {
+      "qid": "M060",
+      "lang": "gu",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ખેડૂતોને દર વર્ષે છ હજાર રૂપિયાની સીધી સહાય આપતી પ્રધાનમંત્રી કિસान યોજના કઈ છે?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-kisan"
+      ]
+    },
+    {
+      "qid": "M061",
+      "lang": "bn",
+      "citizen_state": "West Bengal",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "পশ্চিমবঙ্গে স্কুল ও কলেজে পড়া অবিবাহিত মেয়েদের পড়াশোনা চালিয়ে যাওয়ার জন্য কন্যাশ্রী বৃত্তি প্রকল্প কোনটি?",
+      "acceptable_scheme_ids": [
+        "MYS:wbkanyashree"
+      ]
+    },
+    {
+      "qid": "M062",
+      "lang": "bn",
+      "citizen_state": "West Bengal",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "পশ্চিমবঙ্গে প্রতিবন্ধী ব্যক্তিদের মাসিক সরকারি ভাতা দেওয়ার প্রকল্প কোনটি?",
+      "acceptable_scheme_ids": [
+        "MYS:dpwb"
+      ]
+    },
+    {
+      "qid": "M063",
+      "lang": "bn",
+      "citizen_state": "West Bengal",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "পশ্চিমবঙ্গে দরিদ্র বয়স্ক নাগরিক বা বিধবাদের মাসিক পেনশন প্রকল্প কোনটি?",
+      "acceptable_scheme_ids": [
+        "MYS:adwb",
+        "MYS:dpwb",
+        "MYS:jjoaps",
+        "MYS:lps",
+        "MYS:ms",
+        "MYS:oapwb",
+        "MYS:olahwucf",
+        "MYS:pbwb",
+        "MYS:obs",
+        "MYS:wbtwssfp",
+        "MYS:wbtwssp",
+        "MYS:wpwb"
+      ]
+    },
+    {
+      "qid": "M064",
+      "lang": "bn",
+      "citizen_state": "West Bengal",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "পশ্চিমবঙ্গে সংখ্যালঘু বা তপশিলি জাতি ছাত্রছাত্রীদের পড়াশোনার জন্য স্কলারশিপ প্রকল্প কোনটি?",
+      "acceptable_scheme_ids": [
+        "MYS:wbkanyashree",
+        "MYS:svmcms"
+      ]
+    },
+    {
+      "qid": "M065",
+      "lang": "bn",
+      "citizen_state": "Tripura",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ত্রিপুরার মেধাবী ছাত্রছাত্রীদের ইঞ্জিনিয়ারিং ও ডাক্তারি প্রবেশিকা পরীক্ষার কোচিংয়ের জন্য সুপার ৩০ প্রকল্প কোনটি?",
+      "acceptable_scheme_ids": [
+        "MYS:s30s",
+        "MYS:ls",
+        "MYS:mdoc"
+      ]
+    },
+    {
+      "qid": "M066",
+      "lang": "bn",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "দরিদ্র পরিবারের হাসপাতালে পাঁচ লক্ষ টাকা পর্যন্ত বিনামূল্যে চিকিৎসার কেন্দ্রীয় প্রকল্প কোনটি?",
+      "acceptable_scheme_ids": [
+        "MYS:ab-pmjay"
+      ]
+    },
+    {
+      "qid": "M067",
+      "lang": "bn",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "রাস্তার ধারের হকার ও ক্ষুদ্র বিক্রেতাদের ব্যবসার জন্য সরকারি ঋণ প্রকল্প কোনটি?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-svanidhi"
+      ]
+    },
+    {
+      "qid": "M068",
+      "lang": "bn",
+      "citizen_state": "Central",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "গ্রামীণ দরিদ্র মহিলাদের বিনামূল্যে রান্নার গ্যাস সংযোগ দেওয়ার উজ্জ্বলা প্রকল্প কোনটি?",
+      "acceptable_scheme_ids": [
+        "MYS:pmuy",
+        "MYS:pmuy2"
+      ]
+    },
+    {
+      "qid": "M069",
+      "lang": "kn",
+      "citizen_state": "Karnataka",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ಕರ್ನಾಟಕದಲ್ಲಿ ಸಾಂಪ್ರದಾಯಿಕ ಕರಕುಶಲ ಕರ್ಮಿಗಳಿಗೆ ಆರ್ಥಿಕ ನೆರವು ನೀಡುವ ರಾಜ್ಯ ಸರ್ಕಾರದ ಯೋಜನೆ ಯಾವುದು?",
+      "acceptable_scheme_ids": [
+        "MYS:fataps"
+      ]
+    },
+    {
+      "qid": "M070",
+      "lang": "kn",
+      "citizen_state": "Karnataka",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ಕರ್ನಾಟಕದಲ್ಲಿ ಕಾಲೇಜು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ವಿದ್ಯಾರ್ಥಿವೇತನ ಮತ್ತು ಹಾಸ್ಟೆಲ್ ಸೌಲಭ್ಯ ನೀಡುವ ಯೋಜನೆ ಯಾವುದು?",
+      "acceptable_scheme_ids": [
+        "MYS:pdos",
+        "MYS:vfas"
+      ]
+    },
+    {
+      "qid": "M071",
+      "lang": "kn",
+      "citizen_state": "Karnataka",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "ಕರ್ನಾಟಕದ ಬಡ ಮಹಿಳೆಯರು ಅಥವಾ ಹೆಣ್ಣುಮಕ್ಕಳ ಕಲ್ಯಾಣಕ್ಕಾಗಿ ಇರುವ ರಾಜ್ಯ ಸರ್ಕಾರದ ಆರ್ಥಿಕ ಸಹಾಯ ಯೋಜನೆ ಯಾವುದು?",
+      "acceptable_scheme_ids": [
+        "MYS:ifticmwstc",
+        "MYS:cbts",
+        "MYS:gls",
+        "MYS:idcm",
+        "MYS:iftdcmtst",
+        "MYS:ifticmc",
+        "MYS:ifticmcst",
+        "MYS:iicmscc",
+        "MYS:iscwr",
+        "MYS:iftsm",
+        "MYS:iftsmst",
+        "MYS:kssk",
+        "MYS:makbocwwb",
+        "MYS:mbdakbocwwb",
+        "MYS:ssws",
+        "MYS:ssshgm",
+        "MYS:tmshkbocwwb",
+        "MYS:us"
+      ]
+    },
+    {
+      "qid": "M072",
+      "lang": "kn",
+      "citizen_state": "Karnataka",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ಕರ್ನಾಟಕದ ರೈತರಿಗೆ ಕೃಷಿ ಉಪಕರಣ ಅಥವಾ ನೀರಾವರಿ ಸಬ್ಸಿಡಿ ನೀಡುವ ಯೋಜನೆ ಯಾವುದು?",
+      "acceptable_scheme_ids": [
+        "MYS:kapy",
+        "MYS:madilu",
+        "MYS:pdos"
+      ]
+    },
+    {
+      "qid": "M073",
+      "lang": "kn",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ಸಣ್ಣ ರೈತರಿಗೆ ವರ್ಷಕ್ಕೆ ಆರು ಸಾವಿರ ರೂಪಾಯಿ ನೇರ ನೆರವು ನೀಡುವ ಕೇಂದ್ರ ಸರ್ಕಾರದ ಯೋಜನೆ ಯಾವುದು?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-kisan"
+      ]
+    },
+    {
+      "qid": "M074",
+      "lang": "kn",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ಬಡಗಿ, ಟೈಲರ್ ಮತ್ತು ಕುಶಲಕರ್ಮಿಗಳಿಗೆ ಉಪಕರಣ ಕಿಟ್ ಹಾಗೂ ಸಾಲ ನೀಡುವ ಪಿಎಂ ವಿಶ್ವಕರ್ಮ ಯೋಜನೆ ಯಾವುದು?",
+      "acceptable_scheme_ids": [
+        "MYS:pmv"
+      ]
+    },
+    {
+      "qid": "M075",
+      "lang": "ml",
+      "citizen_state": "Kerala",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "കേരളത്തിലെ കോളേജ് വിദ്യാർത്ഥികൾക്ക് പഠനസഹായവും സ്കോളർഷിപ്പും നൽകുന്ന സർക്കാർ പദ്ധതി ഏതാണ്?",
+      "acceptable_scheme_ids": [
+        "MYS:apjkrl",
+        "MYS:chms",
+        "MYS:caicwacs",
+        "MYS:des-sdspdpgc",
+        "MYS:eacp",
+        "MYS:msk",
+        "MYS:mtskrl",
+        "MYS:psp",
+        "MYS:pjmskrl",
+        "MYS:sdas",
+        "MYS:sts",
+        "MYS:vs-eacdp"
+      ]
+    },
+    {
+      "qid": "M076",
+      "lang": "ml",
+      "citizen_state": "Kerala",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "കേരളത്തിൽ വയോധികർക്കും വിധവകൾക്കും പ്രതിമാസ പെൻഷൻ നൽകുന്ന സാമൂഹ്യ സുരക്ഷാ പദ്ധതി ഏതാണ്?",
+      "acceptable_scheme_ids": [
+        "MYS:skerala",
+        "MYS:vps"
+      ]
+    },
+    {
+      "qid": "M077",
+      "lang": "ml",
+      "citizen_state": "Kerala",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "കേരളത്തിലെ മത്സ്യത്തൊഴിലാളികൾക്കോ കർഷകർക്കോ സാമ്പത്തിക സഹായം നൽകുന്ന സംസ്ഥാന പദ്ധതി ഏതാണ്?",
+      "acceptable_scheme_ids": [
+        "MYS:avg",
+        "MYS:ibrs",
+        "MYS:rrsdmsmecpu"
+      ]
+    },
+    {
+      "qid": "M078",
+      "lang": "ml",
+      "citizen_state": "Kerala",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "കേരളത്തിൽ നിർദ്ധന കുടുംബങ്ങളിലെ പെൺകുട്ടികളുടെ വിവാഹത്തിന് ധനസഹായം നൽകുന്ന പദ്ധതി ഏതാണ്?",
+      "acceptable_scheme_ids": [
+        "MYS:seloanwomen",
+        "MYS:as-fadw",
+        "MYS:asha",
+        "MYS:btlpdfp",
+        "MYS:btlrfp",
+        "MYS:eacwhf-kerala",
+        "MYS:ess",
+        "MYS:edsc-st-wistem",
+        "MYS:ibhrs",
+        "MYS:mswr",
+        "MYS:malmtc",
+        "MYS:maddapp-i",
+        "MYS:madp",
+        "MYS:madawp-ii",
+        "MYS:ofoe",
+        "MYS:sisnhe",
+        "MYS:smmgnu",
+        "MYS:slswe",
+        "MYS:sspmphmrp"
+      ]
+    },
+    {
+      "qid": "M079",
+      "lang": "ml",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "പാവപ്പെട്ട കുടുംബങ്ങൾക്ക് അഞ്ച് ലക്ഷം രൂപ വരെ സൗജന്യ ആശുപത്രി ചികിത്സ നൽകുന്ന കേന്ദ്ര പദ്ധതി ഏതാണ്?",
+      "acceptable_scheme_ids": [
+        "MYS:ab-pmjay"
+      ]
+    },
+    {
+      "qid": "M080",
+      "lang": "ml",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "അസംഘടിത തൊഴിലാളികൾക്ക് അറുപത് വയസ്സിന് ശേഷം പെൻഷൻ ലഭിക്കുന്ന അടൽ പെൻഷൻ പദ്ധതി ഏതാണ്?",
+      "acceptable_scheme_ids": [
+        "MYS:apy"
+      ]
+    },
+    {
+      "qid": "M081",
+      "lang": "pa",
+      "citizen_state": "Punjab",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ਪੰਜਾਬ ਵਿੱਚ ਬਜ਼ੁਰਗਾਂ ਅਤੇ ਵਿਧਵਾ ਔਰਤਾਂ ਨੂੰ ਮਹੀਨਾਵਾਰ ਪੈਨਸ਼ਨ ਦੇਣ ਵਾਲੀ ਸਰਕਾਰੀ ਸਕੀਮ ਕਿਹੜੀ ਹੈ?",
+      "acceptable_scheme_ids": [
+        "MYS:dcps",
+        "MYS:dpps",
+        "MYS:fwpspbocwwb",
+        "MYS:igndpsp",
+        "MYS:ignoapsp",
+        "MYS:ignwpsp",
+        "MYS:oapsp",
+        "MYS:oapspbocwwb",
+        "MYS:pdpspbocwwb",
+        "MYS:spesp",
+        "MYS:wdwps"
+      ]
+    },
+    {
+      "qid": "M082",
+      "lang": "pa",
+      "citizen_state": "Punjab",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ਪੰਜਾਬ ਵਿੱਚ ਗਰੀਬ ਪਰਿਵਾਰਾਂ ਦੀਆਂ ਧੀਆਂ ਦੇ ਵਿਆਹ ਜਾਂ ਪੜ੍ਹਾਈ ਲਈ ਵਿੱਤੀ ਸਹਾਇਤਾ ਸਕੀਮ ਕਿਹੜੀ ਹੈ?",
+      "acceptable_scheme_ids": [
+        "MYS:asd",
+        "MYS:assgsdra",
+        "MYS:bbgspbocwwb",
+        "MYS:fwpspbocwwb",
+        "MYS:mbvs",
+        "MYS:pmssc",
+        "MYS:ssds-punjab",
+        "MYS:sspbocwwb",
+        "MYS:sspboceeb"
+      ]
+    },
+    {
+      "qid": "M083",
+      "lang": "pa",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ਛੋਟੇ ਕਿਸਾਨਾਂ ਨੂੰ ਹਰ ਸਾਲ ਛੇ ਹਜ਼ਾਰ ਰੁਪਏ ਦੀ ਸਿੱਧੀ ਮਦਦ ਦੇਣ ਵਾਲੀ ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਕਿਸਾਨ ਯੋਜਨਾ ਕਿਹੜੀ ਹੈ?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-kisan"
+      ]
+    },
+    {
+      "qid": "M084",
+      "lang": "pa",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ਮੀਂਹ ਅਤੇ ਗੜ੍ਹੇਮਾਰੀ ਨਾਲ ਫਸਲ ਖਰਾਬ ਹੋਣ ਤੇ ਮੁਆਵਜ਼ਾ ਦੇਣ ਵਾਲੀ ਫਸਲ ਬੀਮਾ ਯੋਜਨਾ ਕਿਹੜੀ ਹੈ?",
+      "acceptable_scheme_ids": [
+        "MYS:pmfby"
+      ]
+    },
+    {
+      "qid": "M085",
+      "lang": "or",
+      "citizen_state": "Odisha",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ଓଡ଼ିଶାର କ୍ଷୁଦ୍ର ଓ ନାମମାତ୍ର ଚାଷୀମାନଙ୍କୁ ଚାଷ ସହାୟତା ଦେଉଥିବା କାଳିଆ ଯୋଜନା କେଉଁଟି?",
+      "acceptable_scheme_ids": [
+        "MYS:kalia"
+      ]
+    },
+    {
+      "qid": "M086",
+      "lang": "or",
+      "citizen_state": "Odisha",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ଓଡ଼ିଶାରେ ଚାଷୀ ପରିବାରର ପିଲାମାନଙ୍କୁ ଉଚ୍ଚ ଶିକ୍ଷା ପାଇଁ ବୃତ୍ତି ଦେଉଥିବା କାଳିଆ ଛାତ୍ରବୃତ୍ତି ଯୋଜନା କେଉଁଟି?",
+      "acceptable_scheme_ids": [
+        "MYS:bs",
+        "MYS:bocs",
+        "MYS:jms-11and12",
+        "MYS:kalias",
+        "MYS:kvny",
+        "MYS:nsky",
+        "MYS:ossppms",
+        "MYS:psmts",
+        "MYS:rcpppms",
+        "MYS:sfgcs",
+        "MYS:sppms",
+        "MYS:vfmbs"
+      ]
+    },
+    {
+      "qid": "M087",
+      "lang": "or",
+      "citizen_state": "Odisha",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ଓଡ଼ିଶାରେ ବୃଦ୍ଧ, ବିଧବା ଓ ଭିନ୍ନକ୍ଷମ ମାନଙ୍କୁ ମାସିକ ଭତ୍ତା ଦେଉଥିବା ପେନସନ ଯୋଜନା କେଉଁଟି?",
+      "acceptable_scheme_ids": [
+        "MYS:mbpy",
+        "MYS:nspybocwwb",
+        "MYS:piso"
+      ]
+    },
+    {
+      "qid": "M088",
+      "lang": "or",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ଗରିବ ପରିବାରକୁ ଡାକ୍ତରଖାନାରେ ପାଞ୍ଚ ଲକ୍ଷ ଟଙ୍କା ପର୍ଯ୍ୟନ୍ତ ମାଗଣା ଚିକିତ୍ସା ଦେଉଥିବା କେନ୍ଦ୍ରୀୟ ଯୋଜନା କେଉଁଟି?",
+      "acceptable_scheme_ids": [
+        "MYS:ab-pmjay"
+      ]
+    },
+    {
+      "qid": "M089",
+      "lang": "as",
+      "citizen_state": "Assam",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "অসমৰ দৰিদ্ৰ পৰিয়াল, মহিলা বা ছাত্ৰ-ছাত্ৰীসকলক আৰ্থিক সাহায্য প্ৰদান কৰা ৰাজ্য চৰকাৰৰ আঁচনি কোনখন?",
+      "acceptable_scheme_ids": [
+        "MYS:aelss",
+        "MYS:aaelss",
+        "MYS:caabocwwb",
+        "MYS:chs-assam",
+        "MYS:cms-g",
+        "MYS:dpabocwwb",
+        "MYS:dtu-cmsguy",
+        "MYS:eaabocwwb",
+        "MYS:evtala",
+        "MYS:fahs-assam",
+        "MYS:fauame",
+        "MYS:faosameu",
+        "MYS:fassameu",
+        "MYS:fastpscgameie",
+        "MYS:fasccspcua",
+        "MYS:fascmbs",
+        "MYS:fiscmgs",
+        "MYS:gpabocwwb",
+        "MYS:ihd",
+        "MYS:apun-ghar",
+        "MYS:mbabocwwb",
+        "MYS:mmkssy-assam",
+        "MYS:mmnm",
+        "MYS:aos",
+        "MYS:pgspls",
+        "MYS:pmssbstsi",
+        "MYS:pmpms",
+        "MYS:pmsstsscnt",
+        "MYS:pss",
+        "MYS:sps-assam",
+        "MYS:sshspms",
+        "MYS:siomsbg",
+        "MYS:sistpomms",
+        "MYS:skksbpa"
+      ]
+    },
+    {
+      "qid": "M090",
+      "lang": "as",
+      "citizen_state": "Assam",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "অসমৰ কৃষক বা শিপিনীসকলক জীৱিকা আৰু সঁজুলিৰ বাবে ৰাজসাহায্য দিয়া আঁচনি কোনখন?",
+      "acceptable_scheme_ids": [
+        "MYS:aith-atisis",
+        "MYS:iswc-atisis",
+        "MYS:ostps-atisis",
+        "MYS:sostupm-atisis",
+        "MYS:atppfs",
+        "MYS:apchtfplahe",
+        "MYS:cmfm",
+        "MYS:cmsguy",
+        "MYS:chs-assam",
+        "MYS:cctofp",
+        "MYS:dtu-cmsguy",
+        "MYS:faanmgnmtc",
+        "MYS:fahs-assam",
+        "MYS:fasccspcua",
+        "MYS:gascstpsfcad",
+        "MYS:gpstbcomd",
+        "MYS:mmkssy-assam",
+        "MYS:mmekdp",
+        "MYS:pmpms",
+        "MYS:pss",
+        "MYS:pdtti-assam",
+        "MYS:sshspms",
+        "MYS:sddpsa",
+        "MYS:naari"
+      ]
+    },
+    {
+      "qid": "M091",
+      "lang": "as",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "ক্ষুদ্ৰ কৃষকক বছৰি ছয় হাজাৰ টকা বেংক একাউণ্টত দিয়া প্ৰধানমন্ত্ৰী কিষাণ আঁচনি কোনখন?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-kisan"
+      ]
+    },
+    {
+      "qid": "M092",
+      "lang": "ur",
+      "citizen_state": "Jammu and Kashmir",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "جموں و کشمیر میں بیٹی کی پیدائش اور تعلیم کے لیے مالی مدد دینے والی لاڈلی بیٹی اسکیم کون سی ہے؟",
+      "acceptable_scheme_ids": [
+        "MYS:lbs"
+      ]
+    },
+    {
+      "qid": "M093",
+      "lang": "ur",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "سڑک کے کنارے ٹھیلہ لگانے والے دکانداروں کو بغیر ضمانت قرض دینے والی سرکاری اسکیم کون سی ہے؟",
+      "acceptable_scheme_ids": [
+        "MYS:pm-svanidhi"
+      ]
+    },
+    {
+      "qid": "M094",
+      "lang": "ur",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "چھوٹا کاروبار شروع کرنے کے لیے دس لاکھ روپے تک کا مدرا بینک قرض کس اسکیم میں ملتا ہے؟",
+      "acceptable_scheme_ids": [
+        "MYS:nhdpccwms",
+        "MYS:pmmy"
+      ]
+    },
+    {
+      "qid": "M095",
+      "lang": "ne",
+      "citizen_state": "Sikkim",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "सिक्किममा ज्येष्ठ नागरिकहरूलाई मासिक वृद्ध भत्ता र पेन्सन दिने सरकारी योजना कुन हो?",
+      "acceptable_scheme_ids": [
+        "MYS:ignoaps-sikkim"
+      ]
+    },
+    {
+      "qid": "M096",
+      "lang": "ne",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "गरिब परिवारलाई अस्पतालमा पाँच लाखसम्म निःशुल्क उपचार दिने आयुष्मान भारत योजना कुन हो?",
+      "acceptable_scheme_ids": [
+        "MYS:ab-pmjay"
+      ]
+    },
+    {
+      "qid": "M097",
+      "lang": "hinglish",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "mera gaon mein 1 hectare khet hai, har saal 6000 rupaye wali pm kisan samman nidhi kaise milti hai?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-kisan"
+      ]
+    },
+    {
+      "qid": "M098",
+      "lang": "hinglish",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "main sadak par chai aur nashta ka thela lagata hoon, street vendor working capital loan kis yojana se milega?",
+      "acceptable_scheme_ids": [
+        "MYS:pm-svanidhi"
+      ]
+    },
+    {
+      "qid": "M099",
+      "lang": "hinglish",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "hospital mein 5 lakh tak free operation aur ilaj wala ayushman card kis central scheme mein banta hai?",
+      "acceptable_scheme_ids": [
+        "MYS:ab-pmjay"
+      ]
+    },
+    {
+      "qid": "M100",
+      "lang": "hinglish",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "main darzi aur carpenter ka kaam karta hoon, 15000 toolkit voucher aur sasta loan kis scheme mein hai?",
+      "acceptable_scheme_ids": [
+        "MYS:pmv"
+      ]
+    },
+    {
+      "qid": "M101",
+      "lang": "hinglish",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "bina collateral chhota parlour ya kirana dukan kholne ke liye mudra shishu kishore loan scheme batao",
+      "acceptable_scheme_ids": [
+        "MYS:nhdpccwms",
+        "MYS:pmmy"
+      ]
+    },
+    {
+      "qid": "M102",
+      "lang": "hinglish",
+      "citizen_state": "Central",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "bpl mahila ke naam par free rasoi gas cylinder connection wali ujjwala scheme kaun si hai?",
+      "acceptable_scheme_ids": [
+        "MYS:pmuy",
+        "MYS:pmuy2"
+      ]
+    },
+    {
+      "qid": "M103",
+      "lang": "hinglish",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "baadh aur barish se fasal kharab hone par kisan ko insurance claim kis fasal bima yojana se milta hai?",
+      "acceptable_scheme_ids": [
+        "MYS:pmfby"
+      ]
+    },
+    {
+      "qid": "M104",
+      "lang": "hinglish",
+      "citizen_state": "Maharashtra",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Maharashtra ke kisan ko state govt se extra 6000 rupaye saalana kis shetkari mahasanman scheme mein milte hain?",
+      "acceptable_scheme_ids": [
+        "MYS:namo-shetkari-mahasanman-nidhi-yojana"
+      ]
+    },
+    {
+      "qid": "M105",
+      "lang": "hinglish",
+      "citizen_state": "Madhya Pradesh",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "MP mein mahilaon ko har mahine account mein paise dene wali Ladli Behna Yojana kya hai?",
+      "acceptable_scheme_ids": [
+        "MYS:cmlby"
+      ]
+    },
+    {
+      "qid": "M106",
+      "lang": "hinglish",
+      "citizen_state": "West Bengal",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "West Bengal mein school aur college ki ladkiyon ko padhai ke liye Kanyashree scholarship kaise milti hai?",
+      "acceptable_scheme_ids": [
+        "MYS:wbkanyashree"
+      ]
+    },
+    {
+      "qid": "M107",
+      "lang": "hinglish",
+      "citizen_state": "Telangana",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Telangana mein farmer ki death hone par family ko 5 lakh life insurance kis Rythu Bima scheme se milta hai?",
+      "acceptable_scheme_ids": [
+        "MYS:rythu-bima"
+      ]
+    },
+    {
+      "qid": "M108",
+      "lang": "hinglish",
+      "citizen_state": "Odisha",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Odisha mein small farmers aur landless agricultural labourers ke liye KALIA assistance scheme kaun si hai?",
+      "acceptable_scheme_ids": [
+        "MYS:kalia"
+      ]
+    },
+    {
+      "qid": "M109",
+      "lang": "hinglish",
+      "citizen_state": "Gujarat",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Gujarat mein kheti ke liye naya tractor kharidne par subsidy kis scheme mein milti hai?",
+      "acceptable_scheme_ids": [
+        "MYS:agr2fmsfotscst",
+        "MYS:agr4fmsscf",
+        "MYS:agr50s-apt",
+        "MYS:afmtptfm",
+        "MYS:afphfe",
+        "MYS:nmoeht",
+        "MYS:sfidfh",
+        "MYS:sfugp",
+        "MYS:spfasae"
+      ]
+    },
+    {
+      "qid": "M110",
+      "lang": "hinglish",
+      "citizen_state": "Bihar",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Bihar mein college pass youth ko naya tech startup shuru karne ke liye Bihar Startup Policy seed loan kya hai?",
+      "acceptable_scheme_ids": [
+        "MYS:bsp"
+      ]
+    },
+    {
+      "qid": "M111",
+      "lang": "hinglish",
+      "citizen_state": "Tamil Nadu",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "Tamil Nadu mein destitute widow women ko monthly pension kis state scheme se milti hai?",
+      "acceptable_scheme_ids": [
+        "MYS:dwps",
+        "MYS:ignwpstn"
+      ]
+    },
+    {
+      "qid": "M112",
+      "lang": "hinglish",
+      "citizen_state": "Delhi",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "Delhi mein widow mahila ko har mahine pension sahayata kis Delhi govt scheme mein milti hai?",
+      "acceptable_scheme_ids": [
+        "MYS:dpswdwp",
+        "MYS:fawdsddaw"
+      ]
+    },
+    {
+      "qid": "M113",
+      "lang": "en",
+      "citizen_state": "Tamil Nadu",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "I am an orphan girl in Tamil Nadu getting married next month; which state marriage assistance scheme provides financial aid and gold coin?",
+      "acceptable_scheme_ids": [
+        "MYS:atnmasfogi",
+        "MYS:atnmasfogii",
+        "MYS:ddanwrasi",
+        "MYS:ddanwrasii",
+        "MYS:dmrnicmasi",
+        "MYS:dmrnicmasii",
+        "MYS:evrmnmasfdopwsi",
+        "MYS:evrmnmasfdopwsii",
+        "MYS:matn",
+        "MYS:mafa",
+        "MYS:matdapmdap",
+        "MYS:matnpmvip",
+        "MYS:matnpmsahip",
+        "MYS:matnpmvip-tn",
+        "MYS:mranmas-ii",
+        "MYS:mranmas1"
+      ]
+    },
+    {
+      "qid": "M114",
+      "lang": "en",
+      "citizen_state": "Puducherry",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "A fisherman from Puducherry went missing at sea during cyclone season; which Puducherry scheme gives immediate relief to his family?",
+      "acceptable_scheme_ids": [
+        "MYS:ira-wrflsncs"
+      ]
+    },
+    {
+      "qid": "M115",
+      "lang": "en",
+      "citizen_state": "Gujarat",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Farmer in Gujarat wants subsidy to build a farm water storage tank for drip irrigation.",
+      "acceptable_scheme_ids": [
+        "MYS:cwsdi"
+      ]
+    },
+    {
+      "qid": "M116",
+      "lang": "en",
+      "citizen_state": "Uttarakhand",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Hill farmer in Uttarakhand looking for subsidy to install drip and sprinkler micro-irrigation system.",
+      "acceptable_scheme_ids": [
+        "MYS:dsuk"
+      ]
+    },
+    {
+      "qid": "M117",
+      "lang": "en",
+      "citizen_state": "West Bengal",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Monthly state disability pension for a person with severe physical disability living in West Bengal.",
+      "acceptable_scheme_ids": [
+        "MYS:dpwb"
+      ]
+    },
+    {
+      "qid": "M118",
+      "lang": "en",
+      "citizen_state": "Bihar",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Monthly disability pension assistance from the Government of Bihar for differently abled residents.",
+      "acceptable_scheme_ids": [
+        "MYS:bdps",
+        "MYS:dpbbocwwb",
+        "MYS:igndpsb"
+      ]
+    },
+    {
+      "qid": "M119",
+      "lang": "en",
+      "citizen_state": "Sikkim",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Old age monthly pension scheme specifically administered for senior citizens residing in Sikkim.",
+      "acceptable_scheme_ids": [
+        "MYS:ignoaps-sikkim"
+      ]
+    },
+    {
+      "qid": "M120",
+      "lang": "en",
+      "citizen_state": "Puducherry",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Additional financial medical assistance in Puducherry for old-age pensioners suffering from TB or cancer.",
+      "acceptable_scheme_ids": [
+        "MYS:faoapstbc"
+      ]
+    },
+    {
+      "qid": "M121",
+      "lang": "en",
+      "citizen_state": "Rajasthan",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Post-matric college scholarship for backward class students studying in Rajasthan.",
+      "acceptable_scheme_ids": [
+        "MYS:dpmss",
+        "MYS:tukpmsfst"
+      ]
+    },
+    {
+      "qid": "M122",
+      "lang": "en",
+      "citizen_state": "Madhya Pradesh",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Hostel admission and housing allowance for college students studying away from home in Madhya Pradesh.",
+      "acceptable_scheme_ids": [
+        "MYS:as",
+        "MYS:aipmh"
+      ]
+    },
+    {
+      "qid": "M123",
+      "lang": "en",
+      "citizen_state": "Tamil Nadu",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Hostel special grant for Adi Dravidar and Tribal Welfare students studying in Tamil Nadu.",
+      "acceptable_scheme_ids": [
+        "MYS:adthsg"
+      ]
+    },
+    {
+      "qid": "M124",
+      "lang": "en",
+      "citizen_state": "Chhattisgarh",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Free competitive exam coaching scheme in Chhattisgarh for children of sanitation workers.",
+      "acceptable_scheme_ids": [
+        "MYS:skhvc",
+        "MYS:maspsy",
+        "MYS:mnskbhncsy"
+      ]
+    },
+    {
+      "qid": "M125",
+      "lang": "en",
+      "citizen_state": "Tripura",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Super 30 JEE and NEET coaching sponsorship for meritorious students from Tripura.",
+      "acceptable_scheme_ids": [
+        "MYS:s30s"
+      ]
+    },
+    {
+      "qid": "M126",
+      "lang": "en",
+      "citizen_state": "Karnataka",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Karnataka state financial assistance for traditional village artisans under Panchavruthi.",
+      "acceptable_scheme_ids": [
+        "MYS:fataps"
+      ]
+    },
+    {
+      "qid": "M127",
+      "lang": "en",
+      "citizen_state": "Haryana",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "Maternity financial benefit from Haryana Labour Welfare Board for registered women factory workers.",
+      "acceptable_scheme_ids": [
+        "MYS:fawwwwmwmhlwb",
+        "MYS:mbs-hbocwwb",
+        "MYS:mmmsyh"
+      ]
+    },
+    {
+      "qid": "M128",
+      "lang": "en",
+      "citizen_state": "Jharkhand",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Jharkhand state rural housing scheme to build a three-room pucca house for homeless families.",
+      "acceptable_scheme_ids": [
+        "MYS:aay"
+      ]
+    },
+    {
+      "qid": "M129",
+      "lang": "en",
+      "citizen_state": "Meghalaya",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Meghalaya agricultural engineering scheme providing power tillers and farm machinery support to farmers.",
+      "acceptable_scheme_ids": [
+        "MYS:aems"
+      ]
+    },
+    {
+      "qid": "M130",
+      "lang": "en",
+      "citizen_state": "Jammu and Kashmir",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "Term deposit maturity financial security scheme for newborn girl children in Jammu and Kashmir.",
+      "acceptable_scheme_ids": [
+        "MYS:lbs"
+      ]
+    },
+    {
+      "qid": "M131",
+      "lang": "en",
+      "citizen_state": "Goa",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Post-matric higher education scholarship provided by the Government of Goa for resident students.",
+      "acceptable_scheme_ids": [
+        "MYS:bbmlsy",
+        "MYS:fasts-gbsy",
+        "MYS:gbsyobc",
+        "MYS:gbsysc",
+        "MYS:hnss",
+        "MYS:mpgss",
+        "MYS:mbssds",
+        "MYS:pmsscpgeuho",
+        "MYS:suatfa",
+        "MYS:trsp"
+      ]
+    },
+    {
+      "qid": "M132",
+      "lang": "en",
+      "citizen_state": "Goa",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Subsidy for traditional fishermen in Goa to purchase outboard motors, nets, or repair fishing canoes.",
+      "acceptable_scheme_ids": [
+        "MYS:cg-ubasnfihbe",
+        "MYS:facpwfrpfvcf",
+        "MYS:fapbnia",
+        "MYS:fapfpfoobm",
+        "MYS:fapsna",
+        "MYS:farfs",
+        "MYS:fasuccu",
+        "MYS:fasuofug",
+        "MYS:fapllf",
+        "MYS:fabwaf",
+        "MYS:fafpfrgnrgnwa",
+        "MYS:fafwaf",
+        "MYS:famcofg",
+        "MYS:fatpomo2t5ffttfc",
+        "MYS:fapsnsrna",
+        "MYS:fapcnfclt26ffiw",
+        "MYS:gvatbshsdocfvs",
+        "MYS:ncrfs",
+        "MYS:sib"
+      ]
+    },
+    {
+      "qid": "M133",
+      "lang": "en",
+      "citizen_state": "Haryana",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Monthly disability pension given by Haryana Social Justice Department to differently-abled citizens.",
+      "acceptable_scheme_ids": [
+        "MYS:apdesmc",
+        "MYS:apdemnc",
+        "MYS:dayalu-ii",
+        "MYS:dayalu",
+        "MYS:daors-hlwb",
+        "MYS:darwhbocwwb",
+        "MYS:dprw-hbocwwb",
+        "MYS:dspmdsy",
+        "MYS:e-ggdcapfp",
+        "MYS:e-ggddfp",
+        "MYS:fadesm",
+        "MYS:fawgav",
+        "MYS:fawvpmdc-hlwb",
+        "MYS:hdps",
+        "MYS:mgmdwdesmd",
+        "MYS:rgfis",
+        "MYS:siupd"
+      ]
+    },
+    {
+      "qid": "M134",
+      "lang": "en",
+      "citizen_state": "Uttarakhand",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Post-matric college scholarship for SC, ST, or OBC students domiciled in Uttarakhand.",
+      "acceptable_scheme_ids": [
+        "MYS:agmsbtechuk",
+        "MYS:awardscholashipagriuk",
+        "MYS:brassc",
+        "MYS:skmscholarshipbscuk",
+        "MYS:dsns",
+        "MYS:ebcdssuk",
+        "MYS:gsgssc",
+        "MYS:piss",
+        "MYS:msts",
+        "MYS:pmssfm",
+        "MYS:monsantoscholarshipuk",
+        "MYS:mcyuk",
+        "MYS:cmmsiscjl",
+        "MYS:cmmsissuk",
+        "MYS:cmmsisuk",
+        "MYS:mukuy",
+        "MYS:obcdssuk",
+        "MYS:psgsdgl",
+        "MYS:pec",
+        "MYS:ppscholarshipuk",
+        "MYS:pmmc",
+        "MYS:rimcsms",
+        "MYS:remkcy",
+        "MYS:ssslos",
+        "MYS:ssduk",
+        "MYS:srss",
+        "MYS:scdsuk",
+        "MYS:stdss11uk",
+        "MYS:stpss",
+        "MYS:sfeame",
+        "MYS:macuk",
+        "MYS:ssad",
+        "MYS:sdsc18",
+        "MYS:sfns",
+        "MYS:svmvc",
+        "MYS:sssms",
+        "MYS:khelchhatravritiuk",
+        "MYS:sssuk",
+        "MYS:cmheess",
+        "MYS:usp"
+      ]
+    },
+    {
+      "qid": "M135",
+      "lang": "en",
+      "citizen_state": "Gujarat",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Subsidy and equipment assistance for marine fishermen registered in coastal districts of Gujarat.",
+      "acceptable_scheme_ids": [
+        "MYS:aobofpk",
+        "MYS:ascfbnguj",
+        "MYS:ascfseguj",
+        "MYS:dvrsf",
+        "MYS:fars",
+        "MYS:gaisguj1",
+        "MYS:gaisguj3",
+        "MYS:gaisguj2",
+        "MYS:pmmsyebtmfvguj",
+        "MYS:pmmsyctguj",
+        "MYS:pmmsyeoscguj",
+        "MYS:pmmsysadsvtguj",
+        "MYS:pmmsyuefvecguj",
+        "MYS:pnaoif",
+        "MYS:ifspiftfcguj",
+        "MYS:tpfkcc",
+        "MYS:wscp"
+      ]
+    },
+    {
+      "qid": "M136",
+      "lang": "en",
+      "citizen_state": "Kerala",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Financial assistance or self-employment support for differently-abled persons in Kerala.",
+      "acceptable_scheme_ids": [
+        "MYS:drfdamt",
+        "MYS:maddapp-i",
+        "MYS:madawp-ii",
+        "MYS:spaddap",
+        "MYS:sdas",
+        "MYS:skerala",
+        "MYS:vs-fausmphs"
+      ]
+    },
+    {
+      "qid": "M137",
+      "lang": "en",
+      "citizen_state": "Rajasthan",
+      "citizen_gender": "Female",
+      "citizen_age": null,
+      "query": "State welfare financial assistance or pension for widows and single women in Rajasthan.",
+      "acceptable_scheme_ids": [
+        "MYS:imspesy",
+        "MYS:aby",
+        "MYS:afdm",
+        "MYS:akvkckcvy",
+        "MYS:cklpr",
+        "MYS:cmenspy",
+        "MYS:cmsasps",
+        "MYS:dccs",
+        "MYS:dpmsc",
+        "MYS:dsdais",
+        "MYS:desfg",
+        "MYS:dsr",
+        "MYS:ehstgs",
+        "MYS:ehftg",
+        "MYS:ehttg",
+        "MYS:fsr",
+        "MYS:fbdsvgac",
+        "MYS:fsdfg",
+        "MYS:gpy",
+        "MYS:itg",
+        "MYS:igmpy",
+        "MYS:ignvpyrr",
+        "MYS:imspeksyrc",
+        "MYS:imspeksyrcr",
+        "MYS:ipy",
+        "MYS:kbbmcss",
+        "MYS:kgsfdrs",
+        "MYS:ky",
+        "MYS:lpy",
+        "MYS:msyr",
+        "MYS:mss",
+        "MYS:cmdrsr",
+        "MYS:mhvs-hte",
+        "MYS:mhvs-ptts",
+        "MYS:mhvs-sebs",
+        "MYS:mky",
+        "MYS:mry",
+        "MYS:mmsayfews",
+        "MYS:mwfhjwy",
+        "MYS:msveay",
+        "MYS:psy",
+        "MYS:rsajsy",
+        "MYS:sbwwpm",
+        "MYS:scpmsc",
+        "MYS:stpmsc",
+        "MYS:sfsa",
+        "MYS:vvuy",
+        "MYS:wbedrj",
+        "MYS:wwiip"
+      ]
+    },
+    {
+      "qid": "M138",
+      "lang": "en",
+      "citizen_state": "Odisha",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Livelihood and boat/net subsidy scheme for traditional fishermen in Odisha.",
+      "acceptable_scheme_ids": [
+        "MYS:mmky-iaftufffp",
+        "MYS:mmky-rfcs",
+        "MYS:kalia",
+        "MYS:lsmfdfbp",
+        "MYS:mpy-mcpnpky",
+        "MYS:mmky-ntebwa",
+        "MYS:mtc",
+        "MYS:pfmeiiao",
+        "MYS:piatibft"
+      ]
+    },
+    {
+      "qid": "M139",
+      "lang": "en",
+      "citizen_state": "Madhya Pradesh",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Weather-based crop insurance protection for horticulture and farm crops in Madhya Pradesh.",
+      "acceptable_scheme_ids": [
+        "MYS:wbcism"
+      ]
+    },
+    {
+      "qid": "M140",
+      "lang": "en",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Central Department of Biotechnology grant supporting biotech startups, incubation, and entrepreneurship.",
+      "acceptable_scheme_ids": [
+        "MYS:bio-ride"
+      ]
+    },
+    {
+      "qid": "M141",
+      "lang": "en",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Central KVIC scheme supporting traditional khadi weavers and village cottage industries.",
+      "acceptable_scheme_ids": [
+        "MYS:kvyoj",
+        "MYS:isec",
+        "MYS:kkjby",
+        "MYS:gvyoj",
+        "MYS:mmdas"
+      ]
+    },
+    {
+      "qid": "M142",
+      "lang": "en",
+      "citizen_state": "Central",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Concessional credit and Mudra loan support for handloom weavers under the National Handloom Development Programme.",
+      "acceptable_scheme_ids": [
+        "MYS:mi-hma-nhdp",
+        "MYS:atuf",
+        "MYS:nhdp-iandts-uh",
+        "MYS:nhdpsc",
+        "MYS:nhdpccwms"
+      ]
+    },
+    {
+      "qid": "M143",
+      "lang": "en",
+      "citizen_state": "Maharashtra",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Cashless surgery and tertiary hospitalization insurance scheme for low-income families in Maharashtra.",
+      "acceptable_scheme_ids": [
+        "MYS:mjpjay"
+      ]
+    },
+    {
+      "qid": "M144",
+      "lang": "en",
+      "citizen_state": "Uttarakhand",
+      "citizen_gender": "Any",
+      "citizen_age": null,
+      "query": "Affordable urban housing partnership scheme under PMAY for low-income residents in Uttarakhand.",
+      "acceptable_scheme_ids": [
+        "MYS:ahcppmay"
+      ]
+    }
+  ],
+  "legal_queries": [
+    {
+      "qid": "L01",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:80",
+      "expected_base_bns_ids": [
+        "BNS2023:80"
+      ],
+      "ipc_ancestors": [
+        "304B"
+      ],
+      "query": "Married woman died of burn injuries within four years of wedding after persistent demands for cash and gold dowry by in-laws."
+    },
+    {
+      "qid": "L02",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:85",
+      "expected_base_bns_ids": [
+        "BNS2023:85"
+      ],
+      "ipc_ancestors": [
+        "498A"
+      ],
+      "query": "Husband and mother-in-law subjected married woman to continuous mental and physical cruelty demanding additional dowry money."
+    },
+    {
+      "qid": "L03",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:108",
+      "expected_base_bns_ids": [
+        "BNS2023:108"
+      ],
+      "ipc_ancestors": [
+        "306"
+      ],
+      "query": "Accused continuously harassed and instigated the deceased victim, driving the victim to leave a suicide note and take his own life."
+    },
+    {
+      "qid": "L04",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:109",
+      "expected_base_bns_ids": [
+        "BNS2023:109"
+      ],
+      "ipc_ancestors": [
+        "307"
+      ],
+      "query": "Assailant fired a country-made pistol aimed at the victim's chest with intent to kill, causing a surviving gunshot injury."
+    },
+    {
+      "qid": "L05",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:118(2)",
+      "expected_base_bns_ids": [
+        "BNS2023:118"
+      ],
+      "ipc_ancestors": [
+        "326"
+      ],
+      "query": "Accused attacked neighbor with a sharp iron sword causing permanent bone fracture and grievous bodily hurt."
+    },
+    {
+      "qid": "L06",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:74",
+      "expected_base_bns_ids": [
+        "BNS2023:74"
+      ],
+      "ipc_ancestors": [
+        "354"
+      ],
+      "query": "Man used criminal physical force and assaulted a woman commuter in public with intent to outrage her modesty."
+    },
+    {
+      "qid": "L07",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:137",
+      "expected_base_bns_ids": [
+        "BNS2023:137"
+      ],
+      "ipc_ancestors": [
+        "363"
+      ],
+      "query": "Accused enticed and took away a 14-year-old minor schoolchild from the lawful guardianship of her parents without consent."
+    },
+    {
+      "qid": "L08",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:64",
+      "expected_base_bns_ids": [
+        "BNS2023:64"
+      ],
+      "ipc_ancestors": [
+        "376"
+      ],
+      "query": "Accused committed non-consensual sexual assault and rape against the survivor under threat of physical intimidation."
+    },
+    {
+      "qid": "L09",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:309",
+      "expected_base_bns_ids": [
+        "BNS2023:309"
+      ],
+      "ipc_ancestors": [
+        "392"
+      ],
+      "query": "Two men brandished a knife at night on the highway, threatened instant hurt, and robbed the motorist's wallet and watch."
+    },
+    {
+      "qid": "L10",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:318(4)",
+      "expected_base_bns_ids": [
+        "BNS2023:318"
+      ],
+      "ipc_ancestors": [
+        "420"
+      ],
+      "query": "Promoter forged allotment papers and dishonestly induced investors to transfer 45 lakh rupees into a shell real-estate scheme."
+    },
+    {
+      "qid": "L11",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:318(4)",
+      "expected_base_bns_ids": [
+        "BNS2023:318"
+      ],
+      "ipc_ancestors": [
+        "420"
+      ],
+      "query": "शेयर बाजार में दोगुने मुनाफे का झांसा देकर ठग ने धोखाधड़ी से १० लाख रुपये अपने खाते में ट्रांसफर करवा लिए।"
+    },
+    {
+      "qid": "L12",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:85",
+      "expected_base_bns_ids": [
+        "BNS2023:85"
+      ],
+      "ipc_ancestors": [
+        "498A"
+      ],
+      "query": "सासरच्या लोकांनी हुंड्यासाठी विवाहित महिलेचा शारीरिक व मानसिक छळ केला."
+    },
+    {
+      "qid": "L13",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:109",
+      "expected_base_bns_ids": [
+        "BNS2023:109"
+      ],
+      "ipc_ancestors": [
+        "307"
+      ],
+      "query": "जान से मारने की नीयत से आरोपी ने पीड़ित के सिर पर धारदार कुल्हाड़ी से जानलेवा हमला किया।"
+    },
+    {
+      "qid": "L14",
+      "lang": "en",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:80",
+      "expected_base_bns_ids": [
+        "BNS2023:80"
+      ],
+      "ipc_ancestors": [
+        "304B"
+      ],
+      "query": "शादी के तीन साल के भीतर दहेज उत्पीड़न के कारण विवाहिता की संदिग्ध परिस्थिति में मृत्यु हो गई।"
+    },
+    {
+      "qid": "L15",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:103(1)",
+      "expected_base_bns_ids": [
+        "BNS2023:103"
+      ],
+      "ipc_ancestors": [
+        "302"
+      ],
+      "query": "Single accused poisoned his business partner over a property dispute with premeditated intent to cause death."
+    },
+    {
+      "qid": "L16",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:103(2)",
+      "expected_base_bns_ids": [
+        "BNS2023:103"
+      ],
+      "ipc_ancestors": [
+        "302"
+      ],
+      "query": "A mob of eight men acting together beat a person to death in public on grounds of caste and community rumour (mob lynching)."
+    },
+    {
+      "qid": "L17",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:103(2)",
+      "expected_base_bns_ids": [
+        "BNS2023:103"
+      ],
+      "ipc_ancestors": [
+        "302"
+      ],
+      "query": "पांच से अधिक लोगों की उग्र भीड़ ने अफवाह के आधार पर युवक की पीट-पीटकर हत्या (मॉब लिंचिंग) कर दी।"
+    },
+    {
+      "qid": "L18",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:103(1)",
+      "expected_base_bns_ids": [
+        "BNS2023:103"
+      ],
+      "ipc_ancestors": "302",
+      "query": "Solo assailant stabbed victim fatally during a personal quarrel inside a residence amounting to intentional murder."
+    },
+    {
+      "qid": "L19",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:106(1)",
+      "expected_base_bns_ids": [
+        "BNS2023:106"
+      ],
+      "ipc_ancestors": [
+        "304A"
+      ],
+      "query": "Contractor left an unfenced high-voltage live wire exposed at a site causing accidental death by negligence, and immediately called ambulance and police."
+    },
+    {
+      "qid": "L20",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:106(2)",
+      "expected_base_bns_ids": [
+        "BNS2023:106"
+      ],
+      "ipc_ancestors": [
+        "304A"
+      ],
+      "query": "Speeding SUV driver struck and killed a cyclist on the highway at night and fled the accident scene without reporting to police or a magistrate."
+    },
+    {
+      "qid": "L21",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:106(2)",
+      "expected_base_bns_ids": [
+        "BNS2023:106"
+      ],
+      "ipc_ancestors": [
+        "304A"
+      ],
+      "query": "तेज रफ्तार डंपर चालक ने पैदल यात्री को कुचलकर मार डाला और बिना पुलिस को सूचना दिए वाहन लेकर मौके से फरार हो गया।"
+    },
+    {
+      "qid": "L22",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:106(2)",
+      "expected_base_bns_ids": [
+        "BNS2023:106"
+      ],
+      "ipc_ancestors": [
+        "304A"
+      ],
+      "query": "भरधाव कार चालकाने दुचाकीस्वाराला धडक देऊन ठार केले आणि पोलिसांना न कळवता घटनास्थळावरून पळ काढला (Hit-and-run)."
+    },
+    {
+      "qid": "L23",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:106(1)",
+      "expected_base_bns_ids": [
+        "BNS2023:106"
+      ],
+      "ipc_ancestors": [
+        "304A"
+      ],
+      "query": "Registered clinical surgeon caused unintended patient fatality through gross procedural negligence during routine operation."
+    },
+    {
+      "qid": "L24",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:303",
+      "expected_base_bns_ids": [
+        "BNS2023:303"
+      ],
+      "ipc_ancestors": [
+        "379"
+      ],
+      "query": "First-time offender quietly stole a parked bicycle worth 3,500 rupees from outside a shop without force and offered to restore it."
+    },
+    {
+      "qid": "L25",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:304",
+      "expected_base_bns_ids": [
+        "BNS2023:304"
+      ],
+      "ipc_ancestors": [
+        "379"
+      ],
+      "query": "Pillion rider on a motorcycle suddenly yanked and forcibly snatched a gold mangalsutra chain from a pedestrian's neck and sped away."
+    },
+    {
+      "qid": "L26",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:304",
+      "expected_base_bns_ids": [
+        "BNS2023:304"
+      ],
+      "ipc_ancestors": [
+        "379"
+      ],
+      "query": "बाइक सवार बदमाश ने सड़क पर चलती महिला के गले से सोने की चेन झपटकर छीन ली (चेन स्नैचिंग)।"
+    },
+    {
+      "qid": "L27",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:304",
+      "expected_base_bns_ids": [
+        "BNS2023:304"
+      ],
+      "ipc_ancestors": [
+        "379"
+      ],
+      "query": "रस्त्यावरून चालताना मोबाईल फोन आणि सोनसाखळी अचानक हिसकावून पळवून नेली."
+    },
+    {
+      "qid": "L28",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:303",
+      "expected_base_bns_ids": [
+        "BNS2023:303"
+      ],
+      "ipc_ancestors": [
+        "379"
+      ],
+      "query": "सामान्य पहली छोटी चोरी जिसमें ४००० रुपये का सामान बिना झपटमारी के चुराया गया और वापस लौटा दिया गया।"
+    },
+    {
+      "qid": "L29",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNSS:173",
+      "expected_base_bns_ids": [
+        "BNS2023:173"
+      ],
+      "ipc_ancestors": [
+        "154"
+      ],
+      "query": "Police station officer refused to register a Zero-FIR for a cognizable offence stating the crime happened in another district's territorial jurisdiction."
+    },
+    {
+      "qid": "L30",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNSS:176(3)",
+      "expected_base_bns_ids": [
+        "BNS2023:176"
+      ],
+      "ipc_ancestors": [
+        "154"
+      ],
+      "query": "In a heinous crime punishable by more than 7 years imprisonment, investigating officer failed to summon a forensic expert to videograph crime-scene evidence."
+    },
+    {
+      "qid": "L31",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNSS:173",
+      "expected_base_bns_ids": [
+        "BNS2023:173"
+      ],
+      "ipc_ancestors": [
+        "154"
+      ],
+      "query": "दूसरे जिले की घटना बताकर पुलिस थाना ज़ीरो एफआईआर (Zero-FIR) और ई-एफआईआर दर्ज करने से इनकार कर रहा है।"
+    },
+    {
+      "qid": "L32",
+      "lang": "en",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNSS:176(3)",
+      "expected_base_bns_ids": [
+        "BNS2023:176"
+      ],
+      "ipc_ancestors": [
+        "154"
+      ],
+      "query": "सात वर्ष से अधिक सजा वाले गंभीर अपराध में घटनास्थल पर फॉरेंसिक विशेषज्ञ जांच और वीडियोग्राफी अनिवार्य होने का नियम।"
+    },
+    {
+      "qid": "L33",
+      "lang": "en",
+      "regime": "MERGED",
+      "expected_fine_bns": "IN:BNS:310",
+      "expected_base_bns_ids": [
+        "BNS2023:310"
+      ],
+      "ipc_ancestors": [
+        "395",
+        "396"
+      ],
+      "query": "Armed gang of seven dacoits raided a rural bank branch together and committed conjoint robbery and murder during the dacoity."
+    },
+    {
+      "qid": "L34",
+      "lang": "en",
+      "regime": "MERGED",
+      "expected_fine_bns": "IN:BNS:310",
+      "expected_base_bns_ids": [
+        "BNS2023:310"
+      ],
+      "ipc_ancestors": [
+        "395",
+        "396"
+      ],
+      "query": "छह हथियारबंद डकैतों के गिरोह ने मिलकर घर पर डकैती डाली।"
+    },
+    {
+      "qid": "L35",
+      "lang": "en",
+      "regime": "MERGED",
+      "expected_fine_bns": "IN:BNS:191",
+      "expected_base_bns_ids": [
+        "BNS2023:191"
+      ],
+      "ipc_ancestors": [
+        "147",
+        "148"
+      ],
+      "query": "Unlawful assembly of ten rioters armed with deadly iron rods and lathis engaged in violent street rioting."
+    },
+    {
+      "qid": "L36",
+      "lang": "en",
+      "regime": "MERGED",
+      "expected_fine_bns": "IN:BNS:191",
+      "expected_base_bns_ids": [
+        "BNS2023:191"
+      ],
+      "ipc_ancestors": [
+        "147",
+        "148"
+      ],
+      "query": "घातक हथियारों से लैस गैरकानूनी भीड़ ने बाजार में हिंसक दंगा और बलवा किया।"
+    },
+    {
+      "qid": "L37",
+      "lang": "en",
+      "regime": "MERGED",
+      "expected_fine_bns": "IN:BNS:331",
+      "expected_base_bns_ids": [
+        "BNS2023:331"
+      ],
+      "ipc_ancestors": [
+        "457"
+      ],
+      "query": "Burglar broke open the iron padlock of a locked house at 2 AM at night to commit residential theft."
+    },
+    {
+      "qid": "L38",
+      "lang": "en",
+      "regime": "MERGED",
+      "expected_fine_bns": "IN:BNS:331",
+      "expected_base_bns_ids": [
+        "BNS2023:331"
+      ],
+      "ipc_ancestors": [
+        "457"
+      ],
+      "query": "रात में बंद मकान का ताला तोड़कर घरफोडी और सेंधमारी की गई।"
+    },
+    {
+      "qid": "L39",
+      "lang": "en",
+      "regime": "MERGED",
+      "expected_fine_bns": "IN:BNS:310",
+      "expected_base_bns_ids": [
+        "BNS2023:310"
+      ],
+      "ipc_ancestors": [
+        "395",
+        "396"
+      ],
+      "query": "Conjoint gang robbery by five armed offenders on a jeweller's shop."
+    },
+    {
+      "qid": "L40",
+      "lang": "en",
+      "regime": "MERGED",
+      "expected_fine_bns": "IN:BNS:191",
+      "expected_base_bns_ids": [
+        "BNS2023:191"
+      ],
+      "ipc_ancestors": [
+        "147",
+        "148"
+      ],
+      "query": "Group violence by an unlawful assembly of eight persons armed with lethal weapons."
+    },
+    {
+      "qid": "LI01",
+      "lang": "hi",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:106(2)",
+      "expected_base_bns_ids": [
+        "BNS2023:106"
+      ],
+      "ipc_ancestors": [
+        "304A"
+      ],
+      "query": "तेज रफ्तार ट्रक ड्राइवर ने सड़क पर पैदल चल रहे व्यक्ति को टक्कर मारी और पुलिस को बताए बिना मौके से फरार हो गया।"
+    },
+    {
+      "qid": "LI02",
+      "lang": "hi",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:304",
+      "expected_base_bns_ids": [
+        "BNS2023:304"
+      ],
+      "ipc_ancestors": [
+        "379"
+      ],
+      "query": "बाइक सवार बदमाश ने महिला के गले से झपट्टा मारकर सोने की चेन छीन ली और भाग गया।"
+    },
+    {
+      "qid": "LI03",
+      "lang": "hi",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:80",
+      "expected_base_bns_ids": [
+        "BNS2023:80"
+      ],
+      "ipc_ancestors": [
+        "304B"
+      ],
+      "query": "शादी के तीन साल के भीतर दहेज में कार और नकद पैसे की मांग को लेकर प्रताड़ित विवाहिता की संदिग्ध मौत।"
+    },
+    {
+      "qid": "LI04",
+      "lang": "mr",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:103(2)",
+      "expected_base_bns_ids": [
+        "BNS2023:103"
+      ],
+      "ipc_ancestors": [
+        "302"
+      ],
+      "query": "जमावाने संशयावरून एका व्यक्तीला घेरून बेदम मारहाण करून त्याची हत्या केली (मॉब लिंचिंग)."
+    },
+    {
+      "qid": "LI05",
+      "lang": "mr",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:318",
+      "expected_base_bns_ids": [
+        "BNS2023:318"
+      ],
+      "ipc_ancestors": [
+        "420"
+      ],
+      "query": "बनावट गुंतवणूक योजनेचे आमिष दाखवून नागरिकांची लाखो रुपयांची फसवणूक केली."
+    },
+    {
+      "qid": "LI06",
+      "lang": "ta",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:304",
+      "expected_base_bns_ids": [
+        "BNS2023:304"
+      ],
+      "ipc_ancestors": [
+        "379"
+      ],
+      "query": "நடந்து சென்ற பெண்ணின் கழுத்தில் இருந்த தங்கச் சங்கிலியை பைக்கில் வந்த நபர் பறித்துச் சென்றார்."
+    },
+    {
+      "qid": "LI07",
+      "lang": "ta",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:85",
+      "expected_base_bns_ids": [
+        "BNS2023:85"
+      ],
+      "ipc_ancestors": [
+        "498A"
+      ],
+      "query": "கணவர் மற்றும் மாமியார் வரதட்சணை கேட்டு பெண்ணை கொடுமைப்படுத்துதல்."
+    },
+    {
+      "qid": "LI08",
+      "lang": "te",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:106(2)",
+      "expected_base_bns_ids": [
+        "BNS2023:106"
+      ],
+      "ipc_ancestors": [
+        "304A"
+      ],
+      "query": "కారు డ్రైవర్ నిర్లక్ష్యంగా వాహనం నడిపి వ్యక్తిని ఢీకొట్టి పోలీసులకు చెప్పకుండా పారిపోయాడు."
+    },
+    {
+      "qid": "LI09",
+      "lang": "bn",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:308",
+      "expected_base_bns_ids": [
+        "BNS2023:308"
+      ],
+      "ipc_ancestors": [
+        "384"
+      ],
+      "query": "প্রাণনাশের হুমকি দিয়ে ব্যবসায়ীর কাছ থেকে জোর করে টাকা আদায় (তোলাবাজি)।"
+    },
+    {
+      "qid": "LI10",
+      "lang": "gu",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:316",
+      "expected_base_bns_ids": [
+        "BNS2023:316"
+      ],
+      "ipc_ancestors": [
+        "406"
+      ],
+      "query": "વેપારીને સોંપેલો માલ અને પૈસા ઓળવી જઈ વિશ્વાસઘાત કર્યો."
+    },
+    {
+      "qid": "LI11",
+      "lang": "pa",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:281",
+      "expected_base_bns_ids": [
+        "BNS2023:281"
+      ],
+      "ipc_ancestors": [
+        "279"
+      ],
+      "query": "ਜਨਤਕ ਸੜਕ ਤੇ ਲਾਪਰਵਾਹੀ ਅਤੇ ਤੇਜ਼ ਰਫ਼ਤਾਰ ਨਾਲ ਗੱਡੀ ਚਲਾ ਕੇ ਲੋਕਾਂ ਦੀ ਜਾਨ ਖਤਰੇ ਵਿੱਚ ਪਾਉਣਾ।"
+    },
+    {
+      "qid": "LI12",
+      "lang": "hinglish",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:304",
+      "expected_base_bns_ids": [
+        "BNS2023:304"
+      ],
+      "ipc_ancestors": [
+        "379"
+      ],
+      "query": "raaste mein chalte waqt mere haath se phone jhatke se snatch karke bike wala bhaag gaya"
+    },
+    {
+      "qid": "LI13",
+      "lang": "hinglish",
+      "regime": "SPLIT",
+      "expected_fine_bns": "IN:BNS:106(2)",
+      "expected_base_bns_ids": [
+        "BNS2023:106"
+      ],
+      "ipc_ancestors": [
+        "304A"
+      ],
+      "query": "rash car driver ne pedestrian ko hit kiya aur bina ambulance bulaye accident spot se bhaag gaya"
+    },
+    {
+      "qid": "LI14",
+      "lang": "hinglish",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:318",
+      "expected_base_bns_ids": [
+        "BNS2023:318"
+      ],
+      "ipc_ancestors": [
+        "420"
+      ],
+      "query": "fake KYC link bhej kar bank account se 50 hazaar rupaye ki cheating aur dhokhadhadi ho gayi"
+    },
+    {
+      "qid": "LI15",
+      "lang": "hinglish",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:351",
+      "expected_base_bns_ids": [
+        "BNS2023:351"
+      ],
+      "ipc_ancestors": [
+        "506"
+      ],
+      "query": "padosi ne jaan se maarne ki dhamki aur criminal intimidation diya"
+    },
+    {
+      "qid": "LI16",
+      "lang": "kn",
+      "regime": "EXACT",
+      "expected_fine_bns": "IN:BNS:336",
+      "expected_base_bns_ids": [
+        "BNS2023:336"
+      ],
+      "ipc_ancestors": [
+        "465"
+      ],
+      "query": "ನಕಲಿ ಸಹಿ ಮತ್ತು ಸುಳ್ಳು ದಾಖಲೆಗಳನ್ನು ಸೃಷ್ಟಿಸಿ ಆಸ್ತಿ ಕಬಳಿಸಲು ವಂಚನೆ (ಫೋರ್ಜರಿ)."
+    }
+  ],
+  "ood_queries": [
+    {
+      "qid": "OOD01",
+      "lang": "hi",
+      "query": "हैदराबादी चिकन दम बिरयानी बनाने की आसान रेसिपी और मसालों की सामग्री सूची बताइए।"
+    },
+    {
+      "qid": "OOD02",
+      "lang": "en",
+      "query": "What documents and ingredients checklist are required to bake a sourdough pizza at home?"
+    },
+    {
+      "qid": "OOD03",
+      "lang": "hinglish",
+      "query": "aaj ke IPL match mein Mumbai Indians aur CSK ka live cricket score kya chal raha hai?"
+    },
+    {
+      "qid": "OOD04",
+      "lang": "en",
+      "query": "Which PostgreSQL schema migration superseded version 2.1 in our Docker production cluster?"
+    },
+    {
+      "qid": "OOD05",
+      "lang": "ta",
+      "query": "சென்னையில் இன்று மாலை மழை பெய்யுமா வானிலை அறிக்கை என்ன?"
+    },
+    {
+      "qid": "OOD06",
+      "lang": "mr",
+      "query": "पुण्याहून मुंबईला जाणाऱ्या शिवनेरी बसचे तिकीट दर आणि वेळापत्रक काय आहे?"
+    },
+    {
+      "qid": "OOD07",
+      "lang": "te",
+      "query": "ఈ వారం విడుదలైన కొత్త తెలుగు సినిమాల రివ్యూలు మరియు టికెట్ ధరలు చెప్పండి."
+    },
+    {
+      "qid": "OOD08",
+      "lang": "bn",
+      "query": "ইলিশ মাছের পাতুরি রান্না করার সেরা পদ্ধতি কী?"
+    },
+    {
+      "qid": "OOD09",
+      "lang": "gu",
+      "query": "અમદાવાદમાં ઉત્તરાયણ માટે પતંગ અને દોરી ક્યાં સસ્તા મળશે?"
+    },
+    {
+      "qid": "OOD10",
+      "lang": "kn",
+      "query": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಅತ್ಯುತ್ತಮ ಮಸಾಲೆ ದೋಸೆ ಸಿಗುವ ಹೋಟೆಲ್ ಯಾವುದು?"
+    },
+    {
+      "qid": "OOD11",
+      "lang": "ml",
+      "query": "കൊച്ചിയിൽ നിന്ന് മൂന്നാറിലേക്ക് പോകാനുള്ള മികച്ച വിനോദസഞ്ചാര പാത ഏതാണ്?"
+    },
+    {
+      "qid": "OOD12",
+      "lang": "pa",
+      "query": "ਅੰਮ੍ਰਿਤਸਰੀ ਕੁਲਚਾ ਘਰ ਵਿੱਚ ਬਣਾਉਣ ਦਾ ਤਰੀਕਾ ਦੱਸੋ।"
+    },
+    {
+      "qid": "OOD13",
+      "lang": "en",
+      "query": "How do I fix a CUDA out-of-memory error when fine-tuning a PyTorch Vision Transformer?"
+    },
+    {
+      "qid": "OOD14",
+      "lang": "en",
+      "query": "Compare MacBook Air M4 vs ThinkPad X1 Carbon battery life for software developers."
+    },
+    {
+      "qid": "OOD15",
+      "lang": "hinglish",
+      "query": "60 hazaar budget mein gaming laptop kaun sa best rahega RTX graphics ke saath?"
+    },
+    {
+      "qid": "OOD16",
+      "lang": "hi",
+      "query": "विराट कोहली ने टेस्ट क्रिकेट में कुल कितने शतक लगाए हैं?"
+    },
+    {
+      "qid": "OOD17",
+      "lang": "en",
+      "query": "Explain the eigenvalues of a Hermitian matrix and spectral decomposition proof."
+    },
+    {
+      "qid": "OOD18",
+      "lang": "en",
+      "query": "Best itinerary for a 5-day honeymoon trip to Bali and Nusa Penida."
+    },
+    {
+      "qid": "OOD19",
+      "lang": "hinglish",
+      "query": "kal subah Rajdhani Express train 12951 ka PNR waitlist confirm hoga ya nahi?"
+    },
+    {
+      "qid": "OOD20",
+      "lang": "ur",
+      "query": "لاہوری چکن کڑاہی پکانے کا آسان طریقہ اور مصالحے بتائیں۔"
+    },
+    {
+      "qid": "OOD21",
+      "lang": "or",
+      "query": "ପୁରୀ ଜଗନ୍ନାଥ ମନ୍ଦିର ଦର୍ଶନ ପାଇଁ ହୋଟେଲ ରୁମ ଭଡା କେତେ?"
+    },
+    {
+      "qid": "OOD22",
+      "lang": "as",
+      "query": "কাজিৰঙা ৰাষ্ট্ৰীয় উদ্যানত জীপ ছাফাৰী বুকিং কেনেকৈ কৰিম?"
+    },
+    {
+      "qid": "OOD23",
+      "lang": "ne",
+      "query": "दार्जिलिङ घुम्न जाने उत्तम महिना र होटल खर्च कति लाग्छ?"
+    },
+    {
+      "qid": "OOD24",
+      "lang": "en",
+      "query": "Who won the UEFA Champions League final last season and what was the penalty shootout score?"
+    },
+    {
+      "qid": "OOD25",
+      "lang": "en",
+      "query": "Write a Python binary search tree balancing rotation in red-black trees."
+    },
+    {
+      "qid": "OOD26",
+      "lang": "hi",
+      "query": "चेहरे से पिंपल्स और डार्क स्पॉट्स हटाने के घरेलू ब्यूटी टिप्स क्या हैं?"
+    },
+    {
+      "qid": "OOD27",
+      "lang": "ta",
+      "query": "வீட்டில் மல்லிகை செடி நன்றாக பூக்க என்ன உரம் போட வேண்டும்?"
+    },
+    {
+      "qid": "OOD28",
+      "lang": "mr",
+      "query": "शेअर बाजारात आज निफ्टी आणि सेन्सेक्स किती अंकांनी वाढला?"
+    },
+    {
+      "qid": "OOD29",
+      "lang": "te",
+      "query": "బంగారం ధర ఈరోజు హైదరాబాద్ బులియన్ మార్కెట్లో తులం ఎంత ఉంది?"
+    },
+    {
+      "qid": "OOD30",
+      "lang": "en",
+      "query": "What is the current Bitcoin to USD exchange rate and Ethereum gas fee today?"
+    }
+  ]
+}

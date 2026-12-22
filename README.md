@@ -1,15 +1,30 @@
-# JanSetu-Graph (`जनसेतु`) — Zero-LLM Multilingual Samyama MCP Agent, Superseding Circular & Grievance Graph
+# JanSetu-Graph (`जनसेतु`) v3.0 — Zero-LLM Multilingual Scheme, Law (`IPC→BNS`) & Grievance Graph (`5,640` Public India Records)
 
-**Built for the BharatGen `Param 2 Embedding` Embeddathon 2026 (Techfest, IIT Bombay)**  
-**Team:** `SamyamaAI` (`TM-22FC2364860` — Sandeep Kunkunuru & Madhulatha Mandarapu)  
-**🌐 Live Interactive Demo:** **[`https://jansetu-graph.azurewebsites.net`](https://jansetu-graph.azurewebsites.net)** *(Zero-LLM MCP Tab: [`/#mcp`](https://jansetu-graph.azurewebsites.net/#mcp) · Hosted 7-Slide Deck: [`/deck.pdf`](https://jansetu-graph.azurewebsites.net/deck.pdf) · Guide & FAQ: [`/#guide`](https://jansetu-graph.azurewebsites.net/#guide))*  
-**Core Stack:** **BharatGen `Param 2 Embedding` (`param2-embedding`, `2,048`-d, `22 + EN` languages)** × **[`Samyama Graph`](https://github.com/samyama-ai/samyama-graph) (`Apache-2.0`, Pure Rust HNSW + CSR Property Graph + JSON-RPC 2.0 MCP Server)** — **100% Zero-LLM, Zero-Reranker**
+> **When a citizen asks for a welfare scheme or criminal law in their own Indian language, flat vector search recommends expired circulars or schemes from the wrong state `26%–33%` of the time. `JanSetu-Graph` resolves the active, state-valid rule across `5,640` public records in `<2.5 ms` with zero LLMs.**
+
+**🌐 Live Interactive App (Type Any Question Live — Zero API Key Needed):** **[`https://jansetu-graph.azurewebsites.net`](https://jansetu-graph.azurewebsites.net)** *(Zero-LLM MCP Router: [`/#mcp`](https://jansetu-graph.azurewebsites.net/#mcp) · 7-Slide PDF Deck: [`/deck.pdf`](https://jansetu-graph.azurewebsites.net/deck.pdf) · Guide & FAQ: [`/#guide`](https://jansetu-graph.azurewebsites.net/#guide))*  
+**📄 Peer-Grade Systems Preprint (`arXiv`):** **[`arXiv:2612.29724`](https://arxiv.org/abs/2612.29724)** *(16 pages · `cs.CL` / `cs.DB` / `cs.IR` — Madhulatha Mandarapu & Sandeep Kunkunuru)*  
+**🎥 Recorded Walkthrough (`MP4`):** **[`extra/jansetu-graph-v3-demo.mp4`](extra/jansetu-graph-v3-demo.mp4)** · **Team:** `SamyamaAI` (`TM-22FC2364860`, BharatGen `Param 2` Embeddathon 2026, Techfest IIT Bombay)
+
+[![JanSetu-Graph v3.0 Live Walkthrough — 5,640 Public India Records in Pure-Rust Samyama Graph](docs/jansetu-graph-v3-demo.gif)](extra/jansetu-graph-v3-demo.mp4)
+
+### At a Glance: `5,640`-Record Real India Benchmark & Zero-LLM Guarantees ([`evaluation/EVALUATION.md`](evaluation/EVALUATION.md))
+
+| Dimension | Verified Evidence in This Repository |
+|---|---|
+| **Real National Scale (`5,640` Public Records, `5,970` Nodes / `9,854` Edges)** | **`4,693` Central & State `myScheme.gov.in` schemes** across all `37` States/UTs + **`358` full `BNS 2023` statutory sections** + **`589` `CC-BY-4.0` Supreme Court of India judgments** + `21` superseding circulars & `36` cross-lingual civic complaints in pure-Rust [`Samyama Graph v1.18.0`](https://github.com/samyama-ai/samyama-graph) (`Apache-2.0`). |
+| **`myScheme-4693` Cross-State & Multilingual Accuracy (`144` Locked Qs, `15` Langs)** | **Keyword `BM25`:** `22.9%` Hit@1 (`28.5%` Hit@5, `27.8%` state-valid) · **Flat `BAAI/bge-m3` (`1,024`-d):** `56.3%` Hit@1 (`79.2%` Hit@5, `73.6%` state-valid — wrong state `26.4%` of the time!) · **`Samyama Graph` (`:APPLICABLE_IN` Walk):** **`78.5%` Hit@1 (`+22.2 pp`) · `92.4%` Hit@5 · `100.0%` State-Valid@1** (`95%` bootstrap CIs & failure cases in [`evaluation/EVALUATION.md`](evaluation/EVALUATION.md)). Even a `4.8×` smaller `118M` encoder + `Samyama Graph` (`66.0%` Hit@1 / `87.5%` Hit@5) beats flat `568M` `bge-m3`! |
+| **`BNS-358` + `SC-589` Precedent Chaining & Deep-Quantile Abstention** | Traversing `(BNS)<-[:SUCCEEDED_BY]-(IPC)<-[:CITES_STATUTE]-(SC)` lifts historical Supreme Court precedent recall across the 2024 `IPC → BNS` boundary from **`0.0%` (Flat Vector) → `75.0%`** (`100%` of top-5 statutory hits). Deep-quantile (`k=150..450`) + contrastive gating fixes sibling-cluster tail collapse at `N=4,693` (**`40.8% → 96.7%` Open-Set Abstention F1**). |
+| **`Param 2` (`2,048`-d) `24`-Language Benchmark & Post-Contest Live Bridge** | **`100.0%`** active-rule & Zero-LLM JSON-RPC 2.0 `MCP` dispatch (`~1.45 ms`) across all `22` Scheduled Indian Languages + EN + Hinglish (`78` queries, `254` cached `param2-embedding` vectors). For brand-new typed queries after the event API closed, fails over in **`~20 ms` (`0` HTTP 502s)** to an in-container open-weight CPU bridge (`multilingual-e5-small`). |
+
+<details>
+<summary><b>📸 Static High-Resolution Screen Previews (Click to Expand)</b></summary>
 
 ![JanSetu-Graph Zero-LLM Multilingual Samyama MCP Dispatch](docs/jansetu-mcp-dispatch.png)
-
 ![JanSetu-Graph Cross-Lingual Amendment Explorer](docs/jansetu-ui-preview.png)
-
 ![JanSetu-Graph Multilingual Grievance Crisis Constellation](docs/jansetu-crisis-constellation.png)
+
+</details>
 
 ---
 
