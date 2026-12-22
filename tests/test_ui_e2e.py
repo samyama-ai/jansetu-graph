@@ -80,13 +80,14 @@ def test_01_healthz_contract() -> None:
     assert int(hz.get("public_records_4k", 0)) == 5640, f"Expected 5640 public records, got {hz}"
     assert int(hz.get("mcp_tools", 0)) == 6, f"Expected 6 MCP tools, got {hz}"
 
-    # Verify hosted 7-slide PDF deck (/deck.pdf) is served inline directly by the app
-    pdf_req = urllib.request.Request(f"{BASE_URL}/deck.pdf", headers={"User-Agent": "JanSetu-E2E/2.4"})
-    with urllib.request.urlopen(pdf_req, timeout=25.0) as pdf_resp:
-        assert pdf_resp.status == 200
-        assert "application/pdf" in (pdf_resp.headers.get("Content-Type") or "")
-        head_bytes = pdf_resp.read(16)
-        assert head_bytes.startswith(b"%PDF-"), f"Invalid PDF magic bytes on /deck.pdf: {head_bytes!r}"
+    # Verify hosted research paper PDF (/paper.pdf and legacy /deck.pdf alias) is served inline directly by the app
+    for pdf_path in ("/paper.pdf", "/deck.pdf"):
+        pdf_req = urllib.request.Request(f"{BASE_URL}{pdf_path}", headers={"User-Agent": "JanSetu-E2E/3.0"})
+        with urllib.request.urlopen(pdf_req, timeout=25.0) as pdf_resp:
+            assert pdf_resp.status == 200
+            assert "application/pdf" in (pdf_resp.headers.get("Content-Type") or "")
+            head_bytes = pdf_resp.read(16)
+            assert head_bytes.startswith(b"%PDF-"), f"Invalid PDF magic bytes on {pdf_path}: {head_bytes!r}"
 
 
 def test_02_audit_zero_llm_contract() -> None:
@@ -336,7 +337,7 @@ def test_05_browser_ui_layout_tooltips_themes_and_flows() -> None:
                 assert guide_check["legendVisible"] is True
                 assert guide_check["faqCount"] >= 7, f"Expected >=7 FAQ items, got {guide_check}"
                 assert guide_check["qsCards"] == 3, f"Expected 3 QuickStart visual cue cards, got {guide_check}"
-                assert guide_check["deckHref"] == "/deck.pdf", f"Missing /deck.pdf menu button: {guide_check}"
+                assert guide_check["deckHref"] == "/paper.pdf", f"Missing /paper.pdf menu button: {guide_check}"
                 assert guide_check["isClosed"] is True, f"Guide modal failed to close: {guide_check}"
 
                 await eval_js("document.getElementById('tabBtn-audit').click()")

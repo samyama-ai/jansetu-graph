@@ -1,4 +1,4 @@
-"""Flagship Civic & Legal-DPI Interactive Web UI for JanSetu-Graph v2.4 (BharatGen Param 2 Embeddathon 2026).
+"""Flagship Civic & Legal-DPI Interactive Web UI for JanSetu-Graph v3.0 (Samyama.AI Research Release).
 
 Design Principles:
   - Immediate first-visit clarity via a 3-step Visual Getting Started strip + interactive `📖 Guide & FAQ` modal.
@@ -12,7 +12,7 @@ UI_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JanSetu-Graph (जनसेतु) · Param 2 Embedding × Samyama Graph</title>
+  <title>JanSetu-Graph (जनसेतु) · Zero-LLM Graph-Routed MCP · Samyama.AI</title>
   <style>
     :root {
       --bg: #070b14;
@@ -511,7 +511,8 @@ UI_HTML = r"""<!DOCTYPE html>
     </div>
     <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
       <span id="hdrStats" class="meta">Connecting...</span>
-      <a class="guide-btn" href="/deck.pdf" target="_blank" rel="noopener" id="deckBtn" style="text-decoration:none;">📊 Slides (PDF)</a>
+      <a class="guide-btn" href="/paper.pdf" target="_blank" rel="noopener" id="deckBtn" style="text-decoration:none;">📄 Paper (PDF)</a>
+      <a class="guide-btn" href="https://arxiv.org/abs/2612.29724" target="_blank" rel="noopener" style="text-decoration:none;">🔗 arXiv</a>
       <button class="guide-btn" type="button" onclick="openGuideModal('quickstart')" id="guideBtn">📖 Guide &amp; FAQ</button>
       <button class="theme-btn" type="button" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
     </div>
@@ -567,9 +568,9 @@ UI_HTML = r"""<!DOCTYPE html>
         <span class="meta">Click any live scenario below to watch <b>Param 2 Embedding + Samyama Graph</b> solve what keyword &amp; flat vector search miss:</span>
       </div>
       <div class="qs-actions">
-        <a class="qs-link-btn" href="/deck.pdf" target="_blank" rel="noopener" style="text-decoration:none;">📊 7-Slide Deck (PDF)</a>
+        <a class="qs-link-btn" href="/paper.pdf" target="_blank" rel="noopener" style="text-decoration:none;">📄 Research Paper (PDF)</a>
         <button type="button" class="qs-link-btn" onclick="openGuideModal('legend')">🎨 Visual Legend &amp; User Guide</button>
-        <button type="button" class="qs-link-btn" onclick="openGuideModal('faq')">❓ Judge FAQ</button>
+        <button type="button" class="qs-link-btn" onclick="openGuideModal('faq')">❓ Architecture FAQ</button>
         <button type="button" class="qs-close-btn" onclick="toggleQuickStart(false)" aria-label="Hide quick start">Hide ✕</button>
       </div>
     </div>
@@ -843,10 +844,10 @@ UI_HTML = r"""<!DOCTYPE html>
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <div>
-          <h3 style="margin:0; font-size:17px;">BharatGen Embeddathon Single-Model Compliance Ledger
+          <h3 style="margin:0; font-size:17px;">Zero-LLM Single-Encoder Verification Ledger
             <button type="button" class="info-btn" aria-label="Audit ledger info"
-              data-tip-title="Tamper-Evident Model Call Disclosure"
-              data-tip="Per BharatGen Embeddathon rules, Param 2 Embedding is the ONLY AI model invoked anywhere in this system. Every API call is logged with UTC timestamp, purpose, token count, and latency in logs/model_call_audit.jsonl and exposed at GET /api/audit.">i</button>
+              data-tip-title="Tamper-Evident Zero-LLM Runtime Verification"
+              data-tip="Verifies that zero generative LLMs and zero cross-encoder rerankers are invoked anywhere in the pipeline. Every dense embedding invocation is logged with UTC timestamp, purpose, token count, and latency in logs/model_call_audit.jsonl and exposed at GET /api/audit.">i</button>
           </h3>
           <div class="meta">Live runtime verification from <code>logs/model_call_audit.jsonl</code> &amp; <code>Samyama Graph v1.18.0</code> storage engine.</div>
         </div>
@@ -1887,9 +1888,9 @@ document.addEventListener('keydown', (ev) => {
     <div class="modal-nav">
       <button type="button" class="m-tab-btn active" id="guideTab-quickstart" onclick="switchGuideSection('quickstart')">🚀 1. Getting Started &amp; Visual Cues</button>
       <button type="button" class="m-tab-btn" id="guideTab-legend" onclick="switchGuideSection('legend')">🧭 2. Four-Tab User Guide</button>
-      <button type="button" class="m-tab-btn" id="guideTab-faq" onclick="switchGuideSection('faq')">❓ 3. Judge &amp; User FAQ (7 Q&amp;As)</button>
-      <a class="m-tab-btn" href="/deck.pdf" target="_blank" rel="noopener" style="text-decoration:none;">📊 Open 7-Slide Deck (PDF) ↗</a>
-      <a class="m-tab-btn" href="/deck.pptx" style="text-decoration:none;">⬇ PPTX</a>
+      <button type="button" class="m-tab-btn" id="guideTab-faq" onclick="switchGuideSection('faq')">❓ 3. Architecture &amp; User FAQ (7 Q&amp;As)</button>
+      <a class="m-tab-btn" href="/paper.pdf" target="_blank" rel="noopener" style="text-decoration:none;">📄 Research Paper (PDF) ↗</a>
+      <a class="m-tab-btn" href="https://arxiv.org/abs/2612.29724" target="_blank" rel="noopener" style="text-decoration:none;">arXiv:2612.29724 ↗</a>
     </div>
 
     <div class="modal-body">
@@ -1974,7 +1975,7 @@ document.addEventListener('keydown', (ev) => {
         </div>
       </div>
 
-      <!-- PANE 3: JUDGE & USER FAQ -->
+      <!-- PANE 3: ARCHITECTURE & USER FAQ -->
       <div id="guidePane-faq" class="hidden">
         <div class="faq-item">
           <div class="faq-q">Q1. Does JanSetu-Graph use any LLM, chatbot, speech model, or neural reranker anywhere?</div>
@@ -1997,8 +1998,8 @@ document.addEventListener('keydown', (ev) => {
           <div class="faq-a"><b>All 22 Scheduled Languages of India's 8th Schedule</b> (Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani, Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit, Santali, Sindhi, Tamil, Telugu, Urdu) plus <b>English</b> and Romanized <b>Hinglish</b> — including direct <code>Hindi → Tamil</code> and <code>Kannada → Marathi</code> retrieval without English translation.</div>
         </div>
         <div class="faq-item">
-          <div class="faq-q">Q6. Do judges need an AWS server, local setup, or active event API key after 9:00 PM cutoff?</div>
-          <div class="faq-a"><b>No setup needed.</b> Both FastAPI and the pure-Rust <code>Samyama Graph</code> engine run inside this single Always-On cloud container, pre-seeded with <b>254 verified 2,048-d Param 2 vectors</b> so all 34 UI demo chips and all 78 evaluation queries continue running live in <code>&lt;2 ms</code> even after event API keys expire.</div>
+          <div class="faq-q">Q6. Do users need a local GPU, external database, or paid API key to try JanSetu-Graph?</div>
+          <div class="faq-a"><b>No setup or API key needed.</b> FastAPI, the pure-Rust <code>Samyama Graph v1.18.0</code> engine (<code>5,970</code> nodes / <code>9,854</code> edges across <code>5,640</code> real public India records), <b>254 pre-seeded 2,048-d Param 2 vectors</b>, and an in-container open-weight CPU encoder bridge (<code>multilingual-e5-small</code>) all run self-contained inside this single cloud container.</div>
         </div>
         <div class="faq-item" style="margin-bottom:0;">
           <div class="faq-q">Q7. Can external AI hosts or scripts call the MCP server directly?</div>

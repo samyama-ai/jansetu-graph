@@ -431,7 +431,7 @@ class Catalog4KManager:
         query_text: str,
         top_k: int = 3,
     ) -> dict[str, Any]:
-        """Zero-502 live fallback for Tab 1 `/api/search` when BharatGen's contest API host is offline!"""
+        """Zero-502 live fallback for Tab 1 `/api/search` when the external Param 2 API host is offline."""
         self.ensure_data_loaded()
         t0 = time.perf_counter()
         qvec, enc_ms = self.encode_query_384(query_text)

@@ -2,9 +2,9 @@
 
 > **When a citizen asks for a welfare scheme or criminal law in their own Indian language, flat vector search recommends expired circulars or schemes from the wrong state `26%–33%` of the time. `JanSetu-Graph` resolves the active, state-valid rule across `5,640` public records in `<2.5 ms` with zero LLMs.**
 
-**🌐 Live Interactive App (Type Any Question Live — Zero API Key Needed):** **[`https://jansetu-graph.azurewebsites.net`](https://jansetu-graph.azurewebsites.net)** *(Zero-LLM MCP Router: [`/#mcp`](https://jansetu-graph.azurewebsites.net/#mcp) · 7-Slide PDF Deck: [`/deck.pdf`](https://jansetu-graph.azurewebsites.net/deck.pdf) · Guide & FAQ: [`/#guide`](https://jansetu-graph.azurewebsites.net/#guide))*  
-**📄 Peer-Grade Systems Preprint (`arXiv`):** **[`arXiv:2612.29724`](https://arxiv.org/abs/2612.29724)** *(16 pages · `cs.CL` / `cs.DB` / `cs.IR` — Madhulatha Mandarapu & Sandeep Kunkunuru)*  
-**🎥 Recorded Walkthrough (`MP4`):** **[`extra/jansetu-graph-v3-demo.mp4`](extra/jansetu-graph-v3-demo.mp4)** · **Team:** `SamyamaAI` (`TM-22FC2364860`, BharatGen `Param 2` Embeddathon 2026, Techfest IIT Bombay)
+**🌐 Live Interactive App (Type Any Question Live — Zero API Key Needed):** **[`https://jansetu-graph.azurewebsites.net`](https://jansetu-graph.azurewebsites.net)** *(Zero-LLM MCP Router: [`/#mcp`](https://jansetu-graph.azurewebsites.net/#mcp) · Research Paper PDF: [`/paper.pdf`](https://jansetu-graph.azurewebsites.net/paper.pdf) · Guide & FAQ: [`/#guide`](https://jansetu-graph.azurewebsites.net/#guide))*  
+**📄 Peer-Grade Systems Preprint (`arXiv`):** **[`arXiv:2612.29724`](https://arxiv.org/abs/2612.29724)** *(16 pages · `cs.CL` / `cs.DB` / `cs.IR` — Madhulatha Mandarapu & Sandeep Kunkunuru, Samyama.AI)*  
+**🎥 Recorded Walkthrough (`MP4`):** **[`extra/jansetu-graph-v3-demo.mp4`](extra/jansetu-graph-v3-demo.mp4)** · **Engine:** [`Samyama Graph v1.18.0`](https://github.com/samyama-ai/samyama-graph) (`Apache-2.0`, Pure Rust)
 
 [![JanSetu-Graph v3.0 Live Walkthrough — 5,640 Public India Records in Pure-Rust Samyama Graph](docs/jansetu-graph-v3-demo.gif)](extra/jansetu-graph-v3-demo.mp4)
 
@@ -15,7 +15,7 @@
 | **Real National Scale (`5,640` Public Records, `5,970` Nodes / `9,854` Edges)** | **`4,693` Central & State `myScheme.gov.in` schemes** across all `37` States/UTs + **`358` full `BNS 2023` statutory sections** + **`589` `CC-BY-4.0` Supreme Court of India judgments** + `21` superseding circulars & `36` cross-lingual civic complaints in pure-Rust [`Samyama Graph v1.18.0`](https://github.com/samyama-ai/samyama-graph) (`Apache-2.0`). |
 | **`myScheme-4693` Cross-State & Multilingual Accuracy (`144` Locked Qs, `15` Langs)** | **Keyword `BM25`:** `22.9%` Hit@1 (`28.5%` Hit@5, `27.8%` state-valid) · **Flat `BAAI/bge-m3` (`1,024`-d):** `56.3%` Hit@1 (`79.2%` Hit@5, `73.6%` state-valid — wrong state `26.4%` of the time!) · **`Samyama Graph` (`:APPLICABLE_IN` Walk):** **`78.5%` Hit@1 (`+22.2 pp`) · `92.4%` Hit@5 · `100.0%` State-Valid@1** (`95%` bootstrap CIs & failure cases in [`evaluation/EVALUATION.md`](evaluation/EVALUATION.md)). Even a `4.8×` smaller `118M` encoder + `Samyama Graph` (`66.0%` Hit@1 / `87.5%` Hit@5) beats flat `568M` `bge-m3`! |
 | **`BNS-358` + `SC-589` Precedent Chaining & Deep-Quantile Abstention** | Traversing `(BNS)<-[:SUCCEEDED_BY]-(IPC)<-[:CITES_STATUTE]-(SC)` lifts historical Supreme Court precedent recall across the 2024 `IPC → BNS` boundary from **`0.0%` (Flat Vector) → `75.0%`** (`100%` of top-5 statutory hits). Deep-quantile (`k=150..450`) + contrastive gating fixes sibling-cluster tail collapse at `N=4,693` (**`40.8% → 96.7%` Open-Set Abstention F1**). |
-| **`Param 2` (`2,048`-d) `24`-Language Benchmark & Post-Contest Live Bridge** | **`100.0%`** active-rule & Zero-LLM JSON-RPC 2.0 `MCP` dispatch (`~1.45 ms`) across all `22` Scheduled Indian Languages + EN + Hinglish (`78` queries, `254` cached `param2-embedding` vectors). For brand-new typed queries after the event API closed, fails over in **`~20 ms` (`0` HTTP 502s)** to an in-container open-weight CPU bridge (`multilingual-e5-small`). |
+| **`Param 2` (`2,048`-d) `24`-Language Benchmark & Self-Contained Live CPU Bridge** | **`100.0%`** active-rule & Zero-LLM JSON-RPC 2.0 `MCP` dispatch (`~1.45 ms`) across all `22` Scheduled Indian Languages + EN + Hinglish (`78` queries, `254` pre-seeded `param2-embedding` vectors). For arbitrary live custom queries when external embedding gateways are offline, executes in **`~20 ms` (`0` HTTP 502s)** via an in-container open-weight CPU bridge (`multilingual-e5-small`). |
 
 <details>
 <summary><b>📸 Static High-Resolution Screen Previews (Click to Expand)</b></summary>
@@ -206,9 +206,9 @@ flowchart TB
 
 ---
 
-## 3. Mandatory Model-Call Compliance Disclosure (Embeddathon Rulebook)
+## 3. Zero-LLM Runtime Architecture & Model-Call Audit Ledger
 
-Per the official BharatGen Embeddathon rules (*"The README must list every call the product makes to a model"*):
+Every model invocation in `JanSetu-Graph` is auditable via `logs/model_call_audit.jsonl` and `GET /api/audit`:
 
 | Runtime Component | AI Model Called | Endpoint | Purpose |
 |---|---|---|---|
@@ -236,7 +236,7 @@ Evaluated live on **`param2-embedding` (`2,048`-d)** across **all `22` Scheduled
 | **Zero-LLM Samyama MCP Dispatch (`28` Qs, `6` MCP tools)** | **Joint Tool + Typed Slot Accuracy** | `0.0%` (no typed slot binding) | `0.0%` (needs LLM slot JSON) | **`100.0%` (`28/28`)** (`~1.45 ms` HNSW) |
 | **MCP Adversarial Verb-Frame Traps (`4` OOD Qs)** | **`no_matching_tool` Abstention** | `0.0%` (matches verb keywords) | `0.0%` (tool-only false match) | **`100.0%` (`4/4`)** |
 
-See [`evaluation/EVALUATION.md`](evaluation/EVALUATION.md) and [`evaluation/evaluation_report.json`](evaluation/evaluation_report.json) for **every test query, what Keyword `BM25`, Flat Vector, and `JanSetu-Graph` returned, and how often each was right** (e.g., Telugu senior citizen query `Q02` where `BM25` falsely matched the `72`-hour Crop Insurance rule solely on the numeral `"72"`, while `Param 2 + Samyama Graph` resolved the active `70+` Ayushman Vay Vandana circular). Slide deck available in [`extra/JanSetu_Graph_BharatGen_Embeddathon_2026.pdf`](extra/JanSetu_Graph_BharatGen_Embeddathon_2026.pdf) and [`extra/JanSetu_Graph_BharatGen_Embeddathon_2026.pptx`](extra/JanSetu_Graph_BharatGen_Embeddathon_2026.pptx).
+See [`evaluation/EVALUATION.md`](evaluation/EVALUATION.md), [`evaluation/eval_4k_report.json`](evaluation/eval_4k_report.json), and [`evaluation/evaluation_report.json`](evaluation/evaluation_report.json) for **every test query, what Keyword `BM25`, Flat Vector, and `JanSetu-Graph` returned, and full bootstrap `95%` confidence intervals** (e.g., Telugu senior citizen query `Q02` where `BM25` falsely matched the `72`-hour Crop Insurance rule solely on the numeral `"72"`, while `Param 2 + Samyama Graph` resolved the active `70+` Ayushman Vay Vandana circular). Full systems research paper available at [`arXiv:2612.29724`](https://arxiv.org/abs/2612.29724) and [`extra/JanSetu_Graph_Zero_LLM_MCP_Paper.pdf`](extra/JanSetu_Graph_Zero_LLM_MCP_Paper.pdf).
 
 ---
 
@@ -245,14 +245,14 @@ See [`evaluation/EVALUATION.md`](evaluation/EVALUATION.md) and [`evaluation/eval
 ### Option A — Single-Container Docker (`Samyama Graph` + `JanSetu-Graph` Bundled)
 ```bash
 docker build -t jansetu-graph .
-docker run --rm -p 7860:7860 -e PARAM_API_KEY="<your-event-api-key>" jansetu-graph
-# Open http://127.0.0.1:7860 (also works without PARAM_API_KEY for all 254 pre-cached Param 2 vectors, 78-query benchmark & all UI chips!)
+docker run --rm -p 7860:7860 jansetu-graph
+# Open http://127.0.0.1:7860 — self-contained with 5,640 public records, 254 pre-seeded Param 2 vectors & in-container CPU encoder bridge!
 ```
 
 ### Option B — Local Python + Samyama Container (`eval/run_evaluation.py` + `:8090`)
 ```bash
-# 1. Export your Techfest Param 2 Embedding API key (supports PARAM_API_KEY or BHARATGEN_API_KEY, or .env file)
-export PARAM_API_KEY="<your-event-api-key>"
+# 1. Optional: Export your Param 2 Embedding API key (or omit to use pre-seeded vectors + local CPU bridge)
+export PARAM_API_KEY="<your-api-key>"
 export BHARATGEN_API_URL="https://api-3cf4b59f.bharatgen.com/v1/embeddings"
 export BHARATGEN_EMBED_MODEL="param2-embedding"
 
@@ -298,8 +298,8 @@ When you open [`https://jansetu-graph.azurewebsites.net`](https://jansetu-graph.
   **No — strictly `0`.** `Param 2 Embedding` (`param2-embedding`, `2,048`-d) is the sole AI model in the product. Every amendment walk, MCP tool+slot binding, abstention check, and PageRank crisis headline is deterministic math and pure-Rust graph traversal inside Apache-2.0 `Samyama Graph v1.18.0`.
 - **Q2: Why not just use Simple Keyword Search (`BM25`) or plain Vector Search?**  
   On our `78`-query `24`-language evaluation ([`evaluation/EVALUATION.md`](evaluation/EVALUATION.md)), **Simple Keyword Search (`Okapi BM25`)** gets only **`54.0%`** Recall@1 (for instance, matching Telugu query `Q02` about a `72`-year senior's Ayushman card to *72-Hour Crop Insurance* solely on the numeral `"72"`!). **Flat Vector Search** reaches `86.5%` Recall@1 across scripts, but drops to **`66.7%`** on amended circulars and **`0.0%`** on out-of-domain abstention. **`Param 2 + Samyama Graph` achieves `100.0%` across every pillar.**
-- **Q3: Do judges or users need a separate cloud database or active event API key after the `9:00 PM` deadline?**  
-  **No.** Both FastAPI and the pure-Rust `Samyama Graph` binary run inside one self-contained Always-On cloud container (`https://jansetu-graph.azurewebsites.net`), pre-seeded with `254` verified `2,048`-d `Param 2` vectors (`data/param2_seed_vectors.json.gz`) so all `34` UI demo chips and all `78` benchmark queries continue running live in `<2 ms` even after event API keys expire.
+- **Q3: Do users need an external cloud database, local GPU, or paid API key to try `JanSetu-Graph`?**  
+  **No.** FastAPI, the pure-Rust `Samyama Graph v1.18.0` binary (`5,970` nodes / `9,854` edges), `254` pre-seeded `2,048`-d `Param 2` vectors (`data/param2_seed_vectors.json.gz`), and an in-container open-weight CPU encoder bridge (`multilingual-e5-small`) all run inside one self-contained container (`https://jansetu-graph.azurewebsites.net`).
 
 ---
 

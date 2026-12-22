@@ -1,6 +1,6 @@
 # JanSetu-Graph (`जनसेतु`) v3.0 — Full `5,640`-Record National Scale & `24`-Language `Param 2` Evaluation
 
-- **Primary Contest Embedding Model:** `param2-embedding` (`2,048`-d via BharatGen API, `254` pre-seeded vectors across `24` language varieties)
+- **Tier-1 Sovereign Indic Embedding Model:** `param2-embedding` (`2,048`-d via BharatGen API, `254` pre-seeded vectors across `24` language varieties)
 - **Full-Catalogue Multi-Encoder Evaluation (`5,640` Real Public India Records):** Open-weight MIT `BAAI/bge-m3` (`1,024`-d, `568M` params) & `intfloat/multilingual-e5-small` (`384`-d, `118M` params, in-container live zero-key CPU bridge)
 - **Graph & Vector Engine:** `Samyama Graph v1.18.0` (`Apache-2.0`, Pure Rust — `0` neural weights in DB, `5,970` nodes, `9,854` edges)
 - **Single-Model / Zero-LLM Compliance:** `LLM calls = 0` · `Reranker calls = 0`
@@ -44,7 +44,7 @@ To verify real-world retrieval & graph disambiguation at national catalogue scal
 
 ---
 
-## 1. Original Contest Benchmark (`Param 2` `2,048`-d on `JanSetu-24L` — `78` Queries Across All `22` Scheduled Languages + EN + Hinglish)
+## 1. Tier-1 Sovereign Indic Benchmark (`Param 2` `2,048`-d on `JanSetu-24L` — `78` Queries Across All `22` Scheduled Languages + EN + Hinglish)
 
 | Benchmark Pillar | Metric | Simple Keyword Search (`BM25`) | Flat `Param 2` Vector Baseline | `Param 2` + `Samyama Graph` (`JanSetu-Graph`) |
 |---|---|---:|---:|---:|

@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Exclusive Model Client & Tamper-Evident Model-Call Audit Logger for BharatGen Embeddathon 2026.
+"""Dense Embedding Client & Tamper-Evident Zero-LLM Audit Logger for JanSetu-Graph (`Samyama.AI`).
 
-STRICT RULE COMPLIANCE (`bharatgen.com/events/embeddathon/`):
-  - In production (`mode="param2"`, the default), `Param 2 Embedding` is the ONLY AI model called
-    anywhere in the system. Zero LLMs, zero secondary embedding models, zero neural re-rankers.
-  - Every network call to `Param 2 Embedding` is logged to `logs/model_call_audit.jsonl` and cached
-    in SQLite (`data/param2_cache.sqlite3`) so duplicate texts never waste event API quota.
-  - For offline CI / pre-6pm smoke verification BEFORE the event API key is emailed (`JANSETU_DRYRUN_SMOKE=1`),
+ZERO-LLM ARCHITECTURE INVARIANT:
+  - Zero generative LLMs and zero neural cross-encoder rerankers are called anywhere in the runtime.
+  - Every network call to the upstream `Param 2 Embedding` gateway is logged to `logs/model_call_audit.jsonl`
+    and cached in SQLite (`data/param2_cache.sqlite3`).
+  - For deterministic offline CI smoke verification (`JANSETU_DRYRUN_SMOKE=1`),
     a purely mathematical deterministic Unicode character/concept hashing projection (`Zero-Weights`)
     verifies Samyama Graph HNSW, Cypher `:SUPERSEDED_BY` traversal, PageRank medoids, and UI rendering.
 """
@@ -203,10 +202,10 @@ class Param2EmbedClient:
 
     def _call_param2_http(self, texts: list[str], purpose: str = "query") -> tuple[list[list[float]], int, float]:
         if self._upstream_dead:
-            raise RuntimeError("Param 2 contest API host offline (fast circuit-breaker active).")
+            raise RuntimeError("Upstream Param 2 API host offline (fast circuit-breaker active).")
         if not self.api_key:
             raise RuntimeError(
-                "BHARATGEN_API_KEY / PARAM_API_KEY is not set. Export PARAM_API_KEY='<your-techfest-key>' "
+                "BHARATGEN_API_KEY / PARAM_API_KEY is not set. Export PARAM_API_KEY='<your-api-key>' "
                 "(or set JANSETU_DRYRUN_SMOKE=1 strictly for pre-launch offline CI verification)."
             )
         prefixed_texts = self._apply_role_prefix(texts, purpose)
@@ -227,7 +226,7 @@ class Param2EmbedClient:
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "JanSetuGraph/2.3 (BharatGen-Embeddathon; +https://samyama.ai)",
+            "User-Agent": "JanSetuGraph/3.0 (Samyama.AI Research; +https://samyama.ai)",
             "Authorization": f"Bearer {self.api_key}",
         }
 
@@ -254,7 +253,7 @@ class Param2EmbedClient:
                 last_err = exc
                 if "no address associated with hostname" in str(exc).lower() or "name or service not known" in str(exc).lower():
                     self._upstream_dead = True
-                    raise RuntimeError(f"Param 2 contest host DNS offline: {exc}") from exc
+                    raise RuntimeError(f"Upstream Param 2 host DNS offline: {exc}") from exc
                 if attempt + 1 < max_retries:
                     time.sleep(min(12.0, 1.0 * (2 ** attempt)))
                     continue

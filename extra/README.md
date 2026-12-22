@@ -1,5 +1,6 @@
-# `extra/` — Jury Presentation Deck & Screenshots
+# `extra/` — Research Paper Preprint & Recorded Demo Walkthrough
 
-- **Presentation Deck (PowerPoint `16:9`):** [`JanSetu_Graph_BharatGen_Embeddathon_2026.pptx`](JanSetu_Graph_BharatGen_Embeddathon_2026.pptx)
-- **Presentation Deck (PDF `16:9`):** [`JanSetu_Graph_BharatGen_Embeddathon_2026.pdf`](JanSetu_Graph_BharatGen_Embeddathon_2026.pdf)
+- **Peer-Grade Research Preprint (`arXiv:2612.29724`, PDF):** [`JanSetu_Graph_Zero_LLM_MCP_Paper.pdf`](JanSetu_Graph_Zero_LLM_MCP_Paper.pdf)
+- **HD Recorded Walkthrough (`1440×900` H.264 MP4):** [`jansetu-graph-v3-demo.mp4`](jansetu-graph-v3-demo.mp4)
+- **Animated Walkthrough GIF:** [`../docs/jansetu-graph-v3-demo.gif`](../docs/jansetu-graph-v3-demo.gif)
 - **High-Resolution UI Screenshots:** [`../docs/jansetu-ui-preview.png`](../docs/jansetu-ui-preview.png), [`../docs/jansetu-mcp-dispatch.png`](../docs/jansetu-mcp-dispatch.png), [`../docs/jansetu-crisis-constellation.png`](../docs/jansetu-crisis-constellation.png)

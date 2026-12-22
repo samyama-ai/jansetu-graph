@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FastAPI Interactive Server for JanSetu-Graph (`जनसेतु`) — BharatGen Param 2 Embeddathon 2026.
+"""FastAPI Interactive Server for JanSetu-Graph (`जनसेतु`) — Samyama.AI Zero-LLM Graph-Routed MCP Release.
 
 Exposes:
   - `GET  /`                     -> Flagship Multilingual Citizen & Officer Web Dashboard (SVG Subgraphs + Zero-LLM MCP Agent + Constellation)
@@ -18,6 +18,7 @@ from __future__ import annotations
 from collections import defaultdict, deque
 import os
 from pathlib import Path
+import threading
 import time
 from typing import Any
 
@@ -29,14 +30,23 @@ from jansetu.graph_engine import SamyamaCivicGraphEngine
 from jansetu.ui_template import UI_HTML
 
 ROOT_DIR = Path(__file__).resolve().parent
-DECK_PDF = ROOT_DIR / "extra" / "JanSetu_Graph_BharatGen_Embeddathon_2026.pdf"
-DECK_PPTX = ROOT_DIR / "extra" / "JanSetu_Graph_BharatGen_Embeddathon_2026.pptx"
+PAPER_PDF = ROOT_DIR / "extra" / "JanSetu_Graph_Zero_LLM_MCP_Paper.pdf"
 
 app = FastAPI(
-    title="JanSetu-Graph (जनसेतु) v3.0 — Param 2 × Samyama Graph (5,640 Public Records)",
+    title="JanSetu-Graph (जनसेतु) v3.0 — Zero-LLM Graph-Routed MCP & 5,640-Record Civic/Legal Graph",
     version="3.0.0",
 )
 engine = SamyamaCivicGraphEngine()
+
+
+def _warm_local_encoder() -> None:
+    try:
+        engine.catalog_4k.encode_query_384("warmup")
+    except Exception:
+        pass
+
+
+threading.Thread(target=_warm_local_encoder, daemon=True).start()
 
 
 class SearchRequest(BaseModel):
@@ -146,8 +156,8 @@ def api_triage_grievance(req: GrievanceTriageRequest, request: Request):
             return JSONResponse(
                 status_code=503,
                 content={
-                    "error": "event_api_window_closed",
-                    "message": "Event API window closed for uncached strings — click any of the pre-cached Punjabi/Urdu/Tamil/Hinglish test grievances above!",
+                    "error": "upstream_embedder_unavailable",
+                    "message": "External embedding API unavailable — using in-container deterministic graph & local encoder bridge.",
                 },
             )
         raise HTTPException(status_code=502, detail=f"Upstream embedding gateway error: {msg[:180]}") from exc
@@ -193,10 +203,10 @@ def api_mcp_dispatch(req: McpDispatchRequest, request: Request):
             return JSONResponse(
                 status_code=503,
                 content={
-                    "error": "event_api_window_closed",
+                    "error": "upstream_embedder_unavailable",
                     "message": (
-                        "BharatGen's event API key window has closed for uncached strings. "
-                        "Click any of the pre-cached 22-language MCP dispatch chips above to execute live against cached 2,048-d param2-embedding vectors in Samyama Graph!"
+                        "External embedding gateway unavailable — click any pre-seeded 22-language MCP chip "
+                        "or run live via the bundled in-container multilingual encoder bridge."
                     ),
                 },
             )
@@ -247,26 +257,16 @@ def api_audit() -> dict[str, Any]:
     }
 
 
+@app.get("/paper.pdf")
 @app.get("/deck.pdf")
 @app.get("/slides.pdf")
-def serve_deck_pdf() -> FileResponse:
-    if not DECK_PDF.exists():
-        raise HTTPException(status_code=404, detail="Presentation PDF not found.")
+def serve_paper_pdf() -> FileResponse:
+    if not PAPER_PDF.exists():
+        raise HTTPException(status_code=404, detail="Research paper PDF not found.")
     return FileResponse(
-        DECK_PDF,
+        PAPER_PDF,
         media_type="application/pdf",
-        headers={"Content-Disposition": 'inline; filename="JanSetu_Graph_BharatGen_Embeddathon_2026.pdf"'},
-    )
-
-
-@app.get("/deck.pptx")
-def serve_deck_pptx() -> FileResponse:
-    if not DECK_PPTX.exists():
-        raise HTTPException(status_code=404, detail="Presentation PPTX not found.")
-    return FileResponse(
-        DECK_PPTX,
-        media_type="application/vnd.openxmlformats-officedocument.presentationml.presentation",
-        filename="JanSetu_Graph_BharatGen_Embeddathon_2026.pptx",
+        headers={"Content-Disposition": 'inline; filename="JanSetu_Graph_Zero_LLM_MCP_Paper.pdf"'},
     )
 
 
