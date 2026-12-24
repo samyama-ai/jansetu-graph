@@ -679,7 +679,7 @@ UI_HTML = r"""<!DOCTYPE html>
             data-tip-title="Cross-State Jurisdiction Rescue Across 4,693 Real myScheme Schemes"
             data-tip="Across 4,693 real myScheme schemes, 22+ states share near-identical wording for Widow Pension, Disability Pension, and Tractor Subsidies—causing flat vector search to recommend the wrong state 26.4%–31.3% of the time. Samyama Graph traverses (:PublicScheme)-[:APPLICABLE_IN]->(:Jurisdiction) for 100.0% state validity, and works live on ANY custom typed question!">i</button>
         </span>
-        <span class="chip indic2indic" onclick="setQ('தமிழ்நாட்டில் கணவரை இழந்த ஏழை விதவைப் பெண்களுக்கு மாதாந்திர ஓய்வூதியம் வழங்கும் திட்டம் எது?')">Tamil · TN Widow Pension (vs 22 States)</span>
+        <span class="chip indic2indic" onclick="setQ('தமிழ்நாட்டில் விதவை பெண்களுக்கு மாத ஓய்வூதியம் (Widow Pension) வழங்கும் திட்டம் எது?')">Tamil · TN Widow Pension (vs 22 States)</span>
         <span class="chip indic2indic" onclick="setQ('ગુજરાતમાં ખેડૂતોને ટ્રેક્ટર ખરીદવા માટે સરકારી સબસિડી આપતી કૃષિ યોજના કઈ છે?')">Gujarati · Gujarat Tractor Subsidy</span>
         <span class="chip indic2indic" onclick="setQ('পশ্চিমবঙ্গে প্রতিবন্ধী ব্যক্তিদের মাসিক সরকারি ভাতা দেওয়ার প্রকল্প কোনটি?')">Bengali · WB Disability Pension</span>
         <span class="chip indic2indic" onclick="setQ('ଓଡ଼ିଶାର କ୍ଷୁଦ୍ର ଓ ନାମମାତ୍ର ଚାଷୀମାନଙ୍କୁ ଚାଷ ସହାୟତା ଦେଉଥିବା କାଳିଆ ଯୋଜନା କେଉଁଟି?')">Odia · Odisha KALIA Scheme</span>
@@ -1014,7 +1014,10 @@ function updatePipeline(d) {
   const steps = ['ps1', 'ps2', 'ps3', 'ps4'].map(id => document.getElementById(id));
   steps.forEach(el => { el.className = 'pipe-step'; void el.offsetWidth; el.classList.add('active-anim'); });
   const dg = d.abstention_diagnostics || {};
-  document.getElementById('pm1').textContent = `2,048-d · ${d.wall_ms ?? '—'} ms total`;
+  const isBridge = d.encoder_mode === 'open_weight_live_bridge_e5_small_384d';
+  const ps1Title = document.querySelector('#ps1 .pipe-title');
+  if (ps1Title) ps1Title.textContent = isBridge ? 'e5-small Live Bridge' : 'Param 2 Embedding';
+  document.getElementById('pm1').textContent = `${isBridge ? '384-d' : '2,048-d'} · ${d.wall_ms ?? '—'} ms total`;
   document.getElementById('ps1').classList.add('done');
 
   if (d.abstained) {
@@ -1031,6 +1034,9 @@ function updatePipeline(d) {
     if (d.supersession_rescued_top1) {
       document.getElementById('pm4').textContent = `⚡ UPDATED RULE (${d.samyama_cypher_ms} ms)`;
       document.getElementById('ps4').classList.add('warn');
+    } else if (d.jurisdiction_collision_rescued) {
+      document.getElementById('pm4').textContent = `🏛️ STATE RESCUED (:APPLICABLE_IN)`;
+      document.getElementById('ps4').classList.add('done');
     } else {
       document.getElementById('pm4').textContent = `ACTIVE RULE (${d.samyama_cypher_ms} ms)`;
       document.getElementById('ps4').classList.add('done');
@@ -1187,8 +1193,8 @@ function renderSubgraphSvg(d) {
         <svg viewBox="0 0 468 210" width="100%" height="210">
           <line x1="78" y1="105" x2="148" y2="105" stroke="var(--green)" stroke-width="2.6" class="edge-anim" />
           <circle cx="48" cy="105" r="28" fill="rgba(251,146,60,0.18)" stroke="var(--saffron)" stroke-width="2" />
-          <text x="48" y="102" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="700">Param 2</text>
-          <text x="48" y="115" text-anchor="middle" fill="var(--saffron)" font-size="8.3">2,048-d</text>
+          <text x="48" y="102" text-anchor="middle" fill="var(--text)" font-size="9.2" font-weight="700">${d.encoder_mode === 'open_weight_live_bridge_e5_small_384d' ? 'e5-small' : 'Param 2'}</text>
+          <text x="48" y="115" text-anchor="middle" fill="var(--saffron)" font-size="8.3">${d.encoder_mode === 'open_weight_live_bridge_e5_small_384d' ? '384-d' : '2,048-d'}</text>
 
           <rect x="148" y="73" width="134" height="64" rx="10" fill="rgba(34,197,94,0.15)" stroke="var(--green)" stroke-width="2.2" />
           <text x="215" y="96" text-anchor="middle" fill="var(--green)" font-size="9.8" font-weight="800">✅ ACTIVE (${top.year})</text>

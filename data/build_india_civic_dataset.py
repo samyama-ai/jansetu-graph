@@ -522,6 +522,15 @@ def build_corpus() -> dict:
         {"gid": "GRV-606", "true_cluster": "CRISIS-GIRLS-FEE-WAIVER", "lang": "en", "district": "Pune, MH", "text": "Despite the July 2024 Government Resolution granting 100% tuition fee waiver for CAP-admitted female students, the private engineering college is demanding full upfront fee."},
     ]
 
+    for c in clauses:
+        cid = c["clause_id"]
+        if "MAHA" in cid:
+            c["jurisdiction"] = "Maharashtra"
+        elif "TN-" in cid:
+            c["jurisdiction"] = "Tamil Nadu"
+        else:
+            c["jurisdiction"] = "Central"
+
     return {"clauses": clauses, "grievances": grievances}
 
 

@@ -17,7 +17,8 @@
         "Aadhaar Card",
         "Ration Card / SECC Family ID"
       ],
-      "keywords_multilingual": "आयुष्मान भारत बुजुर्ग वरिष्ठ नागरिक 70 वर्ष स्वास्थ्य बीमा आरोग्य विमा వృద్ధుల ఆయుష్మాన్ కార్డు முதியோர் மருத்துவ காப்பீடு senior citizen health card 5 lakh hospitalisation"
+      "keywords_multilingual": "आयुष्मान भारत बुजुर्ग वरिष्ठ नागरिक 70 वर्ष स्वास्थ्य बीमा आरोग्य विमा వృద్ధుల ఆయుష్మాన్ కార్డు முதியோர் மருத்துவ காப்பீடு senior citizen health card 5 lakh hospitalisation",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-PMJAY-2024-70PLUS",
@@ -35,7 +36,8 @@
       "required_docs": [
         "Aadhaar Card (with mobile OTP / biometric e-KYC)"
       ],
-      "keywords_multilingual": "आयुष्मान वय वंदना 70 साल बुजुर्ग माता पिता अस्पताल इलाज ज्येष्ठ नागरिक ७० वर्षे వృద్ధుల 70 ఏళ్లు ఆయుష్మాన్ முதியோர் 70 வயது ஆயுஷ்மான் ಹಿರಿಯ ನಾಗರಿಕರ ಆಯುಷ್ಮಾನ್ senior citizen 70+ health insurance"
+      "keywords_multilingual": "आयुष्मान वय वंदना 70 साल बुजुर्ग माता पिता अस्पताल इलाज ज्येष्ठ नागरिक ७० वर्षे వృద్ధుల 70 ఏళ్లు ఆయుష్మాన్ முதியோர் 70 வயது ஆயுஷ்மான் ಹಿರಿಯ ನಾಗರಿಕರ ಆಯುಷ್ಮಾನ್ senior citizen 70+ health insurance",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-JANAUSHADHI-2024",
@@ -54,7 +56,8 @@
         "Doctor Prescription (for Schedule H drugs)",
         "D.Pharm / B.Pharm Registration (for opening Kendra)"
       ],
-      "keywords_multilingual": "सस्ती दवा जेनेरिक औषध शुगर बीपी की गोली स्वस्त औषधे जनऔषधी చౌక మందులు షుగర్ బీపీ மாத்திரை மலிவு விலை ජनऔषधि cheap generic medicine diabetes blood pressure"
+      "keywords_multilingual": "सस्ती दवा जेनेरिक औषध शुगर बीपी की गोली स्वस्त औषधे जनऔषधी చౌక మందులు షుగర్ బీపీ மாத்திரை மலிவு விலை ජनऔषधि cheap generic medicine diabetes blood pressure",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-PMKISAN-2019-OLD",
@@ -73,7 +76,8 @@
         "Bank Passbook Copy",
         "Self-Declaration Form"
       ],
-      "keywords_multilingual": "पीएम किसान सम्मान निधि 2000 किस्त शेतकरी सन्मान निधी రైతు పీఎం కిసాన్ விவசாயி உதவித்தொகை pm kisan 6000 installment"
+      "keywords_multilingual": "पीएम किसान सम्मान निधि 2000 किस्त शेतकरी सन्मान निधी రైతు పీఎం కిసాన్ விவசாயி உதவித்தொகை pm kisan 6000 installment",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-PMKISAN-2024-EKYC",
@@ -93,7 +97,8 @@
         "7/12 Extract / Khasra-Khatauni / Patta RoR",
         "NPCI Aadhaar-DBT Linked Bank Account / IPPB"
       ],
-      "keywords_multilingual": "पीएम किसान किस्त रुकी लैंड सीडिंग ई केवाईसी हप्ता थांबला सातबारा పీఎం కిసాన్ డబ్బులు రాలేదు పట్టా பிஎம் கிசான் தவணை வரவில்லை ಪಿಎಂ ಕಿಸಾನ್ ಕಂತು pm kisan installment stopped land seeding ekyc"
+      "keywords_multilingual": "पीएम किसान किस्त रुकी लैंड सीडिंग ई केवाईसी हप्ता थांबला सातबारा పీఎం కిసాన్ డబ్బులు రాలేదు పట్టా பிஎம் கிசான் தவணை வரவில்லை ಪಿಎಂ ಕಿಸಾನ್ ಕಂತು pm kisan installment stopped land seeding ekyc",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-PMFBY-2018-OLD",
@@ -112,7 +117,8 @@
         "Physical Crop Loss Form",
         "Loan Passbook"
       ],
-      "keywords_multilingual": "फसल बीमा नुकसान पीक विमा नुकसान भरपाई పంట బీమా నష్టం பயிர் காப்பீடு crop insurance damage claim"
+      "keywords_multilingual": "फसल बीमा नुकसान पीक विमा नुकसान भरपाई పంట బీమా నష్టం பயிர் காப்பீடு crop insurance damage claim",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-PMFBY-2024-72HR",
@@ -133,7 +139,8 @@
         "7/12 / Sowing Certificate",
         "Aadhaar-linked Bank Account"
       ],
-      "keywords_multilingual": "फसल बीमा बारिश ओलावृष्टि ७२ घंटे १४४४७ अवकाळी पाऊस पीक विमा तक्रार అకాల వర్షం పంట నష్టం బీమా புயல் மழை பயிர் சேதம் ಬೆಳೆ ವಿಮೆ ಪರಿಹಾರ hailstorm unseasonal rain crop insurance 72 hours"
+      "keywords_multilingual": "फसल बीमा बारिश ओलावृष्टि ७२ घंटे १४४४७ अवकाळी पाऊस पीक विमा तक्रार అకాల వర్షం పంట నష్టం బీమా புயல் மழை பயிர் சேதம் ಬೆಳೆ ವಿಮೆ ಪರಿಹಾರ hailstorm unseasonal rain crop insurance 72 hours",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-PMKUSUM-SOLAR-2024",
@@ -154,7 +161,8 @@
         "Aadhaar Card",
         "Bank Passbook"
       ],
-      "keywords_multilingual": "सोलर पंप सब्सिडी सौर कृषी पंप अनुदान मागेल त्याला सौर पंप సోలార్ పంపు సబ్సిడీ சோலார் பம்ப் மானியம் ಸೋಲಾರ್ ಪಂಪ್ ಸಬ್ಸಿಡಿ solar water pump farmer subsidy"
+      "keywords_multilingual": "सोलर पंप सब्सिडी सौर कृषी पंप अनुदान मागेल त्याला सौर पंप సోలార్ పంపు సబ్సిడీ சோலார் பம்ப் மானியம் ಸೋಲಾರ್ ಪಂಪ್ ಸಬ್ಸಿಡಿ solar water pump farmer subsidy",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-MAHAGIRL-2019-OLD",
@@ -174,7 +182,8 @@
         "Tehsildar Income Certificate (<= ₹8 Lakh)",
         "CAP Allotment Letter"
       ],
-      "keywords_multilingual": "मुलींना महाविद्यालय शिक्षण फी सवलत महाडीबीटी कॉलेज शुल्क माफी लड़कियों की इंजीनियरिंग फीस माफी girls engineering college fee reimbursement maharashtra gr"
+      "keywords_multilingual": "मुलींना महाविद्यालय शिक्षण फी सवलत महाडीबीटी कॉलेज शुल्क माफी लड़कियों की इंजीनियरिंग फीस माफी girls engineering college fee reimbursement maharashtra gr",
+      "jurisdiction": "Maharashtra"
     },
     {
       "clause_id": "CL-MAHAGIRL-2024-100PCT",
@@ -195,7 +204,8 @@
         "CAP Admission Allotment Letter",
         "Aadhaar-linked MahaDBT Profile"
       ],
-      "keywords_multilingual": "मुलींना १०० टक्के मोफत उच्च शिक्षण शासन निर्णय महाडीबीटी अभियांत्रिकी फी माफी लड़कियों के लिए मुफ्त कॉलेज शिक्षा महाराष्ट्र అమ్మాయిలకు ఉచిత ఇంజనీరింగ్ విద్య महाराष्ट्र GR 100% fee waiver girls"
+      "keywords_multilingual": "मुलींना १०० टक्के मोफत उच्च शिक्षण शासन निर्णय महाडीबीटी अभियांत्रिकी फी माफी लड़कियों के लिए मुफ्त कॉलेज शिक्षा महाराष्ट्र అమ్మాయిలకు ఉచిత ఇంజనీరింగ్ విద్య महाराष्ट्र GR 100% fee waiver girls",
+      "jurisdiction": "Maharashtra"
     },
     {
       "clause_id": "CL-SUKANYA-2024",
@@ -215,7 +225,8 @@
         "Parent/Guardian Aadhaar & PAN",
         "Address Proof"
       ],
-      "keywords_multilingual": "सुकन्या समृद्धि योजना बेटी बचत डाकघर मुलीसाठी पोस्ट ऑफिस ठेव సుకన్య సమృద్ధి ఆడపిల్ల డిపాజిట్ சுகன்யா சம்ரித்தி பெண் குழந்தை சேமிப்பு ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ ಯೋಜನೆ কন্যা সন্তান সুকন্যা সমৃদ্ধি girl child post office savings 8.2%"
+      "keywords_multilingual": "सुकन्या समृद्धि योजना बेटी बचत डाकघर मुलीसाठी पोस्ट ऑफिस ठेव సుకన్య సమృద్ధి ఆడపిల్ల డిపాజిట్ சுகன்யா சம்ரித்தி பெண் குழந்தை சேமிப்பு ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ ಯೋಜನೆ কন্যা সন্তান সুকন্যা সমৃদ্ধি girl child post office savings 8.2%",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-SVANIDHI-2020-OLD",
@@ -234,7 +245,8 @@
         "ULB Certificate of Vending",
         "Aadhaar Card"
       ],
-      "keywords_multilingual": "पीएम स्वनिधि ठेला रेहड़ी पटरी लोन पथारी व्यावसायिक कर्ज చిరు వ్యాపారుల రుణం சாலையோர வியாபாரி கடன் street vendor loan"
+      "keywords_multilingual": "पीएम स्वनिधि ठेला रेहड़ी पटरी लोन पथारी व्यावसायिक कर्ज చిరు వ్యాపారుల రుణం சாலையோர வியாபாரி கடன் street vendor loan",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-SVANIDHI-2024-TRANCHE3",
@@ -254,7 +266,8 @@
         "Aadhaar-linked Mobile Number",
         "Bank Account"
       ],
-      "keywords_multilingual": "पीएम स्वनिधि ५० हजार ठेला फुटपाथ दुकानदार लोन फेरीवाला कर्ज చిరు వ్యాపారుల రుణం 50 వేలు சாலையோர வியாபாரிகள் கடன் ಬೀದಿ ಬದಿ ವ್ಯಾಪಾರಿ ಸಾಲ হকার ঋণ street vendor loan 20000 50000"
+      "keywords_multilingual": "पीएम स्वनिधि ५० हजार ठेला फुटपाथ दुकानदार लोन फेरीवाला कर्ज చిరు వ్యాపారుల రుణం 50 వేలు சாலையோர வியாபாரிகள் கடன் ಬೀದಿ ಬದಿ ವ್ಯಾಪಾರಿ ಸಾಲ হকার ঋণ street vendor loan 20000 50000",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-VISHWAKARMA-2024",
@@ -274,7 +287,8 @@
         "Ration Card",
         "Artisan Bank Account (Gram Panchayat / ULB verification via CSC)"
       ],
-      "keywords_multilingual": "पीएम विश्वकर्मा सिलाई मशीन टूलकिट कारीगर दर्जी सुतार कुंभार कर्ज విశ్వకర్మ కార్మికుల లోన్ விஸ்வகர்மா தையல் தச்சர் கடன் ವಿಶ್ವಕರ್ಮ ಯೋಜನೆ কারিগর বিশ্বকর্মা ऋण tailor carpenter artisan loan 15000 toolkit"
+      "keywords_multilingual": "पीएम विश्वकर्मा सिलाई मशीन टूलकिट कारीगर दर्जी सुतार कुंभार कर्ज విశ్వకర్మ కార్మికుల లోన్ விஸ்வகர்மா தையல் தச்சர் கடன் ವಿಶ್ವಕರ್ಮ ಯೋಜನೆ কারিগর বিশ্বকর্মা ऋण tailor carpenter artisan loan 15000 toolkit",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-CYBER-2019-OLD",
@@ -293,7 +307,8 @@
         "Physical Police FIR",
         "Signed Branch Dispute Letter"
       ],
-      "keywords_multilingual": "यूपीआई फ्रॉड बैंक धोखाधड़ी ऑनलाइन ठगी पैसे कट गए upi fraud bank scam money stolen"
+      "keywords_multilingual": "यूपीआई फ्रॉड बैंक धोखाधड़ी ऑनलाइन ठगी पैसे कट गए upi fraud bank scam money stolen",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-CYBER-2024-1930",
@@ -313,7 +328,8 @@
         "Screenshot of SMS / Debit Alert & Fraudster Number",
         "Victim Bank Account & Mobile Number"
       ],
-      "keywords_multilingual": "साइबर फ्रॉड 1930 यूपीआई ठगी पैसे वापस ऑनलाइन फसवणूक १९३० సైబర్ క్రైమ్ మోసం డబ్బులు कट ஆன்லைன் மோசடி பணம் 1930 ಸೈಬರ್ ವಂಚನೆ সাইবার প্রতারণা १९३० upi scam phishing refund freeze"
+      "keywords_multilingual": "साइबर फ्रॉड 1930 यूपीआई ठगी पैसे वापस ऑनलाइन फसवणूक १९३० సైబర్ క్రైమ్ మోసం డబ్బులు कट ஆன்லைன் மோசடி பணம் 1930 ಸೈಬರ್ ವಂಚನೆ সাইবার প্রতারণা १९३० upi scam phishing refund freeze",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-PMAYG-2024",
@@ -334,7 +350,8 @@
         "Land Ownership / Awaas+ Survey ID",
         "Income Certificate (Urban EWS/LIG)"
       ],
-      "keywords_multilingual": "पीएम आवास योजना पक्का घर मकान सब्सिडी घरकुल अनुदान పక్కా ఇల్లు ఆవాస్ యోజన வீடு கட்ட மானியம் ಆವಾಸ್ ಮನೆ ಸಹಾಯಧನ আবাস যোজনা পাকা বাড়ি ଆବାସ ଯୋଜନା pucca house subsidy"
+      "keywords_multilingual": "पीएम आवास योजना पक्का घर मकान सब्सिडी घरकुल अनुदान పక్కా ఇల్లు ఆవాస్ యోజన வீடு கட்ட மானியம் ಆವಾಸ್ ಮನೆ ಸಹಾಯಧನ আবাস যোজনা পাকা বাড়ি ଆବାସ ଯୋଜନା pucca house subsidy",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-ESHRAM-2024",
@@ -354,7 +371,8 @@
         "Aadhaar-linked Mobile Number",
         "Savings Bank Account"
       ],
-      "keywords_multilingual": "ई श्रम कार्ड मजदूर श्रमिक बीमा कामगार नोंदणी కార్మిక ఈ శ్రమ్ కార్డు தொழிலாளர் இ ஷ்ரம் கார்டು ಇ ಶ್ರಮ್ ಕಾರ್ಡ್ ই শ্রম কার্ড ই-শ্ৰম কাৰ্ড ఇ-ശ്രം കാർഡ് unorganised worker migrant ration card"
+      "keywords_multilingual": "ई श्रम कार्ड मजदूर श्रमिक बीमा कामगार नोंदणी కార్మిక ఈ శ్రమ్ కార్డు தொழிலாளர் இ ஷ்ரம் கார்டು ಇ ಶ್ರಮ್ ಕಾರ್ಡ್ ই শ্রম কার্ড ই-শ্ৰম কাৰ্ড ఇ-ശ്രം കാർഡ് unorganised worker migrant ration card",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-ONORC-PDS-2024",
@@ -372,7 +390,8 @@
       "required_docs": [
         "NFSA Ration Card Number OR Aadhaar Number"
       ],
-      "keywords_multilingual": "राशन दुकान अंगूठा फिंगरप्रिंट नहीं लग रहा अनाज रेशन दुकान थंब मशीन ज्येष्ठ नागरिक రేషన్ షాపు వేలిముద్ర పడటం లేదు ரேஷன் கடை கைரேகை ರೇಷನ್ ಅಂಗಡಿ ಹೆಬ್ಬೆರಳು ration shop fingerprint failure 1967"
+      "keywords_multilingual": "राशन दुकान अंगूठा फिंगरप्रिंट नहीं लग रहा अनाज रेशन दुकान थंब मशीन ज्येष्ठ नागरिक రేషన్ షాపు వేలిముద్ర పడటం లేదు ரேஷன் கடை கைரேகை ರೇಷನ್ ಅಂಗಡಿ ಹೆಬ್ಬೆರಳು ration shop fingerprint failure 1967",
+      "jurisdiction": "Central"
     },
     {
       "clause_id": "CL-TN-PUDHUMAIPEN-2024",
@@ -392,7 +411,8 @@
         "College Bonafide Admission Certificate",
         "Aadhaar-Seeded Bank Account"
       ],
-      "keywords_multilingual": "புதுமைப் பெண் தமிழ்ப் புதல்வன் மாதம் 1000 ரூபாய் கல்லூரி உதவித்தொகை அரசுப் பள்ளி तमिलनाडु सरकारी स्कूल कॉलेज छात्रवृत्ति १००० रुपये प्रतिमाह pudhumai penn tamil pudhalvan 1000 monthly scholarship tamil nadu"
+      "keywords_multilingual": "புதுமைப் பெண் தமிழ்ப் புதல்வன் மாதம் 1000 ரூபாய் கல்லூரி உதவித்தொகை அரசுப் பள்ளி तमिलनाडु सरकारी स्कूल कॉलेज छात्रवृत्ति १००० रुपये प्रतिमाह pudhumai penn tamil pudhalvan 1000 monthly scholarship tamil nadu",
+      "jurisdiction": "Tamil Nadu"
     },
     {
       "clause_id": "CL-MAHA-LADKIBAHIN-2024",
@@ -413,7 +433,8 @@
         "उत्पन्न प्रमाणपत्र किंवा पिवळे/केशरी रेशन कार्ड",
         "आधार-लिंक बँक खाते"
       ],
-      "keywords_multilingual": "मुख्यमंत्री माझी लाडकी बहीण योजना १५०० रुपये महिला अनुदान महाराष्ट्र लाडकी बहिन योजना 1500 प्रतिमाह മഹിളാ സഹായം ladki bahin yojana maharashtra women 1500 monthly dbt"
+      "keywords_multilingual": "मुख्यमंत्री माझी लाडकी बहीण योजना १५०० रुपये महिला अनुदान महाराष्ट्र लाडकी बहिन योजना 1500 प्रतिमाह മഹിളാ സഹായം ladki bahin yojana maharashtra women 1500 monthly dbt",
+      "jurisdiction": "Maharashtra"
     }
   ],
   "grievances": [

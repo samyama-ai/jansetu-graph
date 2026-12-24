@@ -19,7 +19,7 @@ from typing import Any
 import urllib.error
 import urllib.request
 
-from jansetu.catalog_4k import CATALOG_4K
+from jansetu.catalog_4k import CATALOG_4K, extract_query_constraints
 from jansetu.embedder import Param2EmbedClient
 from jansetu.mcp_router import (
     dispatch_indic_query_to_mcp,
@@ -111,11 +111,16 @@ class SamyamaCivicGraphEngine:
         # 4. Load Schemes, Authorities, RequiredDocs, Clauses, and :SUPERSEDED_BY lineage edges
         clause_rows = []
         for c, v in zip(clauses, clause_vecs):
+            cid = c["clause_id"]
+            c_jur = c.get("jurisdiction") or (
+                "Maharashtra" if "MAHA" in cid else ("Tamil Nadu" if "TN-" in cid else "Central")
+            )
             clause_rows.append({
-                "clause_id": c["clause_id"],
+                "clause_id": cid,
                 "scheme_id": c["scheme_id"],
                 "scheme_name": c["scheme_name"],
                 "domain": c["domain"],
+                "jurisdiction": c_jur,
                 "authority": c["authority"],
                 "year": int(c["year"]),
                 "status": c["status"],
@@ -131,7 +136,7 @@ class SamyamaCivicGraphEngine:
         self.cypher(
             """UNWIND $rows AS r
                MERGE (s:Scheme {scheme_id: r.scheme_id})
-               SET s.name = r.scheme_name, s.domain = r.domain
+               SET s.name = r.scheme_name, s.domain = r.domain, s.jurisdiction = r.jurisdiction
                MERGE (a:Authority {name: r.authority})
                CREATE (c:CivicClause {
                    clause_id: r.clause_id,
@@ -141,6 +146,7 @@ class SamyamaCivicGraphEngine:
                    year: r.year,
                    status: r.status,
                    domain: r.domain,
+                   jurisdiction: r.jurisdiction,
                    language: r.language,
                    scheme_name: r.scheme_name,
                    authority_name: r.authority,
@@ -293,14 +299,26 @@ class SamyamaCivicGraphEngine:
 
         hnsw_res = self.cypher(
             "CALL db.index.vector.queryNodes('CivicClause', 'embedding', $v, 8) YIELD node, score "
-            "RETURN node.clause_id, node.domain, node.scheme_name, node.status, score",
+            "RETURN node.clause_id, node.domain, node.scheme_name, node.status, score, node.jurisdiction",
             {"v": qvec},
         )
-        hits = hnsw_res["records"]
+        raw_hits = hnsw_res["records"]
         hnsw_ms = float(hnsw_res.get("stats", {}).get("elapsed_ms", 0.0))
 
-        if not hits:
+        if not raw_hits:
             return {"query": query_text, "abstained": True, "reason": "Empty corpus", "results": []}
+
+        det_state, _ = extract_query_constraints(query_text)
+        if det_state and det_state != "Central":
+            hits = [
+                h for h in raw_hits
+                if (h[5] or ("Maharashtra" if "MAHA" in str(h[0]) else ("Tamil Nadu" if "TN-" in str(h[0]) else "Central"))) == det_state
+            ]
+            # If no seed clause exists for the requested State/UT (or none matches closely), route via the 4,693-scheme national graph
+            if not hits or (self.embedder.mode != "dryrun_smoke" and float(hits[0][4]) < 0.85):
+                return CATALOG_4K.fallback_search_civic_knowledge(self, query_text, top_k=top_k)
+        else:
+            hits = raw_hits
 
         scores = [float(h[4]) for h in hits]
         s1 = scores[0]
@@ -367,7 +385,7 @@ class SamyamaCivicGraphEngine:
         seen_active_ids: set[str] = set()
         graph_ms_total = 0.0
 
-        for cid, _dom, _sch, _st, raw_score in hits[:6]:
+        for cid, _dom, _sch, _st, raw_score, *_rest in hits[:6]:
             g_res = self.cypher(
                 """MATCH (c:CivicClause {clause_id: $cid})
                    OPTIONAL MATCH (c)-[:SUPERSEDED_BY*1..3]->(newer:CivicClause {status: 'ACTIVE'})
@@ -389,7 +407,8 @@ class SamyamaCivicGraphEngine:
                           active_c.language AS active_language,
                           s.name AS scheme_name,
                           a.name AS authority,
-                          collect(d.name) AS required_docs""",
+                          collect(d.name) AS required_docs,
+                          active_c.jurisdiction AS active_jurisdiction""",
                 {"cid": cid},
             )
             graph_ms_total += float(g_res.get("stats", {}).get("elapsed_ms", 0.0))
@@ -397,6 +416,11 @@ class SamyamaCivicGraphEngine:
                 continue
             row = g_res["records"][0]
             active_id = row[4]
+            active_jur = row[15] or (
+                "Maharashtra" if "MAHA" in active_id else ("Tamil Nadu" if "TN-" in active_id else "Central")
+            )
+            if det_state and det_state != "Central" and active_jur != det_state:
+                continue
             if active_id in seen_active_ids:
                 continue
             seen_active_ids.add(active_id)
@@ -406,6 +430,7 @@ class SamyamaCivicGraphEngine:
                 "clause_id": active_id,
                 "scheme_name": row[12],
                 "domain": row[10],
+                "jurisdiction": active_jur,
                 "language": row[11],
                 "authority": row[13],
                 "year": row[5],
@@ -463,6 +488,7 @@ class SamyamaCivicGraphEngine:
             "flat_vector_top1_details": flat_top1_details,
             "graph_top1_clause": resolved_cards[0]["clause_id"] if resolved_cards else None,
             "supersession_rescued_top1": bool(resolved_cards and resolved_cards[0]["clause_id"] != flat_top1_clause),
+            "detected_jurisdiction": det_state or "Central (National Default)",
             "results": resolved_cards,
             "samyama_hnsw_ms": round(hnsw_ms, 3),
             "samyama_cypher_ms": round(graph_ms_total, 3),

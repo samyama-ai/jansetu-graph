@@ -252,6 +252,23 @@ def test_05_browser_ui_layout_tooltips_themes_and_flows() -> None:
                     assert pc["titleLen"] >= 8 and pc["bodyLen"] >= 40
                     assert pc["left"] >= 8 and pc["right"] <= pc["vw"] - 8, f"Tooltip overflowed viewport: {pc}"
 
+                # 5C-bis. Tab 1 4,693 myScheme Live Cross-State Collision Rescue Chip (Tamil Nadu Widow Pension vs 22 States)
+                await eval_js("""
+                [...document.querySelectorAll('#tab-search .chip')].find(c => c.textContent.includes('TN Widow Pension')).click()
+                """)
+                for _ in range(60):
+                    if await eval_js("document.getElementById('searchResults').innerText.includes(':APPLICABLE_IN')"):
+                        break
+                    await asyncio.sleep(0.25)
+                tn_dom_txt = await eval_js("document.getElementById('searchResults').innerText")
+                assert "Wrong State:" in tn_dom_txt and ":APPLICABLE_IN" in tn_dom_txt, (
+                    f"Missing cross-state collision rescue banner on TN Widow Pension chip: {tn_dom_txt[:240]}"
+                )
+                assert "Widow Pension" in tn_dom_txt and "Tamil Nadu" in tn_dom_txt
+                assert "लाडकी बहीण" not in tn_dom_txt and "Maharashtra" not in tn_dom_txt, (
+                    f"Cross-state Maharashtra leak detected in Tab 1 DOM: {tn_dom_txt[:240]}"
+                )
+
                 # 5C. Tab 1 OOD Trick Chip -> verifies clean abstention UI
                 await eval_js("document.querySelectorAll('#tab-search .chip.ood')[0].click()")
                 for _ in range(25):
@@ -392,9 +409,16 @@ def test_05_browser_ui_layout_tooltips_themes_and_flows() -> None:
 
 def test_06_live_uncached_queries_and_4k_catalog_zero_502() -> None:
     """Chaos Gate: Verifies arbitrary uncached multilingual queries return HTTP 200 (zero 502/hang) even when event API host is offline!"""
-    # 1. Arbitrary Tamil query over 4,693 myScheme -> must return Tamil Nadu or Central scheme (HTTP 200)
+    # 1. Arbitrary Tamil query over 4,693 myScheme (M035) -> must return Tamil Nadu Widow Pension, never Maharashtra!
     c1, r1 = _http_post("/api/search", {"query": "தமிழ்நாட்டில் கணவரை இழந்த ஏழை விதவைப் பெண்களுக்கு மாதாந்திர ஓய்வூதியம் வழங்கும் திட்டம் எது?"})
     assert c1 == 200 and r1.get("abstained") is False and len(r1.get("results", [])) >= 1, f"Uncached Tamil search failed: {c1} {r1}"
+    assert r1["results"][0]["clause_id"] in ("MYS:ignwpstn", "MYS:dwps"), f"Expected TN Widow Pension at rank 1 on M035, got {r1['results'][0]}"
+    assert all("MAHA" not in c["clause_id"] for c in r1["results"]), f"Cross-state Maharashtra leak on M035: {r1['results']}"
+
+    # 1b. Tab 1 TN Widow Pension UI chip -> must trigger jurisdiction_collision_rescued=True
+    c1b, r1b = _http_post("/api/search", {"query": "தமிழ்நாட்டில் விதவை பெண்களுக்கு மாத ஓய்வூதியம் (Widow Pension) வழங்கும் திட்டம் எது?"})
+    assert c1b == 200 and r1b.get("abstained") is False and r1b.get("jurisdiction_collision_rescued") is True, f"Expected collision rescue on TN UI chip: {c1b} {r1b}"
+    assert r1b["results"][0]["clause_id"] in ("MYS:dwps", "MYS:ignwpstn")
 
     # 2. Direct /api/search-catalog over 4,693 myScheme schemes (Gujarati tractor subsidy)
     c2, r2 = _http_post("/api/search-catalog", {"query": "ગુજરાતમાં ખેડૂતોને ટ્રેક્ટર ખરીદવા માટે સરકારી સબસિડી આપતી કૃષિ યોજના કઈ છે?", "top_k": 3})

@@ -3,10 +3,10 @@
 > **When a citizen asks for a welfare scheme or criminal law in their own Indian language, flat vector search recommends expired circulars or schemes from the wrong state `26%–33%` of the time. `JanSetu-Graph` resolves the active, state-valid rule across `5,640` public records in `<2.5 ms` with zero LLMs.**
 
 **🌐 Live Interactive App (Type Any Question Live — Zero API Key Needed):** **[`https://jansetu-graph.azurewebsites.net`](https://jansetu-graph.azurewebsites.net)** *(Zero-LLM MCP Router: [`/#mcp`](https://jansetu-graph.azurewebsites.net/#mcp) · Research Paper PDF: [`/paper.pdf`](https://jansetu-graph.azurewebsites.net/paper.pdf) · Guide & FAQ: [`/#guide`](https://jansetu-graph.azurewebsites.net/#guide))*  
-**📄 Peer-Grade Systems Preprint (`arXiv`):** **[`arXiv:2612.29724`](https://arxiv.org/abs/2612.29724)** *(16 pages · `cs.CL` / `cs.DB` / `cs.IR` — Madhulatha Mandarapu & Sandeep Kunkunuru, Samyama.AI)*  
-**🎥 Recorded Walkthrough (`MP4`):** **[`extra/jansetu-graph-v3-demo.mp4`](extra/jansetu-graph-v3-demo.mp4)** · **Engine:** [`Samyama Graph v1.18.0`](https://github.com/samyama-ai/samyama-graph) (`Apache-2.0`, Pure Rust)
+**📄 Peer-Grade Systems Preprint (`arXiv`):** **[`arXiv:2612.29724`](https://arxiv.org/abs/2612.29724)** *(19 pages · `cs.CL` / `cs.DB` / `cs.IR` — Madhulatha Mandarapu & Sandeep Kunkunuru, Samyama.AI)*  
+**🎥 Recorded Walkthrough (`1920×1200 @ 30 fps MP4`):** **[`jansetu-graph-v3-walkthrough-1920x1200-30fps.mp4`](https://github.com/samyama-ai/jansetu-graph/releases/download/v3.0.2/jansetu-graph-v3-walkthrough-1920x1200-30fps.mp4)** · **Engine:** [`Samyama Graph v1.18.0`](https://github.com/samyama-ai/samyama-graph) (`Apache-2.0`, Pure Rust)
 
-[![JanSetu-Graph v3.0 Live Walkthrough — 5,640 Public India Records in Pure-Rust Samyama Graph](docs/jansetu-graph-v3-demo.gif)](extra/jansetu-graph-v3-demo.mp4)
+[![JanSetu-Graph v3.0 Live Walkthrough — 5,640 Public India Records in Pure-Rust Samyama Graph](docs/jansetu-graph-v3-demo.gif)](https://github.com/samyama-ai/jansetu-graph/releases/download/v3.0.2/jansetu-graph-v3-walkthrough-1920x1200-30fps.mp4)
 
 ### At a Glance: `5,640`-Record Real India Benchmark & Zero-LLM Guarantees ([`evaluation/EVALUATION.md`](evaluation/EVALUATION.md))
 

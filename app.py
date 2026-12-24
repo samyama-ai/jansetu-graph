@@ -26,6 +26,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
+from jansetu.catalog_4k import CATALOG_4K
 from jansetu.graph_engine import SamyamaCivicGraphEngine
 from jansetu.ui_template import UI_HTML
 
@@ -41,7 +42,7 @@ engine = SamyamaCivicGraphEngine()
 
 def _warm_local_encoder() -> None:
     try:
-        engine.catalog_4k.encode_query_384("warmup")
+        CATALOG_4K.encode_query_384("warmup")
     except Exception:
         pass
 

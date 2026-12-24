@@ -18,6 +18,7 @@ import json
 import math
 import os
 from pathlib import Path
+import threading
 import time
 from typing import TYPE_CHECKING, Any
 
@@ -73,8 +74,33 @@ FEMALE_CUES = (
     "പെൺകുട്ടി", "വിധവ", "സ്ത്രീ",
     "ਔਰਤਾਂ", "ਵਿਧਵਾ", "ਧੀਆਂ",
     "بیٹی", "خواتین", "بیوہ",
+    "ବିଧବା", "ମହିଳା",
     "mahila", "ladki", "ladkiyon", "widow", "girl", "women", "woman", "pregnant", "maternity", "mother", "wife",
 )
+
+WIDOW_CUES = (
+    "विधवा", "विधवां", "விதவை", "వితంతువు", "વિધવા", "বিধবা",
+    "ವಿಧವೆ", "വിധവ", "ਵਿਧਵਾ", "بیوہ", "ବିଧବା", "widow",
+)
+
+MARRIAGE_CUES = (
+    "विवाह", "शादी", "लग्न", "திருமண", "పెళ్లి", "వివాహ", "લગ્ન",
+    "বিবাহ", "বিয়ে", "ಮದುವೆ", "വിവാഹ", "ਵਿਆਹ", "شادی", "ବିବାହ",
+    "marriage", "remarriage", "kanyadaan", "shadi",
+)
+
+
+def seed_clause_jurisdiction(clause: dict[str, Any]) -> str:
+    """Returns explicit jurisdiction metadata for a 21-clause seed entry."""
+    jur = str(clause.get("jurisdiction") or "").strip()
+    if jur:
+        return jur
+    cid = str(clause.get("clause_id") or "")
+    if "MAHA" in cid:
+        return "Maharashtra"
+    if "TN-" in cid:
+        return "Tamil Nadu"
+    return "Central"
 
 
 def extract_query_constraints(query: str) -> tuple[str | None, str | None]:
@@ -96,6 +122,7 @@ class Catalog4KManager:
         self._loaded = False
         self.schemes: list[dict[str, Any]] = []
         self.scheme_by_id: dict[str, dict[str, Any]] = {}
+        self.scheme_idx_by_id: dict[str, int] = {}
         self.bns_sections: list[dict[str, Any]] = []
         self.bns_by_id: dict[str, dict[str, Any]] = {}
         self.sc_cases: list[dict[str, Any]] = []
@@ -114,6 +141,7 @@ class Catalog4KManager:
 
         self._tok: Any = None
         self._mod: Any = None
+        self._enc_lock = threading.Lock()
         self.model_id = os.environ.get("JANSETU_FALLBACK_ENCODER", "intfloat/multilingual-e5-small")
 
     def ensure_data_loaded(self) -> None:
@@ -125,6 +153,7 @@ class Catalog4KManager:
             cat = json.load(gf)
         self.schemes = cat["schemes"]
         self.scheme_by_id = {s["scheme_id"]: s for s in self.schemes}
+        self.scheme_idx_by_id = {s["scheme_id"]: idx for idx, s in enumerate(self.schemes)}
         self.bns_sections = cat["bns_sections"]
         self.bns_by_id = {b["bns_id"]: b for b in self.bns_sections}
         self.sc_cases = cat["supreme_court_cases"]
@@ -149,15 +178,22 @@ class Catalog4KManager:
         """Encodes an arbitrary live visitor query into 384-d L2 space in ~18 ms on CPU (0 external APIs)."""
         t0 = time.perf_counter()
         if self._mod is None:
-            import torch
-            from transformers import AutoModel, AutoTokenizer
+            with self._enc_lock:
+                if self._mod is None:
+                    import torch
+                    from transformers import AutoModel, AutoTokenizer
 
-            torch.set_num_threads(int(os.environ.get("JANSETU_CPU_THREADS", "4")))
-            local_model_dir = Path(os.environ.get("JANSETU_LOCAL_MODEL_DIR", "/app/e5_small_model"))
-            src = str(local_model_dir) if local_model_dir.exists() else self.model_id
-            self._tok = AutoTokenizer.from_pretrained(src)
-            self._mod = AutoModel.from_pretrained(src)
-            self._mod.eval()
+                    try:
+                        torch.set_num_threads(int(os.environ.get("JANSETU_CPU_THREADS", "4")))
+                    except RuntimeError:
+                        pass
+                    local_model_dir = Path(os.environ.get("JANSETU_LOCAL_MODEL_DIR", "/app/e5_small_model"))
+                    src = str(local_model_dir) if local_model_dir.exists() else self.model_id
+                    tok = AutoTokenizer.from_pretrained(src)
+                    mod = AutoModel.from_pretrained(src)
+                    mod.eval()
+                    self._tok = tok
+                    self._mod = mod
 
         import torch
 
@@ -342,7 +378,13 @@ class Catalog4KManager:
         if not hits:
             return {"query": query_text, "abstained": True, "results": []}
 
+        def _raw_cos(sid: str, fallback_sc: float) -> float:
+            if self.scheme_vecs is not None and sid in self.scheme_idx_by_id:
+                return float(self.scheme_vecs[self.scheme_idx_by_id[sid]] @ qvec_384)
+            return float(fallback_sc)
+
         flat_top1_id, flat_top1_jur, _, flat_top1_sc = hits[0]
+        flat_top1_cos = _raw_cos(flat_top1_id, float(flat_top1_sc))
         flat_top1_meta = self.scheme_by_id.get(flat_top1_id, {})
 
         if abstained:
@@ -355,7 +397,7 @@ class Catalog4KManager:
                     "scheme_id": flat_top1_id,
                     "name": flat_top1_meta.get("name", ""),
                     "jurisdiction": flat_top1_jur,
-                    "cosine": round(float(flat_top1_sc), 4),
+                    "cosine": round(flat_top1_cos, 4),
                 },
                 "results": [],
                 "encode_ms": enc_ms,
@@ -365,14 +407,26 @@ class Catalog4KManager:
 
         det_state, det_gender = extract_query_constraints(query_text)
         eff_state = (state_filter.strip() if (state_filter and state_filter.strip() not in ("", "Auto", "ALL")) else det_state)
+        pad_q = f" {query_text.lower()} "
+        wants_widow = any(w in pad_q for w in WIDOW_CUES) and not any(m in pad_q for m in MARRIAGE_CUES)
 
-        valid_bucket = []
-        central_bucket = []
-        other_bucket = []
+        valid_bucket: list[tuple[float, str, str, float]] = []
+        central_bucket: list[tuple[float, str, str, float]] = []
+        other_bucket: list[tuple[float, str, str, float]] = []
         for sid, jur, gen, sc in hits:
             gen_low = str(gen or "All").lower()
-            gen_ok = True if det_gender != "Female" else (gen_low in ("all", "", "female", "women", "girl"))
-            entry = (sid, jur, float(sc))
+            is_explicit_female = gen_low in ("female", "women", "girl")
+            gen_ok = True if det_gender != "Female" else (is_explicit_female or gen_low in ("all", ""))
+            raw_sc = _raw_cos(sid, float(sc))
+            bonus = 0.0
+            if det_gender == "Female":
+                if is_explicit_female:
+                    bonus += 0.008
+                if wants_widow:
+                    nm_low = str(self.scheme_by_id.get(sid, {}).get("name") or "").lower()
+                    if "widow" in nm_low and not any(x in nm_low for x in ("marriage", "remarriage", "daughter")):
+                        bonus += 0.015
+            entry = (raw_sc + bonus, sid, jur, raw_sc)
             if eff_state:
                 if jur == eff_state and gen_ok:
                     valid_bucket.append(entry)
@@ -386,7 +440,9 @@ class Catalog4KManager:
                 else:
                     other_bucket.append(entry)
 
-        ordered = (valid_bucket + central_bucket + other_bucket)[:top_k]
+        valid_bucket.sort(key=lambda item: item[0], reverse=True)
+        central_bucket.sort(key=lambda item: item[0], reverse=True)
+        ordered = [(sid, jur, raw_sc) for _, sid, jur, raw_sc in (valid_bucket + central_bucket + other_bucket)[:top_k]]
         cards = []
         for sid, jur, sc in ordered:
             meta = self.scheme_by_id.get(sid, {})
@@ -416,7 +472,7 @@ class Catalog4KManager:
                 "scheme_id": flat_top1_id,
                 "name": flat_top1_meta.get("name", ""),
                 "jurisdiction": flat_top1_jur,
-                "cosine": round(float(flat_top1_sc), 4),
+                "cosine": round(flat_top1_cos, 4),
             },
             "gate_diagnostics": gate_diag,
             "results": cards,
@@ -478,16 +534,26 @@ class Catalog4KManager:
                 "wall_ms": round((time.perf_counter() - t0) * 1000.0, 2),
             }
 
-        # Check if top civic clause is strong enough to trigger :SUPERSEDED_BY circular walk, AND always include top myScheme-4693 matches!
-        resolved_cards: list[dict[str, Any]] = []
+        # Check if top civic clause is strong enough to trigger :SUPERSEDED_BY circular walk,
+        # strictly enforcing detected State/UT jurisdiction and never letting non-superseding seed
+        # clauses outrank higher-scoring state-valid myScheme-4693 matches!
+        det_state, _ = extract_query_constraints(query_text)
+        top_4k_cos = float(cat_out["results"][0]["cosine"]) if cat_out.get("results") else 0.0
+        superseding_seed_cards: list[dict[str, Any]] = []
+        plain_seed_cards: list[dict[str, Any]] = []
         graph_ms = 0.0
         flat_top1_clause = clauses[cl_order[0]]["clause_id"]
         if float(cl_sims[cl_order[0]]) >= 0.835:
             seen_act = set()
             for idx in cl_order[:3]:
-                if float(cl_sims[idx]) < 0.825:
+                raw_cl_sim = float(cl_sims[idx])
+                if raw_cl_sim < 0.825:
                     break
-                cid = clauses[idx]["clause_id"]
+                c_meta = clauses[idx]
+                cid = c_meta["clause_id"]
+                c_jur = seed_clause_jurisdiction(c_meta)
+                if det_state and det_state != "Central" and c_jur != det_state:
+                    continue
                 g_res = engine.cypher(
                     """MATCH (c:CivicClause {clause_id: $cid})
                        OPTIONAL MATCH (c)-[:SUPERSEDED_BY*1..3]->(newer:CivicClause {status: 'ACTIVE'})
@@ -498,21 +564,32 @@ class Catalog4KManager:
                        RETURN c.clause_id, c.year, c.status, c.title,
                               active_c.clause_id, active_c.year, active_c.status, active_c.title,
                               active_c.text, active_c.highlight_span, active_c.domain, active_c.language,
-                              s.name, a.name, collect(d.name)""",
+                              s.name, a.name, collect(d.name), active_c.jurisdiction""",
                     {"cid": cid},
                 )
                 graph_ms += float(g_res.get("stats", {}).get("elapsed_ms", 0.0))
                 if not g_res["records"]:
                     continue
                 row = g_res["records"][0]
+                active_jur = row[15] or seed_clause_jurisdiction({"clause_id": row[4]})
+                if det_state and det_state != "Central" and active_jur != det_state:
+                    continue
                 if row[4] in seen_act:
                     continue
-                seen_act.add(row[4])
                 was_sup = row[0] != row[4]
-                resolved_cards.append({
+                if not was_sup:
+                    # Non-superseding seed clauses must never outrank higher-scoring state-valid myScheme-4693 matches,
+                    # and native-script state GOs require high specificity (>=0.88) on explicit state queries.
+                    if raw_cl_sim < top_4k_cos:
+                        continue
+                    if det_state and det_state != "Central" and raw_cl_sim < 0.88:
+                        continue
+                seen_act.add(row[4])
+                card_obj = {
                     "clause_id": row[4],
                     "scheme_name": row[12],
                     "domain": row[10],
+                    "jurisdiction": active_jur,
                     "language": row[11],
                     "authority": row[13],
                     "year": row[5],
@@ -521,7 +598,7 @@ class Catalog4KManager:
                     "text": row[8],
                     "highlight_span": row[9],
                     "required_docs": sorted(set(row[14] or [])),
-                    "semantic_score": round(float(cl_sims[idx]), 4),
+                    "semantic_score": round(raw_cl_sim, 4),
                     "supersession_guard_triggered": was_sup,
                     "superseded_lineage": (
                         {
@@ -534,19 +611,23 @@ class Catalog4KManager:
                         if was_sup
                         else None
                     ),
-                })
+                }
+                if was_sup:
+                    superseding_seed_cards.append(card_obj)
+                else:
+                    plain_seed_cards.append(card_obj)
 
         # Promote top myScheme-4693 real national/state catalogue cards directly into results as well!
+        myscheme_cards: list[dict[str, Any]] = []
         for m_card in cat_out.get("results", []):
-            if len(resolved_cards) >= top_k + 2:
-                break
             docs_raw = [d.strip() for d in str(m_card.get("documents_required") or "").split(",") if d.strip()][:5]
             if not docs_raw:
                 docs_raw = ["Aadhaar Card", "Domicile / Residence Proof", "Bank Account Passbook"]
-            resolved_cards.append({
+            myscheme_cards.append({
                 "clause_id": m_card["scheme_id"],
                 "scheme_name": m_card["name"],
                 "domain": m_card["category"] or "myScheme Public Catalogue",
+                "jurisdiction": m_card["jurisdiction"],
                 "language": f"{m_card['jurisdiction']} · myScheme-4693",
                 "authority": m_card["department"] or m_card["jurisdiction"],
                 "year": 2025,
@@ -560,6 +641,17 @@ class Catalog4KManager:
                 "supersession_guard_triggered": False,
                 "superseded_lineage": None,
             })
+
+        # Preserve search_myscheme_4k's constraint-ranked order while inserting any qualified plain seed card by score
+        non_sup_merged: list[dict[str, Any]] = list(myscheme_cards)
+        for p_card in sorted(plain_seed_cards, key=lambda item: float(item.get("semantic_score", 0.0)), reverse=True):
+            p_sc = float(p_card.get("semantic_score", 0.0))
+            ins_at = next(
+                (i for i, m_item in enumerate(non_sup_merged) if p_sc >= float(m_item.get("semantic_score", 0.0))),
+                len(non_sup_merged),
+            )
+            non_sup_merged.insert(ins_at, p_card)
+        resolved_cards = (superseding_seed_cards + non_sup_merged)[: top_k + 2]
 
         return {
             "query": query_text,
