@@ -1,0 +1,33 @@
+# Runs the paper reproducer (./run.sh, see REPRODUCIBILITY.md) on every pull
+# request and push to main, and weekly: it downloads an engine release, so an
+# upstream change would otherwise break it without anyone noticing.
+name: reproduce
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "57 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-sh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # --paper-commit runs git archive on a95b0a8
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The numpy version REPRODUCIBILITY.md was tested with.
+      - run: python -m pip install numpy==2.6.0
+      - name: Re-run this checkout
+        run: PYTHON=python ./run.sh
+      - name: Re-run a95b0a8, the commit recorded for arXiv v1
+        run: PYTHON=python ./run.sh --paper-commit
